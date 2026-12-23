@@ -1,0 +1,39 @@
+# 数据中心管理平台 · Windows 容器编排
+# 适用：Windows Server 2022 或 Windows 11（Docker 切换为 Windows 容器）
+# 前置：宿主机已安装 PostgreSQL 16 并执行 db/01~07 初始化脚本；容器内监听 5080。
+# 启动：docker compose -f docker-compose.windows.yml up -d --build
+#
+# 注意：
+#   1. 官方未提供 PostgreSQL Windows 容器镜像，因此数据库不在本编排中，使用 host.docker.internal 访问宿主机数据库。
+#      若该主机名无法解析，请替换为宿主机局域网 IP，并放行防火墙 5432。
+#   2. 若宿主机为 Windows 且使用 Docker Desktop 的 Linux 容器模式，请改用 docker-compose.yml。
+#   3. Mock ERP 地址使用容器内 127.0.0.1:5080，无需修改演示数据。
+
+name: datahub-windows
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.windows
+    image: datahub-api:1.0.0-windows
+    container_name: datahub-api-windows
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:5080
+      ConnectionStrings__Default: "Host=host.docker.internal;Port=5432;Database=datahub;Username=postgres;Password=${POSTGRES_PASSWORD:-postgres};Timezone=UTC"
+      Jwt__Secret: ${JWT_SECRET:-DataHub@2026#Manufacture@DataCenter!SigningKey#V1}
+      Auth__CaptchaEnabled: "true"
+      Auth__MaxFailedAttempts: "5"
+      Auth__LockMinutes: "15"
+      MockErp__Enabled: "true"
+      Redis__Enabled: ${REDIS_ENABLED:-false}
+      Redis__Connection: host.docker.internal:6379
+    volumes:
+      - datahub-logs:C:\app\logs
+    ports:
+      - "5080:5080"
+    restart: unless-stopped
+
+volumes:
+  datahub-logs:

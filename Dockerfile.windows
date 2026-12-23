@@ -1,0 +1,27 @@
+# escape=`
+# 数据中心管理平台 · Windows 容器镜像（Windows Server 2022 / Windows 11 + Windows 容器模式）
+# 说明：官方未提供 PostgreSQL Windows 容器镜像，使用本文件时数据库需部署在容器外（参见 docker-compose.windows.yml）。
+# 构建：docker build -f Dockerfile.windows -t datahub-api:1.0.0-windows .
+
+FROM mcr.microsoft.com/dotnet/sdk:8.0-windowsservercore-ltsc2022 AS build
+WORKDIR C:\src
+
+COPY src\DataHub.Api\DataHub.Api.csproj src\DataHub.Api\
+RUN dotnet restore src\DataHub.Api\DataHub.Api.csproj
+
+COPY src\ src\
+RUN dotnet publish src\DataHub.Api\DataHub.Api.csproj -c Release -o C:\out /p:UseAppHost=false
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0-windowsservercore-ltsc2022 AS runtime
+WORKDIR C:\app
+
+ENV ASPNETCORE_URLS=http://+:5080 `
+    ASPNETCORE_ENVIRONMENT=Production `
+    DOTNET_EnableDiagnostics=0
+
+COPY --from=build C:\out .\
+RUN mkdir C:\app\logs
+USER ContainerAdministrator
+
+EXPOSE 5080
+ENTRYPOINT ["dotnet", "DataHub.Api.dll"]
