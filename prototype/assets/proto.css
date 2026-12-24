@@ -29,10 +29,10 @@
   --c-info-bg: #F0F9FF;
 
   /* 尺寸 */
-  --sidebar-w: 236px;
+  --sidebar-w: 232px;
   --sidebar-rail: 68px;
   --topbar-h: 56px;
-  --radius: 10px;
+  --radius: 8px;
   --radius-sm: 6px;
   --font: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
@@ -222,7 +222,7 @@ body.rail .main { margin-left: var(--sidebar-rail); }
 .tab .tab-x:hover { background: #E2E8F0; color: var(--c-text); }
 
 /* 内容区 */
-.content { padding: 20px 22px 48px; max-width: 1680px; }
+.content { padding: 18px 22px 40px; max-width: 1680px; }
 
 .page-head {
   display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap;
@@ -357,6 +357,11 @@ table.table { width: 100%; border-collapse: separate; border-spacing: 0; font-si
 .table tbody td {
   padding: 9px 12px; border-bottom: 1px solid #F1F5F9; vertical-align: middle;
 }
+/* 数字、编码、时间不折行，避免金额/时间被挤成两行 */
+.table tbody td.num,
+.table tbody td.mono,
+.table tbody td .mono,
+.table tbody td .small.dim { white-space: nowrap; }
 .table tbody tr:hover td { background: #F8FAFC; }
 .table tbody tr:last-child td { border-bottom: 0; }
 .table .cell-2line { display: grid; gap: 1px; line-height: 1.4; }
@@ -405,14 +410,14 @@ table.table { width: 100%; border-collapse: separate; border-spacing: 0; font-si
 .tag-list { display: flex; flex-wrap: wrap; gap: 4px; }
 
 /* ============================ KPI ============================ */
-.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .kpi {
-  position: relative; padding: 14px 16px; overflow: hidden;
+  position: relative; padding: 12px 14px; overflow: hidden;
   background: #fff; border: 1px solid var(--c-border); border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
 }
 .kpi-label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--c-text-2); }
-.kpi-value { margin-top: 6px; font-size: 26px; font-weight: 600; letter-spacing: -.6px; font-variant-numeric: tabular-nums; }
+.kpi-value { margin-top: 5px; font-size: 24px; font-weight: 600; letter-spacing: -.6px; font-variant-numeric: tabular-nums; }
 .kpi-foot { margin-top: 2px; font-size: 11px; color: var(--c-text-3); }
 .kpi.is-brand {
   background: linear-gradient(135deg, #0F172A, #1E3A5F);
@@ -543,6 +548,22 @@ table.table { width: 100%; border-collapse: separate; border-spacing: 0; font-si
 /* 进度 / 水位线 */
 .bar { height: 6px; border-radius: 999px; background: #EEF2F7; overflow: hidden; }
 .bar > i { display: block; height: 100%; border-radius: 999px; background: var(--c-accent); }
+
+/* ============================ 行内展开明细（方案 A） ============================ */
+tr.is-selected > td { background: var(--c-info-bg); }
+tr.is-selected > td:first-child { box-shadow: inset 3px 0 0 var(--c-accent); }
+tr.detail-row > td { padding: 0 !important; background: #FCFDFE; border-bottom: 1px solid var(--c-border); }
+tr.detail-row:hover > td { background: #FCFDFE; }
+.inline-detail { display: grid; }
+.inline-detail-bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 16px; border-bottom: 1px dashed var(--c-border);
+}
+.inline-detail-bar .link-btn { margin-left: auto; }
+.inline-detail-body { padding: 14px 16px 16px; }
+.inline-detail-body .form-grid { gap: 12px; }
+.inline-detail-body > .card { box-shadow: none; }
+.inline-detail-body > .desc { border-radius: 6px; }
 
 /* ============================ 原型说明面板 ============================ */
 .spec-panel {

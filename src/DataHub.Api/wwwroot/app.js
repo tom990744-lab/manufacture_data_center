@@ -12,40 +12,91 @@
 
   const NAV_GROUPS = [
     { name: '系统管理', items: [
-      { key: 'users', label: '用户管理', perm: 'user:view' },
-      { key: 'roles', label: '角色管理', perm: 'role:view' },
-      { key: 'permissions', label: '权限管理', perm: 'permission:view' },
-      { key: 'orgs', label: '组织管理', perm: 'org:view' },
-      { key: 'audit', label: '审计日志', perm: 'auditlog:view' },
-      { key: 'settings', label: '系统设置', perm: '' }
+      { key: 'users', label: '用户管理', perm: 'user:view', icon: 'user' },
+      { key: 'roles', label: '角色管理', perm: 'role:view', icon: 'shield' },
+      { key: 'permissions', label: '权限管理', perm: 'permission:view', icon: 'key' },
+      { key: 'orgs', label: '组织管理', perm: 'org:view', icon: 'org' },
+      { key: 'audit', label: '审计日志', perm: 'auditlog:view', icon: 'clipboard' },
+      { key: 'settings', label: '系统设置', perm: '', icon: 'gear' }
     ]},
     { name: '数据接入', items: [
-      { key: 'connectors', label: '数据源管理', perm: 'connector:view' },
-      { key: 'mappings', label: '字段映射', perm: 'mapping:view' }
+      { key: 'connectors', label: '数据源管理', perm: 'connector:view', icon: 'database' },
+      { key: 'mappings', label: '字段映射', perm: 'mapping:view', icon: 'plug' }
     ]},
     { name: '主数据', items: [
-      { key: 'mdmCodes', label: '编码映射', perm: 'mdm:view' },
-      { key: 'mdmMaster', label: '主数据查询', perm: 'mdm:view' }
+      { key: 'mdmCodes', label: '编码映射', perm: 'mdm:view', icon: 'hash' },
+      { key: 'mdmMaster', label: '主数据查询', perm: 'mdm:view', icon: 'grid' }
     ]},
     { name: '调度中心', items: [
-      { key: 'syncJobs', label: '同步任务', perm: 'syncjob:view' },
-      { key: 'batches', label: '批次日志', perm: 'synclog:view' },
-      { key: 'errors', label: '同步异常', perm: 'synclog:view' }
+      { key: 'syncJobs', label: '同步任务', perm: 'syncjob:view', icon: 'clock' },
+      { key: 'batches', label: '批次日志', perm: 'synclog:view', icon: 'list' },
+      { key: 'errors', label: '同步异常', perm: 'synclog:view', icon: 'alert' }
     ]},
     { name: '数据中心', items: [
-      { key: 'orders', label: '标准单据', perm: 'standarddata:view' },
-      { key: 'reconcile', label: '业财对账', perm: 'reconcile:view' }
+      { key: 'orders', label: '标准单据', perm: 'standarddata:view', icon: 'doc' },
+      { key: 'reconcile', label: '业财对账', perm: 'reconcile:view', icon: 'chart' }
     ]},
     { name: '数据服务', items: [
-      { key: 'apps', label: '应用授权', perm: 'app:view' }
+      { key: 'apps', label: '应用授权', perm: 'app:view', icon: 'calendar' }
     ]}
   ];
+
+  /* ---------- 内联图标（1.8 描边，随文字颜色；与设计稿同一套路径） ---------- */
+  const ICONS = {
+    user: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>',
+    shield: '<path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6z"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="m10.9 12.1 8-8 2 2-2 2 2 2-2 2-2-2-2.9 2.9"/>',
+    org: '<rect x="4" y="3" width="16" height="6" rx="1.5"/><path d="M12 9v3M7.5 12h9M7.5 12v3M16.5 12v3"/><rect x="4" y="15" width="7" height="6" rx="1.5"/><rect x="13" y="15" width="7" height="6" rx="1.5"/>',
+    clipboard: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4"/><path d="m9 12 2 2 4-4"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/>',
+    database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+    plug: '<path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/>',
+    hash: '<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    list: '<path d="M4 7h16M4 12h16M4 17h10"/>',
+    alert: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+    doc: '<path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h5"/>',
+    chart: '<path d="M3 17l5-6 4 3 5-7 4 4"/>',
+    calendar: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    bell: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21a2 2 0 0 0 4 0"/>',
+    menu: '<path d="M3 5h18M3 12h18M3 19h18"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    download: '<path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 19h16"/>',
+    refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/>',
+    play: '<path d="M6 4l14 8-14 8z"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>'
+  };
 
   const TITLES = {
     users: '用户管理', roles: '角色管理', permissions: '权限管理', orgs: '组织管理', audit: '审计日志',
     connectors: '数据源管理', mappings: '字段映射', mdmCodes: '主数据编码映射', mdmMaster: '主数据查询',
     syncJobs: '同步任务', batches: '批次日志', errors: '同步异常', orders: '标准单据',
     reconcile: '业财对账', apps: '应用授权', profile: '个人中心', settings: '系统设置'
+  };
+
+  /* 页头描述：说明这一屏在业务里的位置与数据口径 */
+  const DESCS = {
+    users: '平台账号、所属组织与角色归属，支持启停用与密码重置。',
+    roles: '按岗位维护角色与权限组合，可配置数据范围与菜单可见性。',
+    permissions: '菜单、接口与按钮权限码，按模块分组只读展示。',
+    orgs: '组织树与 ERP 组织编码对照，作为数据范围的划分依据。',
+    audit: '登录、配置变更与数据导出的操作流水，保留 TraceId 便于回溯。',
+    connectors: '金蝶云星空与用友 U9 的连接器配置，凭证以密钥引用方式保存。',
+    mappings: '源字段到标准字段的映射规则，支持版本发布与在线试算。',
+    mdmCodes: '多源编码到标准主数据编码的归一结果，冲突项需人工仲裁后生效。',
+    mdmMaster: '物料、往来单位与员工的标准化主数据视图，向下游应用提供受控查询。',
+    syncJobs: '增量抽取任务的调度配置，按水位线驱动分页拉取。',
+    batches: '每次抽取的执行批次、耗时与成功失败计数，可按批次追查异常。',
+    errors: '抽取与入库失败的行级明细，支持按批次重试。',
+    orders: '7 类单据（销售、采购、出入库、应收应付、凭证）的统一视图，主表与明细均已完成标准化转换。',
+    reconcile: '业务单据与财务凭证按订单号 + 组织 + 期间比对，输出已匹配与差异项。',
+    apps: '下游应用的 AppKey、订阅主题与推送日志管理。',
+    settings: '内容区导航模式等本地偏好设置，保存后即时生效。',
+    profile: '账号资料、角色权限与密码维护。'
   };
 
   const OBJECT_TYPES = ['MATERIAL', 'PARTNER', 'ORG', 'EMPLOYEE', 'CUSTOMER', 'SUPPLIER', 'UNIT'];
@@ -97,12 +148,81 @@
           logging: false,
           loginError: '',
           page: 'users',
+          navSearch: '',
           collapsed: false,
           viewportH: window.innerHeight,
           navMode: localStorage.getItem('datahub.navMode') || 'breadcrumb',
           openedTabs: [],
           tabCtx: { visible: false, x: 0, y: 0, key: '' },
           navGroups: NAV_GROUPS,
+          // 视觉令牌：对齐设计稿方案 A（高密度工作台 · navy #0F172A / accent #0369A1）
+          theme: {
+            token: {
+              colorPrimary: '#0369A1',
+              colorInfo: '#0369A1',
+              colorSuccess: '#047857',
+              colorWarning: '#B45309',
+              colorError: '#DC2626',
+              colorLink: '#0369A1',
+              colorText: '#0F172A',
+              colorTextSecondary: '#475569',
+              colorTextTertiary: '#7C8AA0',
+              colorTextQuaternary: '#94A3B8',
+              colorBgLayout: '#F4F6F9',
+              colorBgContainer: '#FFFFFF',
+              colorBorder: '#CBD5E1',
+              colorBorderSecondary: '#E2E8F0',
+              colorFillAlter: '#F8FAFC',
+              colorFillSecondary: '#F1F5F9',
+              colorSuccessBg: '#ECFDF5',
+              colorSuccessBorder: '#A7F3D0',
+              colorWarningBg: '#FFFBEB',
+              colorWarningBorder: '#FDE68A',
+              colorErrorBg: '#FEF2F2',
+              colorErrorBorder: '#FECACA',
+              colorInfoBg: '#F0F9FF',
+              colorInfoBorder: '#BAE6FD',
+              borderRadius: 6,
+              borderRadiusSM: 5,
+              borderRadiusLG: 8,
+              fontSize: 13,
+              controlHeight: 32,
+              fontFamily: '"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif',
+              boxShadow: '0 1px 2px rgba(15,23,42,.05)',
+              boxShadowSecondary: '0 1px 2px rgba(15,23,42,.04), 0 10px 28px rgba(15,23,42,.08)'
+            },
+            components: {
+              Layout: { headerBg: '#FFFFFF', siderBg: '#0F172A', bodyBg: '#F4F6F9', headerHeight: 56, headerPadding: '0 20px' },
+              Menu: {
+                darkItemBg: 'transparent',
+                darkSubMenuItemBg: 'transparent',
+                darkItemColor: '#C7D2E1',
+                darkItemHoverColor: '#FFFFFF',
+                darkItemHoverBg: 'rgba(148,163,184,.12)',
+                darkItemSelectedBg: 'rgba(14,165,233,.16)',
+                darkItemSelectedColor: '#FFFFFF',
+                itemHeight: 34,
+                itemMarginInline: 10,
+                itemBorderRadius: 7
+              },
+              Card: { headerHeight: 46, headerFontSize: 13.5, paddingLG: 16 },
+              Table: {
+                headerBg: '#F8FAFC',
+                headerColor: '#475569',
+                headerSplitColor: '#E2E8F0',
+                borderColor: '#E2E8F0',
+                rowHoverBg: '#F8FAFC',
+                cellPaddingBlock: 8,
+                cellPaddingInline: 12,
+                cellFontSize: 13,
+                footerBg: '#FFFFFF'
+              },
+              Tabs: { inkBarColor: '#0369A1', itemSelectedColor: '#0369A1', itemColor: '#475569', horizontalItemPadding: '10px 14px' },
+              Drawer: { footerPaddingBlock: 12, footerPaddingInline: 18 },
+              Button: { primaryShadow: 'none', defaultShadow: 'none', fontWeight: 500 },
+              Breadcrumb: { itemColor: '#7C8AA0', lastItemColor: '#0F172A', separatorColor: '#CBD5E1' }
+            }
+          },
           filters: {
             users: { keyword: '', status: '' },
             roles: { keyword: '' },
@@ -175,6 +295,7 @@
 
       computed: {
         currentTitle() { return TITLES[this.page] || '数据中心平台'; },
+        currentDesc() { return DESCS[this.page] || ''; },
         userName() { return this.user.displayName || this.user.userName || '用户'; },
         userInitial() { return (this.user.displayName || this.user.userName || 'U').slice(0, 1); },
         visibleNavGroups() {
@@ -182,7 +303,6 @@
             .map(g => ({ name: g.name, items: g.items.filter(i => !i.perm || this.can(i.perm)) }))
             .filter(g => g.items.length);
         },
-        navSelectedKeys() { return [this.page]; },
         /* 表格可视高度：随窗口高度自适应（扣除头部、工具栏、表头与分页） */
         tableY() {
           const offset = this.navMode === 'tabs' ? 344 : 300;
@@ -537,7 +657,14 @@
 
       mounted() {
         this.onViewportResize = () => { this.viewportH = window.innerHeight; };
+        this.onHotkey = (e) => {
+          if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
+            e.preventDefault();
+            this.focusNavSearch();
+          }
+        };
         window.addEventListener('resize', this.onViewportResize);
+        window.addEventListener('keydown', this.onHotkey);
         if (this.token) {
           this.restoreSession();
         } else {
@@ -546,6 +673,7 @@
       },
       beforeUnmount() {
         if (this.onViewportResize) window.removeEventListener('resize', this.onViewportResize);
+        if (this.onHotkey) window.removeEventListener('keydown', this.onHotkey);
       },
 
       methods: {
@@ -647,7 +775,28 @@
           if (loaders[page]) loaders[page]();
         },
 
-        onMenuClick(info) { this.go(info.key); },
+        /* ---------- 侧栏：图标导航 + 顶栏搜索 ---------- */
+        navCount(key) {
+          if (key === 'errors') return this.errors.total || 0;
+          if (key === 'reconcile') {
+            return (this.reconcileStats.AMOUNT_DIFF || 0) + (this.reconcileStats.MISSING_FIN || 0)
+              + (this.reconcileStats.MISSING_BIZ || 0);
+          }
+          return 0;
+        },
+        focusNavSearch() {
+          const el = document.getElementById('nav-search');
+          if (el) { el.focus(); el.select(); }
+        },
+        onNavSearch() {
+          const kw = (this.navSearch || '').trim().toLowerCase();
+          if (!kw) return;
+          const items = this.visibleNavGroups.reduce((acc, g) => acc.concat(g.items), []);
+          const hit = items.find(i => i.label.toLowerCase().includes(kw) || i.key.toLowerCase().includes(kw));
+          if (!hit) { this.toast('未找到匹配的菜单', 'err'); return; }
+          this.go(hit.key);
+          this.navSearch = '';
+        },
 
         /* ---------- 页签（面包屑 / Tab 两种模式） ---------- */
         addTab(page) {
@@ -1684,7 +1833,38 @@
     };
   };
 
+  /* ---------- 组件：内联图标 ---------- */
+  const NavIcon = {
+    props: { name: { type: String, default: '' } },
+    setup(props) {
+      return () => {
+        const body = ICONS[props.name] || '';
+        return h('svg', {
+          viewBox: '0 0 24 24', width: 16, height: 16, fill: 'none', stroke: 'currentColor',
+          'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+          'aria-hidden': 'true', innerHTML: body
+        });
+      };
+    }
+  };
+
+  /* ---------- 组件：卡片（标题 + 口径提示 + 灰色筛选条） ---------- */
+  const PageCard = {
+    props: { title: { type: String, default: '' }, hint: { type: String, default: '' } },
+    setup(props, { slots }) {
+      return () => h(A.Card, { class: 'page-card', bordered: true }, {
+        title: () => (props.hint
+          ? [h('span', props.title), h('span', { class: 'card-hint' }, props.hint)]
+          : h('span', props.title)),
+        extra: slots.extra,
+        default: slots.default
+      });
+    }
+  };
+
   const app = Vue.createApp(window.createDataHubApp());
   app.use(A);
+  app.component('nav-icon', NavIcon);
+  app.component('page-card', PageCard);
   app.mount('#app');
 })();

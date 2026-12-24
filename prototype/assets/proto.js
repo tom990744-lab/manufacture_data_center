@@ -290,6 +290,44 @@
   }
 
   /* ------------------------------ 抽屉 / 弹窗 ------------------------------ */
+  /* 方案 A：表格行的「详情」改为行内展开，不再用覆盖式抽屉 */
+  function closeInlineDetail() {
+    document.querySelectorAll('tr.detail-row').forEach(function (n) { n.remove(); });
+    document.querySelectorAll('tr.is-selected').forEach(function (n) { n.classList.remove('is-selected'); });
+  }
+
+  function toggleInlineDetail(row, panel) {
+    var next = row.nextElementSibling;
+    if (next && next.classList.contains('detail-row')) {
+      closeInlineDetail();
+      return;
+    }
+    closeInlineDetail();
+
+    var cols = row.children.length;
+    var tr = el('tr', 'detail-row');
+    var td = document.createElement('td');
+    td.colSpan = cols;
+
+    var wrap = el('div', 'inline-detail');
+    var bar = el('div', 'inline-detail-bar',
+      '<span class="small dim">' + (panel.querySelector('.drawer-head h2') ? panel.querySelector('.drawer-head h2').textContent : '明细预览') + '</span>' +
+      '<button class="link-btn" type="button" data-inline-close>收起</button>');
+    var body = panel.querySelector('.drawer-body');
+    var content = el('div', 'inline-detail-body');
+    if (body) content.innerHTML = body.innerHTML;
+
+    wrap.appendChild(bar);
+    wrap.appendChild(content);
+    td.appendChild(wrap);
+    tr.appendChild(td);
+    row.parentNode.insertBefore(tr, row.nextSibling);
+    row.classList.add('is-selected');
+
+    bar.querySelector('[data-inline-close]').addEventListener('click', closeInlineDetail);
+    document.querySelectorAll('.drawer.is-open, .spec-panel.is-open, .modal.is-open').forEach(closePanel);
+  }
+
   function initOverlays() {
     document.querySelectorAll('[data-open]').forEach(function (trigger) {
       trigger.addEventListener('click', function (e) {
@@ -297,6 +335,12 @@
         var id = trigger.getAttribute('data-open');
         var panel = document.getElementById(id);
         if (!panel) return;
+        var row = trigger.closest('tr');
+        if (row && row.closest('table.table') && panel.classList.contains('drawer') &&
+            trigger.textContent.indexOf('详情') >= 0) {
+          toggleInlineDetail(row, panel);
+          return;
+        }
         document.querySelectorAll('.drawer.is-open, .spec-panel.is-open, .modal.is-open').forEach(closePanel);
         openPanel(panel);
       });

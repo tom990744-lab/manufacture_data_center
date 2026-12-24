@@ -8,6 +8,7 @@
 </head>
 <body>
 <div id="app">
+  <a-config-provider :theme="theme">
   <!-- ================= 登录 ================= -->
   <div v-if="!token" class="login-wrap">
     <div class="login-side">
@@ -49,37 +50,53 @@
 
   <!-- ================= 主框架 ================= -->
   <a-layout v-else class="shell">
-    <a-layout-sider v-model:collapsed="collapsed" :width="232" :collapsed-width="76" collapsible :trigger="null"
-                    class="side" :style="{ background: '#16233d' }">
+    <a-layout-sider v-model:collapsed="collapsed" :width="232" :collapsed-width="72" collapsible :trigger="null"
+                    class="side">
       <div class="side-brand" :class="{ collapsed: collapsed }">
-        <span class="logo-badge">DH</span><span v-show="!collapsed">数据中心平台</span>
+        <span class="logo-badge">DH</span>
+        <span class="brand-text" v-show="!collapsed">数据中心平台<em>DataHub · 制造数据中台</em></span>
       </div>
-      <a-menu theme="dark" mode="inline" :inline-collapsed="collapsed" :selected-keys="navSelectedKeys"
-              style="background:transparent;border-right:0" @click="onMenuClick">
-        <a-sub-menu v-for="group in visibleNavGroups" :key="group.name">
-          <template #title><span>{{ group.name }}</span></template>
-          <a-menu-item v-for="item in group.items" :key="item.key">{{ item.label }}</a-menu-item>
-        </a-sub-menu>
-      </a-menu>
-      <div class="side-foot" v-show="!collapsed">v1.0 · 演示环境<br />内置 Mock ERP 数据源</div>
+      <nav class="nav">
+        <div class="nav-group" v-for="group in visibleNavGroups" :key="group.name">
+          <div class="nav-group-title" v-show="!collapsed">{{ group.name }}</div>
+          <a v-for="item in group.items" :key="item.key" class="nav-item"
+             :class="{ 'is-active': page === item.key }" :title="item.label" href="#"
+             @click.prevent="go(item.key)">
+            <nav-icon :name="item.icon"></nav-icon>
+            <span v-show="!collapsed">{{ item.label }}</span>
+            <span class="nav-count" v-if="!collapsed && navCount(item.key)">{{ navCount(item.key) }}</span>
+          </a>
+        </div>
+      </nav>
+      <div class="side-foot" v-show="!collapsed">
+        <b>环境</b> 演示 · v1.0<br />
+        <b>数据源</b> 金蝶云星空 / 用友 U9
+      </div>
     </a-layout-sider>
 
     <a-layout>
       <a-layout-header class="topbar">
-        <a-button type="text" class="sider-toggle" :title="collapsed ? '展开菜单' : '收起菜单'"
-                  @click="collapsed = !collapsed">{{ collapsed ? '☰' : '«' }}</a-button>
-        <a-breadcrumb v-if="navMode === 'breadcrumb'">
-          <a-breadcrumb-item>数据中心平台</a-breadcrumb-item>
-          <a-breadcrumb-item>{{ currentTitle }}</a-breadcrumb-item>
-        </a-breadcrumb>
-        <span v-else class="nav-current">{{ currentTitle }}</span>
-        <div style="flex:1"></div>
+        <button type="button" class="icon-btn" :title="collapsed ? '展开菜单' : '收起菜单'"
+                @click="collapsed = !collapsed">
+          <nav-icon name="menu"></nav-icon>
+        </button>
+        <div class="crumbs">
+          <span>数据中心</span><span class="sep">/</span><strong>{{ currentTitle }}</strong>
+        </div>
+        <div class="cmdk" @click="focusNavSearch">
+          <nav-icon name="search"></nav-icon>
+          <input id="nav-search" v-model="navSearch" placeholder="搜索菜单，如 映射 / 对账" aria-label="搜索菜单"
+                 @keyup.enter="onNavSearch" />
+          <kbd>⌘K</kbd>
+        </div>
+        <button type="button" class="icon-btn" title="通知">
+          <nav-icon name="bell"></nav-icon>
+        </button>
         <a-dropdown>
-          <a-space class="user-chip">
-            <a-avatar :style="{ backgroundColor: '#1f5eff' }">{{ userInitial }}</a-avatar>
-            <span>{{ userName }}</span>
-            <span class="small muted">{{ user.orgName || '—' }}</span>
-          </a-space>
+          <div class="user-chip">
+            <div class="avatar">{{ userInitial }}</div>
+            <div class="user-meta"><b>{{ user.userName || userName }}</b><span>{{ user.displayName || user.orgName || '—' }}</span></div>
+          </div>
           <template #overlay>
             <a-menu @click="onUserMenu">
               <a-menu-item key="profile">个人中心</a-menu-item>
@@ -120,8 +137,74 @@
       </div>
 
       <a-layout-content class="content">
+        <!-- 页头：定位 + 主操作 -->
+        <div class="page-head">
+          <div>
+            <h1>{{ currentTitle }}</h1>
+            <p class="desc">{{ currentDesc }}</p>
+          </div>
+          <div class="page-actions">
+            <a-button v-if="page === 'users' && can('user:edit')" type="primary" @click="openUser()">
+              <nav-icon name="plus"></nav-icon>新增用户
+            </a-button>
+            <a-button v-if="page === 'roles' && can('role:edit')" type="primary" @click="openRole()">
+              <nav-icon name="plus"></nav-icon>新增角色
+            </a-button>
+            <a-button v-if="page === 'orgs' && can('org:edit')" type="primary" @click="openOrg()">
+              <nav-icon name="plus"></nav-icon>新增组织
+            </a-button>
+            <a-button v-if="page === 'connectors' && can('connector:edit')" type="primary" @click="openConnector()">
+              <nav-icon name="plus"></nav-icon>新增数据源
+            </a-button>
+            <a-button v-if="page === 'mappings'" @click="openPreview()">
+              <nav-icon name="play"></nav-icon>映射试算
+            </a-button>
+            <a-button v-if="page === 'mappings' && can('mapping:edit')" type="primary" @click="openMapping()">
+              <nav-icon name="plus"></nav-icon>新增映射
+            </a-button>
+            <a-button v-if="page === 'mdmCodes'" @click="exportFile('/mdm/export', { objectType: filters.mdm.objectType }, '主数据编码映射.csv')">
+              <nav-icon name="download"></nav-icon>导出
+            </a-button>
+            <a-button v-if="page === 'mdmCodes'" @click="downloadTemplate">
+              <nav-icon name="download"></nav-icon>下载模板
+            </a-button>
+            <a-button v-if="page === 'mdmCodes' && can('mdm:edit')" @click="triggerImport">
+              <nav-icon name="doc"></nav-icon>导入
+            </a-button>
+            <a-button v-if="page === 'mdmCodes' && can('mdm:edit')" type="primary" @click="openMdmMapping()">
+              <nav-icon name="plus"></nav-icon>新增映射
+            </a-button>
+            <a-button v-if="page === 'syncJobs' && can('syncjob:edit')" type="primary" @click="openJob()">
+              <nav-icon name="plus"></nav-icon>新增任务
+            </a-button>
+            <a-button v-if="page === 'batches'" @click="loadBatches(1)">
+              <nav-icon name="refresh"></nav-icon>刷新
+            </a-button>
+            <a-button v-if="page === 'errors' && can('synclog:retry')" @click="batchRetry">
+              <nav-icon name="refresh"></nav-icon>按批次重试
+            </a-button>
+            <a-button v-if="page === 'audit' && can('auditlog:export')"
+                      @click="exportFile('/audit-logs/export', filters.audit, '审计日志.csv')">
+              <nav-icon name="download"></nav-icon>导出
+            </a-button>
+            <a-button v-if="page === 'orders' && can('standarddata:export')"
+                      @click="exportFile('/standard-orders/export', filters.orders, '标准单据.csv')">
+              <nav-icon name="download"></nav-icon>导出
+            </a-button>
+            <a-button v-if="page === 'reconcile'" @click="recalc">
+              <nav-icon name="refresh"></nav-icon>重新计算
+            </a-button>
+            <a-button v-if="page === 'reconcile' && can('reconcile:export')" type="primary"
+                      @click="exportFile('/reconciliation/export', filters.reconcile, '业财对账.csv')">
+              <nav-icon name="download"></nav-icon>导出差异
+            </a-button>
+            <a-button v-if="page === 'apps' && can('app:edit')" type="primary" @click="openApp()">
+              <nav-icon name="plus"></nav-icon>新增应用
+            </a-button>
+          </div>
+        </div>
         <!-- ---------------- 用户管理 ---------------- -->
-        <a-card v-if="page === 'users'" title="用户管理" class="page-card">
+        <page-card v-if="page === 'users'" title="用户列表" hint="支持按账号、姓名与状态筛选">
           <template #extra>
             <a-space wrap>
               <a-input v-model:value="filters.users.keyword" placeholder="账号 / 姓名" style="width:200px" allow-clear
@@ -129,33 +212,27 @@
               <a-select v-model:value="filters.users.status" style="width:130px" :options="selectOptions.status"
                         @change="loadUsers(1)"></a-select>
               <a-button @click="loadUsers(1)">查询</a-button>
-              <a-button type="primary" v-if="can('user:edit')" @click="openUser()">新增用户</a-button>
             </a-space>
           </template>
           <a-table :locale="tableLocale" size="middle" row-key="id" :columns="colUsers" :data-source="users.items"
                    :pagination="pager(users, loadUsers)" :scroll="{ x: 1200, y: tableY }"></a-table>
-        </a-card>
+        </page-card>
 
         <!-- ---------------- 角色管理 ---------------- -->
-        <a-card v-if="page === 'roles'" title="角色管理" class="page-card">
+        <page-card v-if="page === 'roles'" title="角色列表" hint="角色编码全局唯一">
           <template #extra>
             <a-space wrap>
               <a-input v-model:value="filters.roles.keyword" placeholder="角色编码 / 名称" style="width:200px" allow-clear
                        @press-enter="loadRoles(1)"></a-input>
               <a-button @click="loadRoles(1)">查询</a-button>
-              <a-button type="primary" v-if="can('role:edit')" @click="openRole()">新增角色</a-button>
             </a-space>
           </template>
           <a-table :locale="tableLocale" size="middle" row-key="id" :columns="colRoles" :data-source="roles.items"
                    :pagination="pager(roles, loadRoles)" :scroll="{ x: 1180, y: tableY }"></a-table>
-        </a-card>
+        </page-card>
 
         <!-- ---------------- 权限管理 ---------------- -->
         <div v-if="page === 'permissions'" class="stack">
-          <div class="page-title">
-            <h3>权限管理</h3>
-            <span class="muted small">菜单、接口与按钮权限码，按模块分组只读展示</span>
-          </div>
           <a-card v-for="m in permissions.modules" :key="m.module" class="page-card"
                   :title="moduleText(m.module) + ' · ' + m.items.length + ' 项'">
             <a-table :locale="tableLocale" size="small" row-key="id" :columns="colPermissionItems" :data-source="m.items" :pagination="false"></a-table>
@@ -163,19 +240,13 @@
         </div>
 
         <!-- ---------------- 组织管理 ---------------- -->
-        <a-card v-if="page === 'orgs'" title="组织管理" class="page-card">
-          <template #extra>
-            <a-space wrap>
-              <span class="muted small">组织树与 ERP 组织编码对照</span>
-              <a-button type="primary" v-if="can('org:edit')" @click="openOrg()">新增组织</a-button>
-            </a-space>
-          </template>
+        <page-card v-if="page === 'orgs'" title="组织列表" hint="树形结构按层级缩进展示">
           <a-table :locale="tableLocale" size="middle" row-key="id" :columns="colOrgs" :data-source="orgsFlat"
                    :pagination="false" :scroll="{ x: 1100, y: tableY }"></a-table>
-        </a-card>
+        </page-card>
 
         <!-- ---------------- 审计日志 ---------------- -->
-        <a-card v-if="page === 'audit'" title="审计日志" class="page-card">
+        <page-card v-if="page === 'audit'" title="操作流水" hint="默认按时间倒序，保留最近 90 天">
           <template #extra>
             <a-space wrap>
               <a-input v-model:value="filters.audit.module" placeholder="模块" style="width:150px" allow-clear
@@ -185,16 +256,14 @@
               <a-select v-model:value="filters.audit.result" style="width:130px" :options="selectOptions.auditResult"
                         @change="loadAudit(1)"></a-select>
               <a-button @click="loadAudit(1)">查询</a-button>
-              <a-button v-if="can('auditlog:export')"
-                        @click="exportFile('/audit-logs/export', filters.audit, '审计日志.csv')">导出</a-button>
             </a-space>
           </template>
           <a-table :locale="tableLocale" size="middle" row-key="id" :columns="colAudit" :data-source="audit.items"
                    :pagination="pager(audit, loadAudit)" :scroll="{ x: 1400, y: tableY }"></a-table>
-        </a-card>
+        </page-card>
 
         <!-- ---------------- 数据源管理 ---------------- -->
-        <a-card v-if="page === 'connectors'" title="数据源管理" class="page-card">
+        <page-card v-if="page === 'connectors'" title="连接器列表" hint="凭证仅显示引用名，不回显明文">
           <template #extra>
             <a-space wrap>
               <a-select v-model:value="filters.connectors.systemType" style="width:160px"
@@ -202,15 +271,14 @@
               <a-input v-model:value="filters.connectors.keyword" placeholder="连接器名称 / 账套" style="width:200px"
                        allow-clear @press-enter="loadConnectors(1)"></a-input>
               <a-button @click="loadConnectors(1)">查询</a-button>
-              <a-button type="primary" v-if="can('connector:edit')" @click="openConnector()">新增数据源</a-button>
             </a-space>
           </template>
           <a-table :locale="tableLocale" size="middle" row-key="id" :columns="colConnectors" :data-source="connectors.items"
                    :pagination="pager(connectors, loadConnectors)" :scroll="{ x: 1650, y: tableY }"></a-table>
-        </a-card>
+        </page-card>
 
         <!-- ---------------- 字段映射 ---------------- -->
-        <a-card v-if="page === 'mappings'" title="字段映射" class="page-card">
+        <page-card v-if="page === 'mappings'" title="映射规则" hint="按来源系统与业务对象筛选">
           <template #extra>
             <a-space wrap>
               <a-select v-model:value="filters.mappings.sourceSystem" style="width:160px"
@@ -221,16 +289,14 @@
               <a-input v-model:value="filters.mappings.keyword" placeholder="源字段 / 目标字段" style="width:190px"
                        allow-clear @press-enter="loadMappings(1)"></a-input>
               <a-button @click="loadMappings(1)">查询</a-button>
-              <a-button @click="openPreview">映射试算</a-button>
-              <a-button type="primary" v-if="can('mapping:edit')" @click="openMapping()">新增映射</a-button>
             </a-space>
           </template>
           <a-table :locale="tableLocale" size="middle" row-key="id" :columns="colMappings" :data-source="mappings.items"
                    :pagination="pager(mappings, loadMappings)" :scroll="{ x: 1450, y: tableY }"></a-table>
-        </a-card>
+        </page-card>
 
         <!-- ---------------- 编码映射 ---------------- -->
-        <a-card v-if="page === 'mdmCodes'" title="主数据编码映射" class="page-card">
+        <page-card v-if="page === 'mdmCodes'" title="编码映射列表" hint="冲突项需人工仲裁后生效">
           <template #extra>
             <a-space wrap>
               <a-tag color="error">冲突 {{ mdmMeta.conflictCount }} 条</a-tag>
@@ -241,16 +307,12 @@
                        allow-clear @press-enter="loadMdmMappings(1)"></a-input>
               <a-checkbox v-model:checked="filters.mdm.conflictOnly" @change="loadMdmMappings(1)">仅看冲突</a-checkbox>
               <a-button @click="loadMdmMappings(1)">查询</a-button>
-              <a-button @click="exportFile('/mdm/export', { objectType: filters.mdm.objectType }, '主数据编码映射.csv')">导出</a-button>
-              <a-button v-if="can('mdm:edit')" @click="downloadTemplate">下载模板</a-button>
-              <a-button v-if="can('mdm:edit')" @click="triggerImport">导入</a-button>
               <input ref="importFile" type="file" accept=".xlsx" style="display:none" @change="importMdm" />
-              <a-button type="primary" v-if="can('mdm:edit')" @click="openMdmMapping()">新增映射</a-button>
             </a-space>
           </template>
           <a-table :locale="tableLocale" size="middle" row-key="id" :columns="colMdmCodes" :data-source="mdmMappings.items"
                    :pagination="pager(mdmMappings, loadMdmMappings)" :scroll="{ x: 1550, y: tableY }"></a-table>
-        </a-card>
+        </page-card>
 
         <!-- ---------------- 主数据查询 ---------------- -->
         <div v-if="page === 'mdmMaster'" class="stack">
@@ -259,29 +321,33 @@
               <a-card class="kpi brand" :bordered="false">
                 <a-statistic title="物料主数据" :value="mdmSummary.materialCount || 0"></a-statistic>
                 <div class="kpi-foot">来自多源归一</div>
+                <span class="kpi-icon"><nav-icon name="box"></nav-icon></span>
               </a-card>
             </a-col>
             <a-col :span="6">
               <a-card class="kpi">
                 <a-statistic title="往来单位" :value="mdmSummary.partnerCount || 0"></a-statistic>
                 <div class="kpi-foot">客户 / 供应商</div>
+                <span class="kpi-icon"><nav-icon name="users"></nav-icon></span>
               </a-card>
             </a-col>
             <a-col :span="6">
               <a-card class="kpi">
                 <a-statistic title="员工主数据" :value="mdmSummary.employeeCount || 0"></a-statistic>
                 <div class="kpi-foot">组织人员</div>
+                <span class="kpi-icon"><nav-icon name="user"></nav-icon></span>
               </a-card>
             </a-col>
             <a-col :span="6">
               <a-card class="kpi">
                 <a-statistic title="编码映射" :value="mdmSummary.total || 0"></a-statistic>
                 <div class="kpi-foot">冲突 {{ mdmSummary.conflictCount || 0 }} 条</div>
+                <span class="kpi-icon"><nav-icon name="hash"></nav-icon></span>
               </a-card>
             </a-col>
           </a-row>
 
-          <a-card title="主数据查询" class="page-card">
+          <page-card title="主数据列表" hint="物料 / 往来单位 / 员工分页签查看">
             <template #extra>
               <a-space wrap>
                 <a-input v-model:value="mdmKeyword" placeholder="编码 / 名称" style="width:220px" allow-clear
@@ -303,25 +369,24 @@
                          :pagination="pager(mdmRows, loadMdmTab)" :scroll="{ x: 900, y: tableY }"></a-table>
               </a-tab-pane>
             </a-tabs>
-          </a-card>
+          </page-card>
         </div>
 
         <!-- ---------------- 同步任务 ---------------- -->
-        <a-card v-if="page === 'syncJobs'" title="同步任务" class="page-card">
+        <page-card v-if="page === 'syncJobs'" title="任务列表" hint="支持手工触发与启停用">
           <template #extra>
             <a-space wrap>
               <a-input v-model:value="filters.jobs.keyword" placeholder="任务编码 / 名称" style="width:200px" allow-clear
                        @press-enter="loadJobs"></a-input>
               <a-button @click="loadJobs">查询</a-button>
-              <a-button type="primary" v-if="can('syncjob:edit')" @click="openJob()">新增任务</a-button>
             </a-space>
           </template>
           <a-table :locale="tableLocale" size="middle" row-key="id" :columns="colJobs" :data-source="jobs.items"
                    :pagination="pager(jobs, loadJobs)" :scroll="{ x: 1800, y: tableY }"></a-table>
-        </a-card>
+        </page-card>
 
         <!-- ---------------- 批次日志 ---------------- -->
-        <a-card v-if="page === 'batches'" title="同步批次" class="page-card">
+        <page-card v-if="page === 'batches'" title="批次列表" hint="点击批次号查看异常分组">
           <template #extra>
             <a-space wrap>
               <a-input v-model:value="filters.batches.batchNo" placeholder="批次号" style="width:200px" allow-clear
@@ -329,29 +394,27 @@
               <a-select v-model:value="filters.batches.status" style="width:140px"
                         :options="selectOptions.batchStatus" @change="loadBatches(1)"></a-select>
               <a-button @click="loadBatches(1)">查询</a-button>
-              <a-button @click="loadBatches(1)">刷新</a-button>
             </a-space>
           </template>
           <a-table :locale="tableLocale" size="middle" row-key="batchNo" :columns="colBatches" :data-source="batches.items"
                    :pagination="pager(batches, loadBatches)" :scroll="{ x: 1650, y: tableY }"></a-table>
-        </a-card>
+        </page-card>
 
         <!-- ---------------- 同步异常 ---------------- -->
-        <a-card v-if="page === 'errors'" title="同步异常" class="page-card">
+        <page-card v-if="page === 'errors'" title="异常明细" hint="可按批次重试失败行">
           <template #extra>
             <a-space wrap>
               <a-input v-model:value="filters.errors.batchNo" placeholder="批次号" style="width:200px" allow-clear
                        @press-enter="loadErrors(1)"></a-input>
               <a-button @click="loadErrors(1)">查询</a-button>
-              <a-button v-if="can('synclog:retry')" @click="batchRetry">按批次重试</a-button>
             </a-space>
           </template>
           <a-table :locale="tableLocale" size="middle" row-key="id" :columns="colErrors" :data-source="errors.items"
                    :pagination="pager(errors, loadErrors)" :scroll="{ x: 1500, y: tableY }"></a-table>
-        </a-card>
+        </page-card>
 
         <!-- ---------------- 标准单据 ---------------- -->
-        <a-card v-if="page === 'orders'" title="标准单据" class="page-card">
+        <page-card v-if="page === 'orders'" title="单据列表" hint="默认按更新时间倒序，明细行已标准化">
           <template #extra>
             <a-space wrap>
               <a-select v-model:value="filters.orders.billType" style="width:150px"
@@ -361,13 +424,11 @@
               <a-input v-model:value="filters.orders.billNo" placeholder="单据号 / 来源单号" style="width:190px"
                        allow-clear @press-enter="loadOrders(1)"></a-input>
               <a-button @click="loadOrders(1)">查询</a-button>
-              <a-button v-if="can('standarddata:export')"
-                        @click="exportFile('/standard-orders/export', filters.orders, '标准单据.csv')">导出</a-button>
             </a-space>
           </template>
           <a-table :locale="tableLocale" size="middle" row-key="id" :columns="colOrders" :data-source="orders.items"
                    :pagination="pager(orders, loadOrders)" :scroll="{ x: 1600, y: tableY }"></a-table>
-        </a-card>
+        </page-card>
 
         <!-- ---------------- 业财对账 ---------------- -->
         <div v-if="page === 'reconcile'" class="stack">
@@ -376,18 +437,21 @@
               <a-card class="kpi">
                 <a-statistic title="对账组合" :value="reconcile.total || 0"></a-statistic>
                 <div class="kpi-foot">订单号 + 组织 + 期间</div>
+                <span class="kpi-icon"><nav-icon name="chart"></nav-icon></span>
               </a-card>
             </a-col>
             <a-col :span="6">
               <a-card class="kpi">
                 <a-statistic title="已匹配" :value="reconcileStats.MATCHED || 0" :value-style="{ color: 'var(--ok)' }"></a-statistic>
                 <div class="kpi-foot">业务与财务一致</div>
+                <span class="kpi-icon"><nav-icon name="check"></nav-icon></span>
               </a-card>
             </a-col>
             <a-col :span="6">
               <a-card class="kpi">
                 <a-statistic title="金额差异" :value="reconcileStats.AMOUNT_DIFF || 0" :value-style="{ color: 'var(--warn)' }"></a-statistic>
                 <div class="kpi-foot">需人工核查</div>
+                <span class="kpi-icon"><nav-icon name="alert"></nav-icon></span>
               </a-card>
             </a-col>
             <a-col :span="6">
@@ -395,11 +459,12 @@
                 <a-statistic title="缺失单据" :value="(reconcileStats.MISSING_FIN || 0) + (reconcileStats.MISSING_BIZ || 0)"
                              :value-style="{ color: 'var(--danger)' }"></a-statistic>
                 <div class="kpi-foot">业务 / 财务单边</div>
+                <span class="kpi-icon"><nav-icon name="alert"></nav-icon></span>
               </a-card>
             </a-col>
           </a-row>
 
-          <a-card title="业财对账" class="page-card">
+          <page-card title="对账结果" hint="差异项支持导出核查">
             <template #extra>
               <a-space wrap>
                 <a-input v-model:value="filters.reconcile.period" placeholder="期间，如 2026-12" style="width:170px"
@@ -407,33 +472,29 @@
                 <a-select v-model:value="filters.reconcile.matchStatus" style="width:170px"
                           :options="selectOptions.matchStatus" @change="loadReconcile(1)"></a-select>
                 <a-button @click="loadReconcile(1)">查询</a-button>
-                <a-button @click="recalc">重新计算</a-button>
-                <a-button v-if="can('reconcile:export')"
-                          @click="exportFile('/reconciliation/export', filters.reconcile, '业财对账.csv')">导出差异</a-button>
               </a-space>
             </template>
             <a-table :locale="tableLocale" size="middle" row-key="id" :columns="colReconcile" :data-source="reconcile.items"
                      :pagination="pager(reconcile, loadReconcile)" :scroll="{ x: 1450, y: tableY }"></a-table>
-          </a-card>
+          </page-card>
         </div>
 
         <!-- ---------------- 应用授权 ---------------- -->
-        <a-card v-if="page === 'apps'" title="下游应用授权" class="page-card">
+        <page-card v-if="page === 'apps'" title="应用列表" hint="AppKey 仅显示前 8 位">
           <template #extra>
             <a-space wrap>
               <a-input v-model:value="filters.apps.keyword" placeholder="应用名称 / AppKey" style="width:210px"
                        allow-clear @press-enter="loadApps(1)"></a-input>
               <a-button @click="loadApps(1)">查询</a-button>
-              <a-button type="primary" v-if="can('app:edit')" @click="openApp()">新增应用</a-button>
             </a-space>
           </template>
           <a-table :locale="tableLocale" size="middle" row-key="id" :columns="colApps" :data-source="apps.items"
                    :pagination="pager(apps, loadApps)" :scroll="{ x: 1500, y: tableY }"></a-table>
-        </a-card>
+        </page-card>
 
         <!-- ---------------- 个人中心 ---------------- -->
         <!-- ---------------- 系统设置 ---------------- -->
-        <a-card v-if="page === 'settings'" title="系统设置" class="page-card">
+        <page-card v-if="page === 'settings'" title="运行偏好" hint="设置保存在本地浏览器">
           <a-form layout="vertical" style="max-width:640px">
             <a-form-item label="内容区导航模式">
               <a-radio-group :value="navMode" @change="onNavModeChange">
@@ -462,7 +523,7 @@
             <a-descriptions-item label="所属组织">{{ user.orgName || '—' }}</a-descriptions-item>
             <a-descriptions-item label="权限数量">{{ perms.length }}</a-descriptions-item>
           </a-descriptions>
-        </a-card>
+        </page-card>
 
         <div v-if="page === 'profile'" class="stack">
           <a-row :gutter="16">
@@ -705,6 +766,7 @@
       </a-layout-content>
     </a-layout>
   </a-layout>
+  </a-config-provider>
 </div>
 
 <script src="/vendor/vue.global.prod.js"></script>
