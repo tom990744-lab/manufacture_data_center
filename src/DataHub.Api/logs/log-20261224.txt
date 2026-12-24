@@ -559,3 +559,220 @@
 2026-12-24 15:40:00.092 [INF] 95238c820728745c4b91013fe0622d82 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 1.0448ms
 2026-12-24 15:40:00.092 [INF]  Received HTTP response headers after 1.8833ms - 200
 2026-12-24 15:40:00.092 [INF]  End processing HTTP request after 2.4299ms - 200
+2026-12-24 15:45:00.119 [INF]  定时任务已触发 8 B20261224012
+2026-12-24 15:45:00.125 [WRN]  凭证引用 ENV:U9_APP_SECRET 未在环境变量中配置，演示环境使用内置模拟密钥
+2026-12-24 15:45:00.127 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:45:00.127 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:45:00.132 [INF] fe07341bdb3322f4429a927ae8377bf1 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+2026-12-24 15:45:00.132 [INF] fe07341bdb3322f4429a927ae8377bf1 Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:45:00.133 [INF] fe07341bdb3322f4429a927ae8377bf1 Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-24 15:45:00.133 [INF] fe07341bdb3322f4429a927ae8377bf1 Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:45:00.133 [INF] fe07341bdb3322f4429a927ae8377bf1 HTTP POST /mock-erp/u9/bill/query => 200 (0ms)
+2026-12-24 15:45:00.133 [INF] fe07341bdb3322f4429a927ae8377bf1 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 1.1658ms
+2026-12-24 15:45:00.134 [INF]  Received HTTP response headers after 6.4068ms - 200
+2026-12-24 15:45:00.134 [INF]  End processing HTTP request after 6.7847ms - 200
+2026-12-24 15:45:00.159 [INF]  Sync batch completed B20261224012 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=40ms
+2026-12-24 15:45:00.163 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:45:00.164 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:45:00.164 [INF] 1864e8bf278d1d4d1a6b854f3fee5688 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+2026-12-24 15:45:00.165 [INF] 1864e8bf278d1d4d1a6b854f3fee5688 Executing endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:45:00.165 [INF] 1864e8bf278d1d4d1a6b854f3fee5688 Writing value of type '<>f__AnonymousType11`3' as Json.
+2026-12-24 15:45:00.165 [INF] 1864e8bf278d1d4d1a6b854f3fee5688 Executed endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:45:00.165 [INF] 1864e8bf278d1d4d1a6b854f3fee5688 HTTP POST /mock-erp/callback => 200 (0ms)
+2026-12-24 15:45:00.165 [INF]  Received HTTP response headers after 1.6934ms - 200
+2026-12-24 15:45:00.166 [INF]  End processing HTTP request after 2.2394ms - 200
+2026-12-24 15:45:00.166 [INF] 1864e8bf278d1d4d1a6b854f3fee5688 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 1.5487ms
+2026-12-24 15:50:00.024 [INF]  定时任务已触发 8 B20261224013
+2026-12-24 15:50:00.032 [WRN]  凭证引用 ENV:U9_APP_SECRET 未在环境变量中配置，演示环境使用内置模拟密钥
+2026-12-24 15:50:00.032 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/u9/oauth/login
+2026-12-24 15:50:00.032 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/u9/oauth/login
+2026-12-24 15:50:00.039 [INF] 18c058a3d1eaf815fc1669c5473e2494 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/oauth/login - application/json; charset=utf-8 null
+2026-12-24 15:50:00.039 [INF] 18c058a3d1eaf815fc1669c5473e2494 Executing endpoint 'HTTP: POST /mock-erp/u9/oauth/login'
+2026-12-24 15:50:00.039 [INF] 18c058a3d1eaf815fc1669c5473e2494 Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-24 15:50:00.039 [INF] 18c058a3d1eaf815fc1669c5473e2494 Executed endpoint 'HTTP: POST /mock-erp/u9/oauth/login'
+2026-12-24 15:50:00.039 [INF] 18c058a3d1eaf815fc1669c5473e2494 HTTP POST /mock-erp/u9/oauth/login => 200 (0ms)
+2026-12-24 15:50:00.039 [INF] 18c058a3d1eaf815fc1669c5473e2494 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/oauth/login - 200 null application/json; charset=utf-8 0.7012ms
+2026-12-24 15:50:00.040 [INF]  Received HTTP response headers after 7.3677ms - 200
+2026-12-24 15:50:00.040 [INF]  End processing HTTP request after 7.8686ms - 200
+2026-12-24 15:50:00.043 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:50:00.043 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:50:00.044 [INF] cbbf4a9fa04628204df2a3f87c899f4e Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+2026-12-24 15:50:00.044 [INF] cbbf4a9fa04628204df2a3f87c899f4e Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:50:00.045 [INF] cbbf4a9fa04628204df2a3f87c899f4e Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-24 15:50:00.045 [INF] cbbf4a9fa04628204df2a3f87c899f4e Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:50:00.045 [INF] cbbf4a9fa04628204df2a3f87c899f4e HTTP POST /mock-erp/u9/bill/query => 200 (0ms)
+2026-12-24 15:50:00.045 [INF] cbbf4a9fa04628204df2a3f87c899f4e Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 1.2133ms
+2026-12-24 15:50:00.045 [INF]  Received HTTP response headers after 2.232ms - 200
+2026-12-24 15:50:00.046 [INF]  End processing HTTP request after 2.784ms - 200
+2026-12-24 15:50:00.073 [INF]  Sync batch completed B20261224013 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=47ms
+2026-12-24 15:50:00.077 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:50:00.077 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:50:00.078 [INF] 16a27f3f7cdddf9579ba444662fe0a7e Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+2026-12-24 15:50:00.078 [INF] 16a27f3f7cdddf9579ba444662fe0a7e Executing endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:50:00.078 [INF] 16a27f3f7cdddf9579ba444662fe0a7e Writing value of type '<>f__AnonymousType11`3' as Json.
+2026-12-24 15:50:00.079 [INF] 16a27f3f7cdddf9579ba444662fe0a7e Executed endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:50:00.079 [INF] 16a27f3f7cdddf9579ba444662fe0a7e HTTP POST /mock-erp/callback => 200 (0ms)
+2026-12-24 15:50:00.079 [INF] 16a27f3f7cdddf9579ba444662fe0a7e Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 1.1923ms
+2026-12-24 15:50:00.079 [INF]  Received HTTP response headers after 1.7633ms - 200
+2026-12-24 15:50:00.079 [INF]  End processing HTTP request after 2.3777ms - 200
+2026-12-24 15:55:00.134 [INF]  定时任务已触发 8 B20261224014
+2026-12-24 15:55:00.138 [WRN]  凭证引用 ENV:U9_APP_SECRET 未在环境变量中配置，演示环境使用内置模拟密钥
+2026-12-24 15:55:00.140 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:55:00.140 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:55:00.145 [INF] c66adfe1dec0e721fb8d9b7670edc25e Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+2026-12-24 15:55:00.145 [INF] c66adfe1dec0e721fb8d9b7670edc25e Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:55:00.145 [INF] c66adfe1dec0e721fb8d9b7670edc25e Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-24 15:55:00.146 [INF] c66adfe1dec0e721fb8d9b7670edc25e Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:55:00.146 [INF] c66adfe1dec0e721fb8d9b7670edc25e HTTP POST /mock-erp/u9/bill/query => 200 (0ms)
+2026-12-24 15:55:00.146 [INF] c66adfe1dec0e721fb8d9b7670edc25e Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 1.2838ms
+2026-12-24 15:55:00.146 [INF]  Received HTTP response headers after 5.3769ms - 200
+2026-12-24 15:55:00.146 [INF]  End processing HTTP request after 5.6465ms - 200
+2026-12-24 15:55:00.171 [INF]  Sync batch completed B20261224014 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=38ms
+2026-12-24 15:55:00.176 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:55:00.176 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:55:00.177 [INF] 3a2dc820a6d77c8c1f30118ad5e5012b Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+2026-12-24 15:55:00.177 [INF] 3a2dc820a6d77c8c1f30118ad5e5012b Executing endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:55:00.177 [INF] 3a2dc820a6d77c8c1f30118ad5e5012b Writing value of type '<>f__AnonymousType11`3' as Json.
+2026-12-24 15:55:00.177 [INF] 3a2dc820a6d77c8c1f30118ad5e5012b Executed endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:55:00.177 [INF] 3a2dc820a6d77c8c1f30118ad5e5012b HTTP POST /mock-erp/callback => 200 (0ms)
+2026-12-24 15:55:00.178 [INF]  Received HTTP response headers after 1.532ms - 200
+2026-12-24 15:55:00.178 [INF] 3a2dc820a6d77c8c1f30118ad5e5012b Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 0.9893ms
+2026-12-24 15:55:00.178 [INF]  End processing HTTP request after 2.0326ms - 200
+2026-12-24 16:00:00.030 [INF]  定时任务已触发 8 B20261224015
+2026-12-24 16:00:00.039 [WRN]  凭证引用 ENV:U9_APP_SECRET 未在环境变量中配置，演示环境使用内置模拟密钥
+2026-12-24 16:00:00.045 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 16:00:00.046 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 16:00:00.053 [INF] bd7f2876a7e11f070bd6817fa6ffb1d6 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+2026-12-24 16:00:00.054 [INF] bd7f2876a7e11f070bd6817fa6ffb1d6 Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 16:00:00.054 [INF] bd7f2876a7e11f070bd6817fa6ffb1d6 Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-24 16:00:00.055 [INF] bd7f2876a7e11f070bd6817fa6ffb1d6 Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 16:00:00.055 [INF] bd7f2876a7e11f070bd6817fa6ffb1d6 HTTP POST /mock-erp/u9/bill/query => 200 (1ms)
+2026-12-24 16:00:00.055 [INF] bd7f2876a7e11f070bd6817fa6ffb1d6 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 1.8796ms
+2026-12-24 16:00:00.055 [INF]  Received HTTP response headers after 9.4774ms - 200
+2026-12-24 16:00:00.055 [INF]  End processing HTTP request after 10.0229ms - 200
+2026-12-24 16:00:00.089 [INF]  Sync batch completed B20261224015 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=58ms
+2026-12-24 16:00:00.093 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 16:00:00.094 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 16:00:00.095 [INF] 5a6e1a529b325f1a6f8b8206b4dd2398 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+2026-12-24 16:00:00.095 [INF] 5a6e1a529b325f1a6f8b8206b4dd2398 Executing endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 16:00:00.095 [INF] 5a6e1a529b325f1a6f8b8206b4dd2398 Writing value of type '<>f__AnonymousType11`3' as Json.
+2026-12-24 16:00:00.096 [INF] 5a6e1a529b325f1a6f8b8206b4dd2398 Executed endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 16:00:00.096 [INF] 5a6e1a529b325f1a6f8b8206b4dd2398 HTTP POST /mock-erp/callback => 200 (0ms)
+2026-12-24 16:00:00.096 [INF] 5a6e1a529b325f1a6f8b8206b4dd2398 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 1.4465ms
+2026-12-24 16:00:00.096 [INF]  Received HTTP response headers after 2.2878ms - 200
+2026-12-24 16:00:00.096 [INF]  End processing HTTP request after 2.9377ms - 200
+2026-12-24 16:00:00.184 [INF]  定时任务已触发 1 B20261224016
+2026-12-24 16:00:00.202 [INF]  业财对账预计算完成：3 条
+2026-12-24 16:00:00.203 [INF]  Sync batch completed B20261224016 dws_reconcile_hourly ok=3 fail=0 status=SUCCESS elapsed=19ms
+2026-12-24 16:00:00.206 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 16:00:00.206 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 16:00:00.206 [INF] f79e0258a147e572f2073703d5966eb8 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 150
+2026-12-24 16:00:00.206 [INF] f79e0258a147e572f2073703d5966eb8 Executing endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 16:00:00.206 [INF] f79e0258a147e572f2073703d5966eb8 Writing value of type '<>f__AnonymousType11`3' as Json.
+2026-12-24 16:00:00.206 [INF] f79e0258a147e572f2073703d5966eb8 Executed endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 16:00:00.206 [INF] f79e0258a147e572f2073703d5966eb8 HTTP POST /mock-erp/callback => 200 (0ms)
+2026-12-24 16:00:00.207 [INF] f79e0258a147e572f2073703d5966eb8 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 0.5147ms
+2026-12-24 16:00:00.207 [INF]  Received HTTP response headers after 0.8623ms - 200
+2026-12-24 16:00:00.207 [INF]  End processing HTTP request after 1.1584ms - 200
+2026-12-24 16:05:00.011 [INF]  定时任务已触发 10 B20261224017
+2026-12-24 16:05:00.015 [WRN]  凭证引用 ENV:U9_APP_SECRET 未在环境变量中配置，演示环境使用内置模拟密钥
+2026-12-24 16:05:00.017 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 16:05:00.017 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 16:05:00.025 [INF] 9c002823029f872b6199d9e342c52ae3 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+2026-12-24 16:05:00.026 [INF] 9c002823029f872b6199d9e342c52ae3 Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 16:05:00.027 [INF] 9c002823029f872b6199d9e342c52ae3 Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-24 16:05:00.028 [INF] 9c002823029f872b6199d9e342c52ae3 Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 16:05:00.028 [INF] 9c002823029f872b6199d9e342c52ae3 HTTP POST /mock-erp/u9/bill/query => 200 (2ms)
+2026-12-24 16:05:00.028 [INF] 9c002823029f872b6199d9e342c52ae3 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 2.8104ms
+2026-12-24 16:05:00.028 [INF]  Received HTTP response headers after 11.1457ms - 200
+2026-12-24 16:05:00.028 [INF]  End processing HTTP request after 11.5335ms - 200
+2026-12-24 16:05:00.079 [INF]  Sync batch completed B20261224017 u9_material_incr ok=2 fail=0 status=SUCCESS elapsed=67ms
+2026-12-24 16:05:00.083 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 16:05:00.083 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 16:05:00.084 [INF] 350d48bb42332334298471c3d4eac8ad Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 177
+2026-12-24 16:05:00.084 [INF] 350d48bb42332334298471c3d4eac8ad Executing endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 16:05:00.084 [INF] 350d48bb42332334298471c3d4eac8ad Writing value of type '<>f__AnonymousType11`3' as Json.
+2026-12-24 16:05:00.085 [INF] 350d48bb42332334298471c3d4eac8ad Executed endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 16:05:00.085 [INF] 350d48bb42332334298471c3d4eac8ad HTTP POST /mock-erp/callback => 200 (1ms)
+2026-12-24 16:05:00.086 [INF] 350d48bb42332334298471c3d4eac8ad Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 1.806ms
+2026-12-24 16:05:00.086 [INF]  Received HTTP response headers after 2.7081ms - 200
+2026-12-24 16:05:00.086 [INF]  End processing HTTP request after 3.293ms - 200
+2026-12-24 16:05:00.141 [INF]  定时任务已触发 8 B20261224018
+2026-12-24 16:05:00.145 [WRN]  凭证引用 ENV:U9_APP_SECRET 未在环境变量中配置，演示环境使用内置模拟密钥
+2026-12-24 16:05:00.147 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 16:05:00.147 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 16:05:00.147 [INF] 36c3b1a4229a59013cbcbe2a80823b2c Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+2026-12-24 16:05:00.147 [INF] 36c3b1a4229a59013cbcbe2a80823b2c Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 16:05:00.148 [INF] 36c3b1a4229a59013cbcbe2a80823b2c Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-24 16:05:00.148 [INF] 36c3b1a4229a59013cbcbe2a80823b2c Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 16:05:00.148 [INF] 36c3b1a4229a59013cbcbe2a80823b2c HTTP POST /mock-erp/u9/bill/query => 200 (0ms)
+2026-12-24 16:05:00.148 [INF] 36c3b1a4229a59013cbcbe2a80823b2c Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 0.4397ms
+2026-12-24 16:05:00.148 [INF]  Received HTTP response headers after 0.7395ms - 200
+2026-12-24 16:05:00.148 [INF]  End processing HTTP request after 0.9485ms - 200
+2026-12-24 16:05:00.170 [INF]  Sync batch completed B20261224018 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=28ms
+2026-12-24 16:05:00.172 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 16:05:00.172 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 16:05:00.173 [INF] 59ed0a83882fa65228632c6c75c725a4 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+2026-12-24 16:05:00.173 [INF] 59ed0a83882fa65228632c6c75c725a4 Executing endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 16:05:00.173 [INF] 59ed0a83882fa65228632c6c75c725a4 Writing value of type '<>f__AnonymousType11`3' as Json.
+2026-12-24 16:05:00.173 [INF] 59ed0a83882fa65228632c6c75c725a4 Executed endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 16:05:00.173 [INF] 59ed0a83882fa65228632c6c75c725a4 HTTP POST /mock-erp/callback => 200 (0ms)
+2026-12-24 16:05:00.173 [INF] 59ed0a83882fa65228632c6c75c725a4 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 0.7304ms
+2026-12-24 16:05:00.173 [INF]  Received HTTP response headers after 1.1712ms - 200
+2026-12-24 16:05:00.174 [INF]  End processing HTTP request after 1.4208ms - 200
+2026-12-24 16:10:00.030 [INF]  定时任务已触发 8 B20261224019
+2026-12-24 16:10:00.041 [WRN]  凭证引用 ENV:U9_APP_SECRET 未在环境变量中配置，演示环境使用内置模拟密钥
+2026-12-24 16:10:00.042 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/u9/oauth/login
+2026-12-24 16:10:00.042 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/u9/oauth/login
+2026-12-24 16:10:00.051 [INF] 45f17eef8636716b97c60897406e794f Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/oauth/login - application/json; charset=utf-8 null
+2026-12-24 16:10:00.051 [INF] 45f17eef8636716b97c60897406e794f Executing endpoint 'HTTP: POST /mock-erp/u9/oauth/login'
+2026-12-24 16:10:00.052 [INF] 45f17eef8636716b97c60897406e794f Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-24 16:10:00.052 [INF] 45f17eef8636716b97c60897406e794f Executed endpoint 'HTTP: POST /mock-erp/u9/oauth/login'
+2026-12-24 16:10:00.052 [INF] 45f17eef8636716b97c60897406e794f HTTP POST /mock-erp/u9/oauth/login => 200 (0ms)
+2026-12-24 16:10:00.052 [INF] 45f17eef8636716b97c60897406e794f Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/oauth/login - 200 null application/json; charset=utf-8 1.4383ms
+2026-12-24 16:10:00.052 [INF]  Received HTTP response headers after 10.2028ms - 200
+2026-12-24 16:10:00.053 [INF]  End processing HTTP request after 10.9199ms - 200
+2026-12-24 16:10:00.057 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 16:10:00.057 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 16:10:00.057 [INF] ecd6d5fb8b40bbd8b9db87e0f6c52198 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+2026-12-24 16:10:00.058 [INF] ecd6d5fb8b40bbd8b9db87e0f6c52198 Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 16:10:00.058 [INF] ecd6d5fb8b40bbd8b9db87e0f6c52198 Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-24 16:10:00.058 [INF] ecd6d5fb8b40bbd8b9db87e0f6c52198 Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 16:10:00.059 [INF] ecd6d5fb8b40bbd8b9db87e0f6c52198 HTTP POST /mock-erp/u9/bill/query => 200 (1ms)
+2026-12-24 16:10:00.059 [INF] ecd6d5fb8b40bbd8b9db87e0f6c52198 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 1.5472ms
+2026-12-24 16:10:00.059 [INF]  Received HTTP response headers after 2.3577ms - 200
+2026-12-24 16:10:00.059 [INF]  End processing HTTP request after 2.7989ms - 200
+2026-12-24 16:10:00.086 [INF]  Sync batch completed B20261224019 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=56ms
+2026-12-24 16:10:00.089 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 16:10:00.090 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 16:10:00.090 [INF] fc5cc488b8d0645796432cb6f5ee7c47 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+2026-12-24 16:10:00.091 [INF] fc5cc488b8d0645796432cb6f5ee7c47 Executing endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 16:10:00.091 [INF] fc5cc488b8d0645796432cb6f5ee7c47 Writing value of type '<>f__AnonymousType11`3' as Json.
+2026-12-24 16:10:00.091 [INF] fc5cc488b8d0645796432cb6f5ee7c47 Executed endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 16:10:00.091 [INF] fc5cc488b8d0645796432cb6f5ee7c47 HTTP POST /mock-erp/callback => 200 (0ms)
+2026-12-24 16:10:00.091 [INF] fc5cc488b8d0645796432cb6f5ee7c47 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 0.9565ms
+2026-12-24 16:10:00.091 [INF]  Received HTTP response headers after 1.6985ms - 200
+2026-12-24 16:10:00.091 [INF]  End processing HTTP request after 2.2323ms - 200
+2026-12-24 16:15:00.134 [INF]  定时任务已触发 8 B20261224020
+2026-12-24 16:15:00.139 [WRN]  凭证引用 ENV:U9_APP_SECRET 未在环境变量中配置，演示环境使用内置模拟密钥
+2026-12-24 16:15:00.143 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 16:15:00.143 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 16:15:00.150 [INF] f35a51607229b0ddd7bc3215f328c646 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+2026-12-24 16:15:00.151 [INF] f35a51607229b0ddd7bc3215f328c646 Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 16:15:00.151 [INF] f35a51607229b0ddd7bc3215f328c646 Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-24 16:15:00.151 [INF] f35a51607229b0ddd7bc3215f328c646 Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 16:15:00.151 [INF] f35a51607229b0ddd7bc3215f328c646 HTTP POST /mock-erp/u9/bill/query => 200 (0ms)
+2026-12-24 16:15:00.152 [INF] f35a51607229b0ddd7bc3215f328c646 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 1.3017ms
+2026-12-24 16:15:00.152 [INF]  Received HTTP response headers after 8.6063ms - 200
+2026-12-24 16:15:00.152 [INF]  End processing HTTP request after 9.0157ms - 200
+2026-12-24 16:15:00.181 [INF]  Sync batch completed B20261224020 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=48ms
+2026-12-24 16:15:00.187 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 16:15:00.188 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 16:15:00.188 [INF] f45daa42a9bbdd5aae04198376f3dec6 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+2026-12-24 16:15:00.189 [INF] f45daa42a9bbdd5aae04198376f3dec6 Executing endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 16:15:00.189 [INF] f45daa42a9bbdd5aae04198376f3dec6 Writing value of type '<>f__AnonymousType11`3' as Json.
+2026-12-24 16:15:00.189 [INF] f45daa42a9bbdd5aae04198376f3dec6 Executed endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 16:15:00.189 [INF] f45daa42a9bbdd5aae04198376f3dec6 HTTP POST /mock-erp/callback => 200 (0ms)
+2026-12-24 16:15:00.190 [INF] f45daa42a9bbdd5aae04198376f3dec6 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 1.2633ms
+2026-12-24 16:15:00.190 [INF]  Received HTTP response headers after 1.881ms - 200
+2026-12-24 16:15:00.190 [INF]  End processing HTTP request after 2.5131ms - 200

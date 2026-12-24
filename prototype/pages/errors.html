@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>同步异常 · 制造数据中台原型</title>
+<link rel="stylesheet" href="../assets/proto.css" />
+</head>
+<body data-page="errors" data-root="../">
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="tabsbar" id="tabsbar" hidden></div>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>同步异常</h1>
+          <p class="desc">字段映射失败、主数据未匹配、幂等冲突等行级异常在此集中处理。重试会从 ODS 原文重放映射与入库，成功不重复计数。</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn" type="button" data-confirm="将按当前筛选条件批量重试所有待处理异常，确认继续？" data-confirm-ok="批量重试">按批次重试</button>
+        </div>
+      </div>
+
+      <section class="card" data-table-scope>
+        <div class="filterbar">
+          <input class="input w-220" type="search" placeholder="搜索批次号" data-filter="text" aria-label="搜索批次号" />
+          <input class="input w-220" type="search" placeholder="搜索错误码 / 幂等键" data-filter="text" aria-label="搜索错误码" />
+          <select class="select w-150" data-filter="status" aria-label="按处理状态筛选">
+            <option value="">全部状态</option>
+            <option value="PENDING">待处理</option>
+            <option value="RETRIED">已重试</option>
+          </select>
+          <button class="btn" type="button" data-reset>重置</button>
+          <span class="spacer"></span>
+          <span class="tag tag-red">待处理 3</span>
+          <span class="small dim">共 <b data-count>5</b> 条</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table" data-table>
+            <thead>
+              <tr>
+                <th style="width:200px">批次</th>
+                <th style="width:130px">来源系统</th>
+                <th style="width:170px">错误码</th>
+                <th>错误信息</th>
+                <th style="width:200px">幂等键</th>
+                <th style="width:110px">处理状态</th>
+                <th style="width:170px">发生时间</th>
+                <th style="width:90px">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-status="PENDING">
+                <td><span class="mono">B20261223161000-9D4E</span></td>
+                <td>用友 U9</td>
+                <td><span class="tag tag-red">SYNC_MAPPING_MISS</span></td>
+                <td><div class="small" style="max-width:420px">供应商编码 KD.SUP.0999 未找到标准编码映射，行已跳过</div></td>
+                <td><span class="mono">U9_CLOUD|PO-2026-000912|1</span></td>
+                <td><span class="pill pill-warn">待处理</span></td>
+                <td><span class="small dim">2026-12-23 16:10:22</span></td>
+                <td><button class="link-btn" type="button" data-toast="重试成功，异常已标记为已处理">重试</button></td>
+              </tr>
+              <tr data-status="PENDING">
+                <td><span class="mono">B20261223142500-7B2C</span></td>
+                <td>金蝶云星空</td>
+                <td><span class="tag tag-red">SYNC_DATE_PARSE</span></td>
+                <td><div class="small" style="max-width:420px">字段 bizDate 的值 "2026/12/31" 无法按 yyyy-MM-dd 解析</div></td>
+                <td><span class="mono">KINGDEE_CLOUD|FIN-2026-0318|1</span></td>
+                <td><span class="pill pill-warn">待处理</span></td>
+                <td><span class="small dim">2026-12-23 14:25:41</span></td>
+                <td><button class="link-btn" type="button" data-toast="重试成功，异常已标记为已处理">重试</button></td>
+              </tr>
+              <tr data-status="PENDING">
+                <td><span class="mono">B20261223142500-7B2C</span></td>
+                <td>金蝶云星空</td>
+                <td><span class="tag tag-red">SYNC_MDM_CONFLICT</span></td>
+                <td><div class="small" style="max-width:420px">客户 C000999 存在有效期重叠的编码映射，无法确定标准编码</div></td>
+                <td><span class="mono">KINGDEE_CLOUD|FIN-2026-0319|1</span></td>
+                <td><span class="pill pill-warn">待处理</span></td>
+                <td><span class="small dim">2026-12-23 14:25:42</span></td>
+                <td><button class="link-btn" type="button" data-toast="仍失败：冲突映射未仲裁，已累计重试次数" data-toast-type="err">重试</button></td>
+              </tr>
+              <tr data-status="RETRIED">
+                <td><span class="mono">B20261222113000-2B6D</span></td>
+                <td>用友 U9</td>
+                <td><span class="tag tag-red">SYNC_MAPPING_MISS</span></td>
+                <td><div class="small" style="max-width:420px">物料编码 U9-MAT-10099 未找到标准编码映射，行已跳过</div></td>
+                <td><span class="mono">U9_CLOUD|OUT-2026-004431|2</span></td>
+                <td><span class="pill pill-ok">已重试</span></td>
+                <td><span class="small dim">2026-12-22 11:31:08</span></td>
+                <td><span class="dim small">—</span></td>
+              </tr>
+              <tr data-status="RETRIED">
+                <td><span class="mono">B20261222113000-2B6D</span></td>
+                <td>用友 U9</td>
+                <td><span class="tag tag-red">SYNC_AMOUNT_FORMAT</span></td>
+                <td><div class="small" style="max-width:420px">金额字段包含千分位符 "1,200.00"，需先清洗再转换</div></td>
+                <td><span class="mono">U9_CLOUD|OUT-2026-004432|1</span></td>
+                <td><span class="pill pill-ok">已重试</span></td>
+                <td><span class="small dim">2026-12-22 11:31:09</span></td>
+                <td><span class="dim small">—</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <span>共 5 条 · 每页 20 条</span>
+          <div class="pager-pages">
+            <button type="button" class="is-active" aria-current="page">1</button>
+            <span class="goto">跳至 <input class="input input-sm" value="1" aria-label="页码" /> 页</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="notice notice-info" style="margin-top:16px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <div>重试规则：从 ODS 原文重放映射与入库，成功后异常状态置为「已重试」且批次成功数 +1；仍失败则累计重试次数，不影响原批次统计。</div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script type="application/json" id="page-meta">
+{
+  "title": "同步异常",
+  "route": "/errors",
+  "perms": ["synclog:view", "synclog:retry"],
+  "apis": ["GET /sync-errors", "POST /sync-errors/{id}/retry", "POST /sync-errors/batch-retry"],
+  "purpose": "处理批次里的行级失败：定位失败原因、按条或按批次重放，避免为少量脏数据整批重跑。",
+  "interactions": [
+    { "trigger": "点击行内「重试」", "result": "从 ODS 原文重放该行；成功则状态变为已重试，失败则提示原因并累计次数" },
+    { "trigger": "点击「按批次重试」", "result": "二次确认后按当前筛选批量提交，返回成功 / 失败条数" },
+    { "trigger": "按批次号或错误码搜索", "result": "表格过滤，待处理数量同步变化" }
+  ],
+  "states": [
+    "错误码区分映射缺失、字典冲突、日期解析、金额格式等类型。",
+    "已重试行不再展示重试入口，避免重复计数。",
+    "同一幂等键重复重试不会产生重复单据行。"
+  ],
+  "notes": [
+    "错误信息列建议限宽 + tooltip 全文，避免长文本撑破表格。",
+    "批量重试属于写操作，React 版应在提交后禁用按钮并展示进度。"
+  ]
+}
+</script>
+<script type="application/json" id="tabs-seed">["batches", "errors", "orders"]</script>
+<script src="../assets/proto.js"></script>
+</body>
+</html>

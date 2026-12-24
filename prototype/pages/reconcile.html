@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>业财对账 · 制造数据中台原型</title>
+<link rel="stylesheet" href="../assets/proto.css" />
+</head>
+<body data-page="reconcile" data-root="../">
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="tabsbar" id="tabsbar" hidden></div>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>业财对账</h1>
+          <p class="desc">按「订单号 + 组织 + 期间」比对业务单据与财务单据的金额。每次重算全量替换结果表，差异需业务与财务共同确认。</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn" type="button" data-confirm="重算将全量替换当前对账结果（约 2 秒），确认继续？" data-confirm-ok="重新计算">重新计算</button>
+          <button class="btn btn-primary" type="button" data-toast="已导出对账差异.csv">导出差异</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi is-brand">
+          <div class="kpi-label">对账组合</div>
+          <div class="kpi-value">3</div>
+          <div class="kpi-foot">订单号 + 组织 + 期间</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">已匹配</div>
+          <div class="kpi-value" style="color:var(--c-success)">1</div>
+          <div class="kpi-foot">业务与财务金额一致</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">金额差异</div>
+          <div class="kpi-value" style="color:var(--c-warning)">1</div>
+          <div class="kpi-foot">差额 1 200.0000 CNY</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">缺失单据</div>
+          <div class="kpi-value" style="color:var(--c-danger)">1</div>
+          <div class="kpi-foot">财务单边缺失 1 条</div>
+        </div>
+      </div>
+
+      <section class="card" style="margin-top:16px" data-table-scope>
+        <div class="filterbar">
+          <input class="input w-180" type="search" placeholder="期间，如 2026-12" data-filter="text" aria-label="按期间筛选" />
+          <select class="select w-170" data-filter="status" aria-label="按对账状态筛选">
+            <option value="">全部状态</option>
+            <option value="MATCHED">MATCHED</option>
+            <option value="AMOUNT_DIFF">AMOUNT_DIFF</option>
+            <option value="MISSING_FIN">MISSING_FIN</option>
+            <option value="MISSING_BIZ">MISSING_BIZ</option>
+          </select>
+          <button class="btn" type="button" data-reset>重置</button>
+          <span class="spacer"></span>
+          <span class="small dim">共 <b data-count>3</b> 条 · 最近计算 2026-12-24 09:00</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table" data-table>
+            <thead>
+              <tr>
+                <th style="width:150px">组织</th>
+                <th style="width:100px">期间</th>
+                <th style="width:190px">订单号</th>
+                <th style="width:150px">状态</th>
+                <th style="width:100px" class="align-right">业务单数</th>
+                <th style="width:100px" class="align-right">财务单数</th>
+                <th style="width:150px" class="align-right">业务金额</th>
+                <th style="width:150px" class="align-right">财务金额</th>
+                <th style="width:140px" class="align-right">差异</th>
+                <th style="width:170px">更新时间</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-status="MATCHED">
+                <td>苏州制造一厂</td>
+                <td>2026-12</td>
+                <td><span class="mono">SO-2026-000118</span></td>
+                <td><span class="pill pill-ok">MATCHED</span></td>
+                <td class="num">1</td>
+                <td class="num">1</td>
+                <td class="num mono">128 400.0000</td>
+                <td class="num mono">128 400.0000</td>
+                <td class="num mono">0.0000</td>
+                <td><span class="small dim">2026-12-24 09:00:12</span></td>
+              </tr>
+              <tr data-status="AMOUNT_DIFF">
+                <td>苏州制造二厂</td>
+                <td>2026-12</td>
+                <td><span class="mono">SO-2026-000119</span></td>
+                <td><span class="pill pill-warn">AMOUNT_DIFF</span></td>
+                <td class="num">1</td>
+                <td class="num">1</td>
+                <td class="num mono">36 900.0000</td>
+                <td class="num mono">35 700.0000</td>
+                <td class="num mono" style="color:var(--c-danger)">1 200.0000</td>
+                <td><span class="small dim">2026-12-24 09:00:12</span></td>
+              </tr>
+              <tr data-status="MISSING_FIN">
+                <td>苏州制造一厂</td>
+                <td>2026-12</td>
+                <td><span class="mono">PO-2026-000912</span></td>
+                <td><span class="pill pill-danger">MISSING_FIN</span></td>
+                <td class="num">1</td>
+                <td class="num">0</td>
+                <td class="num mono">48 600.0000</td>
+                <td class="num dim">—</td>
+                <td class="num mono" style="color:var(--c-danger)">48 600.0000</td>
+                <td><span class="small dim">2026-12-24 09:00:12</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <span>共 3 条 · 每页 20 条</span>
+          <div class="pager-pages">
+            <button type="button" class="is-active" aria-current="page">1</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="notice notice-warn" style="margin-top:16px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+        <div><b>1 条金额差异、1 条财务单边缺失待处理。</b>金额差异通常来自折扣或税额口径不一致；缺失单据多为财务未及时入账，需在源系统补录后重算。</div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script type="application/json" id="page-meta">
+{
+  "title": "业财对账",
+  "route": "/reconcile",
+  "perms": ["reconcile:view", "reconcile:export"],
+  "apis": ["GET /reconciliation", "POST /reconciliation/recalc", "GET /reconciliation/export"],
+  "purpose": "把业务侧单据与财务侧单据按订单号 + 组织 + 期间对撞，暴露金额差异与单边缺失，作为月度结账前的检查清单。",
+  "interactions": [
+    { "trigger": "按期间 / 状态筛选", "result": "表格过滤，KPI 保持全量口径并注明最近计算时间" },
+    { "trigger": "点击「重新计算」", "result": "二次确认后全量重算并刷新结果，提示完成" },
+    { "trigger": "点击「导出差异」", "result": "导出当前筛选下的差异明细 CSV" }
+  ],
+  "states": [
+    "四种结果：MATCHED / AMOUNT_DIFF / MISSING_FIN / MISSING_BIZ。",
+    "差异金额 = 业务金额 − 财务金额，非零时以红色强调。",
+    "每次重算全量替换结果表，不做增量合并。"
+  ],
+  "notes": [
+    "KPI 与列表应来自同一接口的 stats 字段，避免两处口径不一致。",
+    "重算属于耗时操作，React 版建议按钮 loading + 结果推送或轮询。"
+  ]
+}
+</script>
+<script type="application/json" id="tabs-seed">["orders", "reconcile", "apps"]</script>
+<script src="../assets/proto.js"></script>
+</body>
+</html>

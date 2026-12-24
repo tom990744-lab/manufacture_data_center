@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>标准单据 · 制造数据中台原型</title>
+<link rel="stylesheet" href="../assets/proto.css" />
+</head>
+<body data-page="orders" data-root="../">
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="tabsbar" id="tabsbar" hidden></div>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>标准单据</h1>
+          <p class="desc">7 类单据（销售订单、采购订单、销售出库、采购入库、应收、应付、凭证）的统一视图，主表字段与明细行均已完成标准化转换。</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn" type="button" data-toast="已按当前筛选条件导出标准单据.csv">导出</button>
+        </div>
+      </div>
+
+      <section class="card" data-table-scope>
+        <div class="filterbar">
+          <select class="select w-160" data-filter="text" aria-label="按单据类型筛选">
+            <option value="">全部类型</option>
+            <option value="SALES_ORDER">销售订单</option>
+            <option value="PURCHASE_ORDER">采购订单</option>
+            <option value="OUTBOUND">销售出库</option>
+            <option value="INBOUND">采购入库</option>
+            <option value="RECEIVABLE">应收单</option>
+            <option value="PAYABLE">应付单</option>
+            <option value="VOUCHER">凭证</option>
+          </select>
+          <select class="select w-140" data-filter="text" aria-label="按来源系统筛选">
+            <option value="">全部来源</option>
+            <option value="金蝶">金蝶云星空</option>
+            <option value="用友">用友 U9</option>
+          </select>
+          <input class="input w-220" type="search" placeholder="搜索单据号 / 来源单号" data-filter="text" aria-label="搜索单据号" />
+          <button class="btn" type="button" data-reset>重置</button>
+          <span class="spacer"></span>
+          <span class="small dim">共 <b data-count>7</b> 条</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table" data-table>
+            <thead>
+              <tr>
+                <th style="width:190px">单据号</th>
+                <th style="width:130px">类型</th>
+                <th style="width:130px">来源</th>
+                <th style="width:150px">组织</th>
+                <th style="width:170px">往来单位</th>
+                <th style="width:150px" class="align-right">金额</th>
+                <th style="width:100px">期间</th>
+                <th style="width:80px" class="align-right">明细</th>
+                <th style="width:170px">更新时间</th>
+                <th style="width:90px">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-status="ACTIVE">
+                <td><span class="mono">SO-2026-000118</span></td>
+                <td><span class="tag tag-blue">销售订单</span></td>
+                <td><span class="tag">用友 U9</span></td>
+                <td>苏州制造一厂</td>
+                <td><span class="mono">C000123</span></td>
+                <td class="num mono">128 400.0000 CNY</td>
+                <td>2026-12</td>
+                <td class="num">2</td>
+                <td><span class="small dim">2026-12-24 09:05:31</span></td>
+                <td><button class="link-btn" type="button" data-open="drawer-order">详情</button></td>
+              </tr>
+              <tr data-status="ACTIVE">
+                <td><span class="mono">SO-2026-000119</span></td>
+                <td><span class="tag tag-blue">销售订单</span></td>
+                <td><span class="tag">用友 U9</span></td>
+                <td>苏州制造二厂</td>
+                <td><span class="mono">C000123</span></td>
+                <td class="num mono">36 900.0000 CNY</td>
+                <td>2026-12</td>
+                <td class="num">1</td>
+                <td><span class="small dim">2026-12-24 09:05:31</span></td>
+                <td><button class="link-btn" type="button" data-open="drawer-order">详情</button></td>
+              </tr>
+              <tr data-status="ACTIVE">
+                <td><span class="mono">PO-2026-000912</span></td>
+                <td><span class="tag tag-blue">采购订单</span></td>
+                <td><span class="tag">用友 U9</span></td>
+                <td>苏州制造一厂</td>
+                <td><span class="mono">SUP-0088</span></td>
+                <td class="num mono">48 600.0000 CNY</td>
+                <td>2026-12</td>
+                <td class="num">1</td>
+                <td><span class="small dim">2026-12-23 16:10:18</span></td>
+                <td><button class="link-btn" type="button" data-open="drawer-order">详情</button></td>
+              </tr>
+              <tr data-status="ACTIVE">
+                <td><span class="mono">OUT-2026-004431</span></td>
+                <td><span class="tag tag-blue">销售出库</span></td>
+                <td><span class="tag">用友 U9</span></td>
+                <td>苏州制造一厂</td>
+                <td><span class="mono">C000123</span></td>
+                <td class="num mono">21 300.0000 CNY</td>
+                <td>2026-12</td>
+                <td class="num">2</td>
+                <td><span class="small dim">2026-12-23 09:20:05</span></td>
+                <td><button class="link-btn" type="button" data-open="drawer-order">详情</button></td>
+              </tr>
+              <tr data-status="ACTIVE">
+                <td><span class="mono">REC-2026-000207</span></td>
+                <td><span class="tag tag-blue">应收单</span></td>
+                <td><span class="tag tag-orange">金蝶云星空</span></td>
+                <td>苏州制造一厂</td>
+                <td><span class="mono">C000123</span></td>
+                <td class="num mono">128 400.0000 CNY</td>
+                <td>2026-12</td>
+                <td class="num">1</td>
+                <td><span class="small dim">2026-12-24 08:25:44</span></td>
+                <td><button class="link-btn" type="button" data-open="drawer-order">详情</button></td>
+              </tr>
+              <tr data-status="ACTIVE">
+                <td><span class="mono">PAY-2026-000318</span></td>
+                <td><span class="tag tag-blue">应付单</span></td>
+                <td><span class="tag tag-orange">金蝶云星空</span></td>
+                <td>苏州制造一厂</td>
+                <td><span class="mono">SUP-0088</span></td>
+                <td class="num mono">48 600.0000 CNY</td>
+                <td>2026-12</td>
+                <td class="num">1</td>
+                <td><span class="small dim">2026-12-24 08:25:44</span></td>
+                <td><button class="link-btn" type="button" data-open="drawer-order">详情</button></td>
+              </tr>
+              <tr data-status="ACTIVE">
+                <td><span class="mono">VCH-2026-000506</span></td>
+                <td><span class="tag tag-blue">凭证</span></td>
+                <td><span class="tag tag-orange">金蝶云星空</span></td>
+                <td>集团管理总部</td>
+                <td><span class="dim">—</span></td>
+                <td class="num mono">12 040.0000 CNY</td>
+                <td>2026-12</td>
+                <td class="num">1</td>
+                <td><span class="small dim">2026-12-23 14:25:51</span></td>
+                <td><button class="link-btn" type="button" data-open="drawer-order">详情</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <span>共 7 条 · 每页 20 条</span>
+          <div class="pager-pages">
+            <button type="button" aria-label="上一页">‹</button>
+            <button type="button" class="is-active" aria-current="page">1</button>
+            <button type="button" aria-label="下一页">›</button>
+            <span class="goto">跳至 <input class="input input-sm" value="1" aria-label="页码" /> 页</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- 单据详情 -->
+<aside class="drawer wide" id="drawer-order" role="dialog" aria-modal="true" aria-labelledby="order-title">
+  <div class="drawer-head">
+    <h2 id="order-title">标准单据 · SO-2026-000118</h2>
+    <button class="icon-btn" type="button" data-close aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <dl class="desc cols-4">
+      <div class="desc-item"><dt>单据类型</dt><dd><span class="tag tag-blue">销售订单</span></dd></div>
+      <div class="desc-item"><dt>来源系统</dt><dd>用友 U9</dd></div>
+      <div class="desc-item"><dt>组织</dt><dd>苏州制造一厂</dd></div>
+      <div class="desc-item"><dt>往来单位</dt><dd><span class="mono">C000123</span></dd></div>
+      <div class="desc-item"><dt>金额</dt><dd><span class="mono">128 400.0000 CNY</span></dd></div>
+      <div class="desc-item"><dt>期间</dt><dd>2026-12</dd></div>
+      <div class="desc-item"><dt>来源单号</dt><dd><span class="mono small">U9-SO-2026-000118</span></dd></div>
+      <div class="desc-item"><dt>批次</dt><dd><span class="mono small">B20261224090500-4F2A</span></dd></div>
+    </dl>
+
+    <div class="field" style="margin-top:16px">
+      <label>单据明细</label>
+      <table class="table table-compact">
+        <thead>
+          <tr><th style="width:70px">行号</th><th style="width:170px">物料</th><th style="width:90px" class="align-right">数量</th><th style="width:80px">单位</th><th style="width:110px" class="align-right">单价</th><th style="width:120px" class="align-right">金额</th><th style="width:110px" class="align-right">税额</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><span class="mono">MAT-10086</span></td><td class="num">600</td><td>PCS</td><td class="num mono">180.0000</td><td class="num mono">108 000.0000</td><td class="num mono">14 040.0000</td></tr>
+          <tr><td>2</td><td><span class="mono">MAT-10087</span></td><td class="num">200</td><td>PCS</td><td class="num mono">102.0000</td><td class="num mono">20 400.0000</td><td class="num mono">2 652.0000</td></tr>
+        </tbody>
+      </table>
+      <div class="small dim" style="margin-top:6px">合计 128 400.0000 CNY（含税），明细 2 行。</div>
+    </div>
+
+    <div class="field" style="margin-top:16px">
+      <label>原始报文</label>
+      <pre class="code-block">{
+  "sourceSystem": "U9_CLOUD",
+  "billNo": "U9-SO-2026-000118",
+  "orgCode": "u9-1001",
+  "customerCode": "U9-CUST-0321",
+  "currencyCode": "CNY",
+  "status": "A",
+  "lines": [
+    { "lineNo": 1, "materialCode": "U9-MAT-10086", "qty": 600, "price": 180, "tax": 14040 },
+    { "lineNo": 2, "materialCode": "U9-MAT-10087", "qty": 200, "price": 102, "tax": 2652 }
+  ],
+  "modifiedTime": "2026-12-24T09:05:02Z"
+}</pre>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn" type="button" data-close>关闭</button>
+    <button class="btn" type="button" data-toast="已导出该单据明细（原型演示）" data-toast-type="info">导出明细</button>
+  </div>
+</aside>
+
+<script type="application/json" id="page-meta">
+{
+  "title": "标准单据",
+  "route": "/orders",
+  "perms": ["standarddata:view", "standarddata:export"],
+  "apis": ["GET /standard-orders", "GET /standard-orders/{id}", "GET /standard-orders/{id}/raw", "GET /standard-orders/export"],
+  "purpose": "面向下游与业务的标准单据消费入口：统一字段、统一金额精度、可追溯来源系统与批次。",
+  "interactions": [
+    { "trigger": "按类型 / 来源 / 单号筛选", "result": "表格过滤，条数同步更新" },
+    { "trigger": "点击「详情」", "result": "抽屉展示主表字段、明细行与原始报文，可导出明细" },
+    { "trigger": "点击「导出」", "result": "按当前筛选导出 CSV，金额保留 4 位小数" }
+  ],
+  "states": [
+    "7 类单据共用一张标准表，以 billType 区分。",
+    "金额为字符串输出，保留 4 位小数；列表右对齐并使用等宽字体。",
+    "凭证类单据可能没有往来单位，展示为 —。"
+  ],
+  "notes": [
+    "明细数据量可能较大，React 版详情抽屉建议按需加载明细接口。",
+    "金额格式化统一走一个 util，避免各页面小数位不一致。"
+  ]
+}
+</script>
+<script type="application/json" id="tabs-seed">["orders", "reconcile", "apps"]</script>
+<script src="../assets/proto.js"></script>
+</body>
+</html>

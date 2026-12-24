@@ -72,6 +72,8 @@ button { font-family: inherit; }
 .stack { display: grid; gap: 16px; }
 .row { display: flex; align-items: center; gap: 8px; }
 .row-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.split { display: grid; grid-template-columns: 1.35fr .65fr; gap: 16px; align-items: start; }
+@media (max-width: 1080px) { .split { grid-template-columns: 1fr; } }
 .spacer { flex: 1; }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -682,7 +684,7 @@ table.table { width: 100%; border-collapse: separate; border-spacing: 0; font-si
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ov-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 960px) {
+@media (max-width: 760px) {
   :root { --sidebar-w: var(--sidebar-rail); }
   .brand { padding: 0; justify-content: center; }
   .brand-text, .nav-group-title, .nav-item span, .sidebar-foot { display: none; }
