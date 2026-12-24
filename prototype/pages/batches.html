@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>批次日志 · 制造数据中台原型</title>
+<link rel="stylesheet" href="../assets/proto.css" />
+</head>
+<body data-page="batches" data-root="../">
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="tabsbar" id="tabsbar" hidden></div>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>批次日志</h1>
+          <p class="desc">每次任务执行生成一个批次。批次状态由成功行、失败行与是否命中停止标记推导，详情可查看水位线区间与异常分组。</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn" type="button" data-toast="已刷新批次列表" data-toast-type="info">刷新</button>
+        </div>
+      </div>
+
+      <section class="card" data-table-scope>
+        <div class="filterbar">
+          <input class="input w-220" type="search" placeholder="搜索批次号" data-filter="text" aria-label="搜索批次号" />
+          <select class="select w-150" data-filter="status" aria-label="按状态筛选">
+            <option value="">全部状态</option>
+            <option value="SUCCESS">SUCCESS</option>
+            <option value="PARTIAL">PARTIAL</option>
+            <option value="FAILED">FAILED</option>
+            <option value="RUNNING">RUNNING</option>
+            <option value="STOPPED">STOPPED</option>
+          </select>
+          <select class="select w-200" data-filter="text" aria-label="按任务筛选">
+            <option value="">全部任务</option>
+            <option>u9_sales_order_incr</option>
+            <option>u9_material_incr</option>
+            <option>u9_purchase_order_incr</option>
+            <option>kingdee_finance_bill_incr</option>
+            <option>dws_reconcile_hourly</option>
+          </select>
+          <button class="btn" type="button" data-reset>重置</button>
+          <span class="spacer"></span>
+          <span class="small dim">共 <b data-count>7</b> 条</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table table-compact" data-table>
+            <thead>
+              <tr>
+                <th style="width:200px">批次号</th>
+                <th style="width:210px">任务</th>
+                <th style="width:100px">触发</th>
+                <th style="width:110px">状态</th>
+                <th style="width:120px" class="align-center">成功 / 失败</th>
+                <th style="width:100px" class="align-right">耗时</th>
+                <th style="width:320px">水位线区间</th>
+                <th style="width:170px">开始时间</th>
+                <th style="width:90px">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-status="SUCCESS">
+                <td><span class="mono">B20261224090500-4F2A</span></td>
+                <td><div class="cell-2line"><span>U9 销售订单增量抽取</span><span class="sub mono">u9_sales_order_incr</span></div></td>
+                <td><span class="tag">CRON</span></td>
+                <td><span class="pill pill-ok">SUCCESS</span></td>
+                <td class="align-center"><span style="color:var(--c-success)">3</span> / <span>0</span></td>
+                <td class="num">842 ms</td>
+                <td><span class="small dim nowrap">2026-12-24 08:55 → 2026-12-24 09:05</span></td>
+                <td><span class="small dim">2026-12-24 09:05:00</span></td>
+                <td><button class="link-btn" type="button" data-open="drawer-batch">详情</button></td>
+              </tr>
+              <tr data-status="SUCCESS">
+                <td><span class="mono">B20261224080500-1C9D</span></td>
+                <td><div class="cell-2line"><span>U9 物料增量抽取</span><span class="sub mono">u9_material_incr</span></div></td>
+                <td><span class="tag">CRON</span></td>
+                <td><span class="pill pill-ok">SUCCESS</span></td>
+                <td class="align-center"><span style="color:var(--c-success)">2</span> / <span>0</span></td>
+                <td class="num">613 ms</td>
+                <td><span class="small dim nowrap">2026-12-24 08:05 → 2026-12-24 09:05</span></td>
+                <td><span class="small dim">2026-12-24 08:05:00</span></td>
+                <td><button class="link-btn" type="button" data-open="drawer-batch">详情</button></td>
+              </tr>
+              <tr data-status="PARTIAL">
+                <td><span class="mono">B20261223161000-9D4E</span></td>
+                <td><div class="cell-2line"><span>U9 采购订单增量抽取</span><span class="sub mono">u9_purchase_order_incr</span></div></td>
+                <td><span class="tag">MANUAL</span></td>
+                <td><span class="pill pill-warn">PARTIAL</span></td>
+                <td class="align-center"><span style="color:var(--c-success)">4</span> / <span style="color:var(--c-danger)">1</span></td>
+                <td class="num">1 204 ms</td>
+                <td><span class="small dim nowrap">2026-12-23 10:00 → 2026-12-23 16:10</span></td>
+                <td><span class="small dim">2026-12-23 16:10:00</span></td>
+                <td><button class="link-btn" type="button" data-open="drawer-batch">详情</button></td>
+              </tr>
+              <tr data-status="FAILED">
+                <td><span class="mono">B20261223142500-7B2C</span></td>
+                <td><div class="cell-2line"><span>金蝶收付款与凭证抽取</span><span class="sub mono">kingdee_finance_bill_incr</span></div></td>
+                <td><span class="tag">MANUAL</span></td>
+                <td><span class="pill pill-danger">FAILED</span></td>
+                <td class="align-center"><span>0</span> / <span style="color:var(--c-danger)">5</span></td>
+                <td class="num">2 071 ms</td>
+                <td><span class="small dim nowrap">2026-12-23 14:00 → 2026-12-23 14:25</span></td>
+                <td><span class="small dim">2026-12-23 14:25:00</span></td>
+                <td><button class="link-btn" type="button" data-open="drawer-batch">详情</button></td>
+              </tr>
+              <tr data-status="SUCCESS">
+                <td><span class="mono">B20261224090000-3E7F</span></td>
+                <td><div class="cell-2line"><span>业财对账小时级预计算</span><span class="sub mono">dws_reconcile_hourly</span></div></td>
+                <td><span class="tag">CRON</span></td>
+                <td><span class="pill pill-ok">SUCCESS</span></td>
+                <td class="align-center"><span style="color:var(--c-success)">7</span> / <span>0</span></td>
+                <td class="num">388 ms</td>
+                <td><span class="small dim">—（全量任务）</span></td>
+                <td><span class="small dim">2026-12-24 09:00:00</span></td>
+                <td><button class="link-btn" type="button" data-open="drawer-batch">详情</button></td>
+              </tr>
+              <tr data-status="RUNNING">
+                <td><span class="mono">B20261224091200-7A3C</span></td>
+                <td><div class="cell-2line"><span>U9 销售订单增量抽取</span><span class="sub mono">u9_sales_order_incr</span></div></td>
+                <td><span class="tag">MANUAL</span></td>
+                <td><span class="pill pill-run">RUNNING</span></td>
+                <td class="align-center"><span>1</span> / <span>0</span></td>
+                <td class="num dim">—</td>
+                <td><span class="small dim nowrap">2026-12-24 09:00 → 2026-12-24 09:12</span></td>
+                <td><span class="small dim">2026-12-24 09:12:00</span></td>
+                <td><button class="link-btn" type="button" data-open="drawer-batch">详情</button></td>
+              </tr>
+              <tr data-status="STOPPED">
+                <td><span class="mono">B20261222113000-2B6D</span></td>
+                <td><div class="cell-2line"><span>U9 出库单增量抽取</span><span class="sub mono">u9_stock_bill_incr</span></div></td>
+                <td><span class="tag">MANUAL</span></td>
+                <td><span class="pill">STOPPED</span></td>
+                <td class="align-center"><span style="color:var(--c-success)">2</span> / <span>0</span></td>
+                <td class="num">1 512 ms</td>
+                <td><span class="small dim nowrap">2026-12-22 10:00 → 2026-12-22 11:30</span></td>
+                <td><span class="small dim">2026-12-22 11:30:00</span></td>
+                <td><button class="link-btn" type="button" data-open="drawer-batch">详情</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <span>共 7 条 · 每页 20 条</span>
+          <div class="pager-pages">
+            <button type="button" aria-label="上一页">‹</button>
+            <button type="button" class="is-active" aria-current="page">1</button>
+            <button type="button" aria-label="下一页">›</button>
+            <span class="goto">跳至 <input class="input input-sm" value="1" aria-label="页码" /> 页</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- 批次详情 -->
+<aside class="drawer wide" id="drawer-batch" role="dialog" aria-modal="true" aria-labelledby="batch-title">
+  <div class="drawer-head">
+    <h2 id="batch-title">批次详情 · B20261223161000-9D4E</h2>
+    <button class="icon-btn" type="button" data-close aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <dl class="desc cols-4">
+      <div class="desc-item"><dt>状态</dt><dd><span class="pill pill-warn">PARTIAL</span></dd></div>
+      <div class="desc-item"><dt>任务</dt><dd>U9 采购订单增量抽取</dd></div>
+      <div class="desc-item"><dt>业务对象</dt><dd><span class="mono small">PURCHASE_ORDER</span></dd></div>
+      <div class="desc-item"><dt>触发方式</dt><dd>MANUAL（dataadmin）</dd></div>
+      <div class="desc-item"><dt>成功 / 失败</dt><dd>4 / 1</dd></div>
+      <div class="desc-item"><dt>ODS 原文</dt><dd>5 条</dd></div>
+      <div class="desc-item"><dt>耗时</dt><dd>1 204 ms</dd></div>
+      <div class="desc-item"><dt>TraceId</dt><dd><span class="mono small">9d4e7c1b0a2f8536</span></dd></div>
+    </dl>
+
+    <div class="field" style="margin-top:16px">
+      <label>水位线区间</label>
+      <div class="mono small">2026-12-23 10:00:00 → 2026-12-23 16:10:00</div>
+      <div class="bar" style="margin-top:8px"><i style="width:100%"></i></div>
+    </div>
+
+    <div class="field" style="margin-top:16px">
+      <label>执行说明</label>
+      <p class="small muted" style="margin:0">拉取 5 条采购订单，其中 1 条因供应商编码未映射被跳过并记录异常，其余 4 条已写入标准单据表。</p>
+    </div>
+
+    <div class="field" style="margin-top:16px">
+      <label>异常分组</label>
+      <table class="table table-compact">
+        <thead><tr><th style="width:180px">错误码</th><th style="width:90px" class="align-right">数量</th><th>示例</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag tag-red">SYNC_MAPPING_MISS</span></td><td class="num">1</td><td class="small">供应商编码 KD.SUP.0999 未找到标准编码映射</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="field" style="margin-top:16px">
+      <label>ODS 原文（首条）</label>
+      <pre class="code-block">{
+  "sourceSystem": "U9_CLOUD",
+  "billNo": "PO-2026-000912",
+  "supplierCode": "U9-SUP-0088",
+  "purchaseOrgCode": "u9-1001",
+  "totalAmount": 48600.0000,
+  "modifiedTime": "2026-12-23T15:58:12Z"
+}</pre>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn" type="button" data-close>关闭</button>
+    <button class="btn" type="button" data-toast="已跳转至同步异常并筛选该批次" data-toast-type="info">查看该批次异常</button>
+  </div>
+</aside>
+
+<script type="application/json" id="page-meta">
+{
+  "title": "批次日志",
+  "route": "/batches",
+  "perms": ["synclog:view"],
+  "apis": ["GET /sync-batches", "GET /sync-batches/{batchNo}"],
+  "purpose": "同步执行的运行时账本：每个批次的状态、条数、耗时、水位线区间与异常分组，是排障的第一现场。",
+  "interactions": [
+    { "trigger": "按批次号 / 状态 / 任务筛选", "result": "表格过滤，条数同步更新" },
+    { "trigger": "点击「详情」", "result": "右侧抽屉展示统计、水位线区间、异常分组与 ODS 原文" },
+    { "trigger": "点击「查看该批次异常」", "result": "跳转同步异常页并按批次号过滤" }
+  ],
+  "states": [
+    "批次状态：RUNNING / SUCCESS / PARTIAL / FAILED / STOPPED。",
+    "判定规则：无失败且无中断为 SUCCESS；有失败也有成功为 PARTIAL；全部失败或拉取中断为 FAILED；命中停止标记为 STOPPED。",
+    "RUNNING 状态带呼吸点动画，耗时显示为 —。"
+  ],
+  "notes": [
+    "列表需要轮询或 SSE 刷新运行中批次，React 版可用 10s 间隔的轻量轮询。",
+    "详情建议保留原始报文入口，便于定位字段级问题。"
+  ]
+}
+</script>
+<script type="application/json" id="tabs-seed">["sync-jobs", "batches", "errors"]</script>
+<script src="../assets/proto.js"></script>
+</body>
+</html>

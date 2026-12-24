@@ -1,0 +1,271 @@
+2026-12-23 00:50:29.586 [INF]  数据库连接正常：Host=127.0.0.1;Port=5432;Database=datahub;Username=postgres;Password=postgres
+2026-12-23 00:50:29.725 [INF]  数据中心管理平台服务启动完成
+2026-12-23 00:50:29.765 [INF]  User profile is available. Using 'C:\Users\EDY\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-23 00:50:31.864 [INF]  Initialized Scheduler Signaller of type: Quartz.Core.SchedulerSignalerImpl
+2026-12-23 00:50:31.864 [INF]  Quartz Scheduler created
+2026-12-23 00:50:31.865 [INF]  JobFactory set to: Quartz.Simpl.MicrosoftDependencyInjectionJobFactory
+2026-12-23 00:50:31.865 [INF]  RAMJobStore initialized.
+2026-12-23 00:50:31.865 [INF]  Quartz Scheduler 3.13.1.0 - 'DataHub Sync Scheduler' with instanceId 'datahub-scheduler' initialized
+2026-12-23 00:50:31.865 [INF]  Using thread pool 'Quartz.Simpl.DefaultThreadPool', size: 4
+2026-12-23 00:50:31.866 [INF]  Using job store 'Quartz.Simpl.RAMJobStore', supports persistence: False, clustered: False
+2026-12-23 00:50:31.872 [INF]  Adding 0 jobs, 0 triggers.
+2026-12-23 00:50:31.987 [INF]  Quartz 调度刷新完成，注册任务 3 个
+2026-12-23 00:50:32.044 [INF]  Creating key {e33127c7-d0af-4ff2-b707-17b2cd127231} with creation date 2026-12-22 16:50:32Z, activation date 2026-12-22 16:50:31Z, and expiration date 2027-03-22 16:50:31Z.
+2026-12-23 00:50:32.059 [ERR]  An error occurred while reading the key ring.
+System.UnauthorizedAccessException: Access to the path 'C:\Users\EDY\AppData\Local\ASP.NET\DataProtection-Keys\8571d9ad-26bf-4195-8281-0e4b7da9f684.tmp' is denied.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.File.OpenWrite(String path)
+   at Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository.StoreElementCore(XElement element, String filename)
+   at Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository.StoreElement(XElement element, String friendlyName)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager.Microsoft.AspNetCore.DataProtection.KeyManagement.Internal.IInternalXmlKeyManager.CreateNewKey(Guid keyId, DateTimeOffset creationDate, DateTimeOffset activationDate, DateTimeOffset expirationDate)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager.CreateNewKey(DateTimeOffset activationDate, DateTimeOffset expirationDate)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingProvider.CreateCacheableKeyRingCore(DateTimeOffset now, IKey keyJustAdded)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingProvider.GetCurrentKeyRingCore(DateTime utcNow, Boolean forceRefresh)
+2026-12-23 00:50:32.060 [INF]  Key ring failed to load during application startup.
+System.UnauthorizedAccessException: Access to the path 'C:\Users\EDY\AppData\Local\ASP.NET\DataProtection-Keys\8571d9ad-26bf-4195-8281-0e4b7da9f684.tmp' is denied.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.File.OpenWrite(String path)
+   at Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository.StoreElementCore(XElement element, String filename)
+   at Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository.StoreElement(XElement element, String friendlyName)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager.Microsoft.AspNetCore.DataProtection.KeyManagement.Internal.IInternalXmlKeyManager.CreateNewKey(Guid keyId, DateTimeOffset creationDate, DateTimeOffset activationDate, DateTimeOffset expirationDate)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager.CreateNewKey(DateTimeOffset activationDate, DateTimeOffset expirationDate)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingProvider.CreateCacheableKeyRingCore(DateTimeOffset now, IKey keyJustAdded)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingProvider.GetCurrentKeyRingCore(DateTime utcNow, Boolean forceRefresh)
+   at Microsoft.AspNetCore.DataProtection.Internal.DataProtectionHostedService.StartAsync(CancellationToken token)
+2026-12-23 00:50:32.105 [INF]  Now listening on: http://localhost:5080
+2026-12-23 00:50:32.105 [INF]  Application started. Press Ctrl+C to shut down.
+2026-12-23 00:50:32.105 [INF]  Hosting environment: Development
+2026-12-23 00:50:32.105 [INF]  Content root path: E:\Demo\manufacture_data_center\src\DataHub.Api
+2026-12-23 00:50:32.107 [INF]  Scheduler DataHub Sync Scheduler_$_datahub-scheduler started.
+2026-12-23 00:50:35.297 [INF] 46c601488ab099fbf336de5e9a967950 Request starting HTTP/1.1 GET http://localhost:5080/api/v1/auth/captcha - null null
+2026-12-23 00:50:35.336 [INF] 46c601488ab099fbf336de5e9a967950 Executing endpoint 'DataHub.Api.Modules.AuthController.Captcha (DataHub.Api)'
+2026-12-23 00:50:35.343 [INF] 46c601488ab099fbf336de5e9a967950 Route matched with {action = "Captcha", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.ActionResult Captcha() on controller DataHub.Api.Modules.AuthController (DataHub.Api).
+2026-12-23 00:50:35.360 [INF] 46c601488ab099fbf336de5e9a967950 Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-23 00:50:35.376 [INF] 46c601488ab099fbf336de5e9a967950 Executed action DataHub.Api.Modules.AuthController.Captcha (DataHub.Api) in 30.7407ms
+2026-12-23 00:50:35.377 [INF] 46c601488ab099fbf336de5e9a967950 Executed endpoint 'DataHub.Api.Modules.AuthController.Captcha (DataHub.Api)'
+2026-12-23 00:50:35.377 [INF] 46c601488ab099fbf336de5e9a967950 HTTP GET /api/v1/auth/captcha => 200 (58ms)
+2026-12-23 00:50:35.378 [INF] 46c601488ab099fbf336de5e9a967950 Request finished HTTP/1.1 GET http://localhost:5080/api/v1/auth/captcha - 200 null application/json; charset=utf-8 82.0168ms
+2026-12-23 00:50:43.470 [INF] 6b05c7f55f93f5aae55e014d879697d3 Request starting HTTP/1.1 GET http://localhost:5080/api/v1/auth/captcha - null null
+2026-12-23 00:50:43.473 [INF] 6b05c7f55f93f5aae55e014d879697d3 Executing endpoint 'DataHub.Api.Modules.AuthController.Captcha (DataHub.Api)'
+2026-12-23 00:50:43.473 [INF] 6b05c7f55f93f5aae55e014d879697d3 Route matched with {action = "Captcha", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.ActionResult Captcha() on controller DataHub.Api.Modules.AuthController (DataHub.Api).
+2026-12-23 00:50:43.474 [INF] 6b05c7f55f93f5aae55e014d879697d3 Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-23 00:50:43.474 [INF] 6b05c7f55f93f5aae55e014d879697d3 Executed action DataHub.Api.Modules.AuthController.Captcha (DataHub.Api) in 0.7245ms
+2026-12-23 00:50:43.474 [INF] 6b05c7f55f93f5aae55e014d879697d3 Executed endpoint 'DataHub.Api.Modules.AuthController.Captcha (DataHub.Api)'
+2026-12-23 00:50:43.474 [INF] 6b05c7f55f93f5aae55e014d879697d3 HTTP GET /api/v1/auth/captcha => 200 (2ms)
+2026-12-23 00:50:43.474 [INF] 6b05c7f55f93f5aae55e014d879697d3 Request finished HTTP/1.1 GET http://localhost:5080/api/v1/auth/captcha - 200 null application/json; charset=utf-8 4.6847ms
+2026-12-23 00:50:43.525 [INF] eed31fdbefbc411a0fa60741b701fe5b Request starting HTTP/1.1 POST http://localhost:5080/api/v1/auth/login - application/json 131
+2026-12-23 00:50:43.525 [INF] eed31fdbefbc411a0fa60741b701fe5b Executing endpoint 'DataHub.Api.Modules.AuthController.Login (DataHub.Api)'
+2026-12-23 00:50:43.531 [INF] eed31fdbefbc411a0fa60741b701fe5b Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] Login(DataHub.Api.Modules.LoginRequest) on controller DataHub.Api.Modules.AuthController (DataHub.Api).
+2026-12-23 00:50:43.734 [INF] eed31fdbefbc411a0fa60741b701fe5b Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-23 00:50:43.741 [INF] eed31fdbefbc411a0fa60741b701fe5b Executed action DataHub.Api.Modules.AuthController.Login (DataHub.Api) in 209.4374ms
+2026-12-23 00:50:43.741 [INF] eed31fdbefbc411a0fa60741b701fe5b Executed endpoint 'DataHub.Api.Modules.AuthController.Login (DataHub.Api)'
+2026-12-23 00:50:43.741 [INF] eed31fdbefbc411a0fa60741b701fe5b HTTP POST /api/v1/auth/login => 200 (216ms)
+2026-12-23 00:50:43.742 [INF] eed31fdbefbc411a0fa60741b701fe5b Request finished HTTP/1.1 POST http://localhost:5080/api/v1/auth/login - 200 null application/json; charset=utf-8 217.0123ms
+2026-12-23 00:50:48.310 [INF] 5bf33e70df8744a40daa154906151413 Request starting HTTP/1.1 GET http://localhost:5080/api/v1/sync-jobs - null null
+2026-12-23 00:50:48.325 [INF] 5bf33e70df8744a40daa154906151413 Executing endpoint 'DataHub.Api.Modules.SyncJobsController.List (DataHub.Api)'
+2026-12-23 00:50:48.328 [INF] 5bf33e70df8744a40daa154906151413 Route matched with {action = "List", controller = "SyncJobs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] List(System.String, System.Nullable`1[System.Int64], System.Nullable`1[System.Boolean], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32]) on controller DataHub.Api.Modules.SyncJobsController (DataHub.Api).
+2026-12-23 00:50:48.423 [INF] 5bf33e70df8744a40daa154906151413 Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-23 00:50:48.429 [INF] 5bf33e70df8744a40daa154906151413 Executed action DataHub.Api.Modules.SyncJobsController.List (DataHub.Api) in 100.9196ms
+2026-12-23 00:50:48.429 [INF] 5bf33e70df8744a40daa154906151413 Executed endpoint 'DataHub.Api.Modules.SyncJobsController.List (DataHub.Api)'
+2026-12-23 00:50:48.429 [INF] 5bf33e70df8744a40daa154906151413 HTTP GET /api/v1/sync-jobs => 200 (118ms)
+2026-12-23 00:50:48.429 [INF] 5bf33e70df8744a40daa154906151413 Request finished HTTP/1.1 GET http://localhost:5080/api/v1/sync-jobs - 200 null application/json; charset=utf-8 119.0214ms
+2026-12-23 00:50:48.480 [INF] 4bece61529681777edd636272eda1450 Request starting HTTP/1.1 POST http://localhost:5080/api/v1/sync-jobs/10/run - application/json 2
+2026-12-23 00:50:48.480 [INF] 4bece61529681777edd636272eda1450 Executing endpoint 'DataHub.Api.Modules.SyncJobsController.Run (DataHub.Api)'
+2026-12-23 00:50:48.483 [INF] 4bece61529681777edd636272eda1450 Route matched with {action = "Run", controller = "SyncJobs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] Run(Int64, DataHub.Api.Modules.SyncRunRequest) on controller DataHub.Api.Modules.SyncJobsController (DataHub.Api).
+2026-12-23 00:50:48.506 [INF] 4bece61529681777edd636272eda1450 Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-23 00:50:48.507 [INF] 4bece61529681777edd636272eda1450 Executed action DataHub.Api.Modules.SyncJobsController.Run (DataHub.Api) in 23.6057ms
+2026-12-23 00:50:48.507 [INF] 4bece61529681777edd636272eda1450 Executed endpoint 'DataHub.Api.Modules.SyncJobsController.Run (DataHub.Api)'
+2026-12-23 00:50:48.507 [INF] 4bece61529681777edd636272eda1450 HTTP POST /api/v1/sync-jobs/10/run => 200 (27ms)
+2026-12-23 00:50:48.507 [INF] 4bece61529681777edd636272eda1450 Request finished HTTP/1.1 POST http://localhost:5080/api/v1/sync-jobs/10/run - 200 null application/json; charset=utf-8 27.6397ms
+2026-12-23 00:50:48.514 [WRN] 4bece61529681777edd636272eda1450 凭证引用 ENV:U9_APP_SECRET 未在环境变量中配置，演示环境使用内置模拟密钥
+2026-12-23 00:50:48.524 [INF] 4bece61529681777edd636272eda1450 Start processing HTTP request POST http://localhost:5080/mock-erp/u9/oauth/login
+2026-12-23 00:50:48.525 [INF] 4bece61529681777edd636272eda1450 Sending HTTP request POST http://localhost:5080/mock-erp/u9/oauth/login
+2026-12-23 00:50:48.614 [INF] 4bece61529681777edd636272eda1450 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/oauth/login - application/json; charset=utf-8 null
+2026-12-23 00:50:48.614 [INF] 4bece61529681777edd636272eda1450 Executing endpoint 'HTTP: POST /mock-erp/u9/oauth/login'
+2026-12-23 00:50:48.620 [INF] 4bece61529681777edd636272eda1450 Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-23 00:50:48.622 [INF] 4bece61529681777edd636272eda1450 Executed endpoint 'HTTP: POST /mock-erp/u9/oauth/login'
+2026-12-23 00:50:48.622 [INF] 4bece61529681777edd636272eda1450 HTTP POST /mock-erp/u9/oauth/login => 200 (8ms)
+2026-12-23 00:50:48.622 [INF] 4bece61529681777edd636272eda1450 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/oauth/login - 200 null application/json; charset=utf-8 8.377ms
+2026-12-23 00:50:48.627 [INF] 4bece61529681777edd636272eda1450 Received HTTP response headers after 100.4778ms - 200
+2026-12-23 00:50:48.628 [INF] 4bece61529681777edd636272eda1450 End processing HTTP request after 104.9992ms - 200
+2026-12-23 00:50:48.645 [INF] 4bece61529681777edd636272eda1450 Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-23 00:50:48.645 [INF] 4bece61529681777edd636272eda1450 Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-23 00:50:48.646 [INF] 4bece61529681777edd636272eda1450 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+2026-12-23 00:50:48.647 [INF] 4bece61529681777edd636272eda1450 Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-23 00:50:48.653 [INF] 4bece61529681777edd636272eda1450 Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-23 00:50:48.654 [INF] 4bece61529681777edd636272eda1450 Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-23 00:50:48.654 [INF] 4bece61529681777edd636272eda1450 HTTP POST /mock-erp/u9/bill/query => 200 (7ms)
+2026-12-23 00:50:48.654 [INF] 4bece61529681777edd636272eda1450 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 8.3276ms
+2026-12-23 00:50:48.654 [INF] 4bece61529681777edd636272eda1450 Received HTTP response headers after 9.5912ms - 200
+2026-12-23 00:50:48.655 [INF] 4bece61529681777edd636272eda1450 End processing HTTP request after 9.9314ms - 200
+2026-12-23 00:50:48.727 [INF] 4bece61529681777edd636272eda1450 Sync batch completed B20261222001 u9_material_incr ok=2 fail=0 status=SUCCESS elapsed=225ms
+2026-12-23 00:50:48.744 [INF] 4bece61529681777edd636272eda1450 Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-23 00:50:48.744 [INF] 4bece61529681777edd636272eda1450 Sending HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-23 00:50:48.745 [INF] 4bece61529681777edd636272eda1450 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 177
+2026-12-23 00:50:48.746 [INF] 4bece61529681777edd636272eda1450 Executing endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-23 00:50:48.747 [INF] 4bece61529681777edd636272eda1450 Writing value of type '<>f__AnonymousType11`3' as Json.
+2026-12-23 00:50:48.748 [INF] 4bece61529681777edd636272eda1450 Executed endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-23 00:50:48.748 [INF] 4bece61529681777edd636272eda1450 HTTP POST /mock-erp/callback => 200 (2ms)
+2026-12-23 00:50:48.748 [INF] 4bece61529681777edd636272eda1450 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 2.875ms
+2026-12-23 00:50:48.748 [INF] 4bece61529681777edd636272eda1450 Received HTTP response headers after 3.6874ms - 200
+2026-12-23 00:50:48.748 [INF] 4bece61529681777edd636272eda1450 End processing HTTP request after 3.9534ms - 200
+2026-12-23 00:50:56.072 [INF] 036f3a63b9071cf967d42e3685b36248 Request starting HTTP/1.1 GET http://localhost:5080/api/v1/sync-batches?pageSize=5 - null null
+2026-12-23 00:50:56.072 [INF] 036f3a63b9071cf967d42e3685b36248 Executing endpoint 'DataHub.Api.Modules.SyncBatchesController.List (DataHub.Api)'
+2026-12-23 00:50:56.075 [INF] 036f3a63b9071cf967d42e3685b36248 Route matched with {action = "List", controller = "SyncBatches"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] List(System.String, System.Nullable`1[System.Int64], System.String, System.String, System.String, System.Nullable`1[System.DateTime], System.Nullable`1[System.DateTime], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32]) on controller DataHub.Api.Modules.SyncBatchesController (DataHub.Api).
+2026-12-23 00:50:56.083 [INF] 036f3a63b9071cf967d42e3685b36248 Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-23 00:50:56.085 [INF] 036f3a63b9071cf967d42e3685b36248 Executed action DataHub.Api.Modules.SyncBatchesController.List (DataHub.Api) in 9.9333ms
+2026-12-23 00:50:56.085 [INF] 036f3a63b9071cf967d42e3685b36248 Executed endpoint 'DataHub.Api.Modules.SyncBatchesController.List (DataHub.Api)'
+2026-12-23 00:50:56.085 [INF] 036f3a63b9071cf967d42e3685b36248 HTTP GET /api/v1/sync-batches => 200 (13ms)
+2026-12-23 00:50:56.085 [INF] 036f3a63b9071cf967d42e3685b36248 Request finished HTTP/1.1 GET http://localhost:5080/api/v1/sync-batches?pageSize=5 - 200 null application/json; charset=utf-8 13.7149ms
+2026-12-23 00:50:56.126 [INF] 2c749491a0ecfcf28fba9a4b4c12546a Request starting HTTP/1.1 GET http://localhost:5080/api/v1/sync-errors?pageSize=10 - null null
+2026-12-23 00:50:56.126 [INF] 2c749491a0ecfcf28fba9a4b4c12546a Executing endpoint 'DataHub.Api.Modules.SyncErrorsController.List (DataHub.Api)'
+2026-12-23 00:50:56.128 [INF] 2c749491a0ecfcf28fba9a4b4c12546a Route matched with {action = "List", controller = "SyncErrors"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] List(System.String, System.Nullable`1[System.Int64], System.String, System.Nullable`1[System.Boolean], System.String, System.Nullable`1[System.DateTime], System.Nullable`1[System.DateTime], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32]) on controller DataHub.Api.Modules.SyncErrorsController (DataHub.Api).
+2026-12-23 00:50:56.143 [INF] 2c749491a0ecfcf28fba9a4b4c12546a Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-23 00:50:56.144 [INF] 2c749491a0ecfcf28fba9a4b4c12546a Executed action DataHub.Api.Modules.SyncErrorsController.List (DataHub.Api) in 16.0678ms
+2026-12-23 00:50:56.145 [INF] 2c749491a0ecfcf28fba9a4b4c12546a Executed endpoint 'DataHub.Api.Modules.SyncErrorsController.List (DataHub.Api)'
+2026-12-23 00:50:56.145 [INF] 2c749491a0ecfcf28fba9a4b4c12546a HTTP GET /api/v1/sync-errors => 200 (18ms)
+2026-12-23 00:50:56.145 [INF] 2c749491a0ecfcf28fba9a4b4c12546a Request finished HTTP/1.1 GET http://localhost:5080/api/v1/sync-errors?pageSize=10 - 200 null application/json; charset=utf-8 18.8949ms
+2026-12-23 00:51:01.085 [INF] 3394ce4ce95b8638e07a0a621321e146 Request starting HTTP/1.1 POST http://localhost:5080/api/v1/sync-jobs/8/run - application/json 2
+2026-12-23 00:51:01.085 [INF] 3394ce4ce95b8638e07a0a621321e146 Executing endpoint 'DataHub.Api.Modules.SyncJobsController.Run (DataHub.Api)'
+2026-12-23 00:51:01.085 [INF] 3394ce4ce95b8638e07a0a621321e146 Route matched with {action = "Run", controller = "SyncJobs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] Run(Int64, DataHub.Api.Modules.SyncRunRequest) on controller DataHub.Api.Modules.SyncJobsController (DataHub.Api).
+2026-12-23 00:51:01.093 [INF] 3394ce4ce95b8638e07a0a621321e146 Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-23 00:51:01.093 [INF] 3394ce4ce95b8638e07a0a621321e146 Executed action DataHub.Api.Modules.SyncJobsController.Run (DataHub.Api) in 7.7738ms
+2026-12-23 00:51:01.093 [INF] 3394ce4ce95b8638e07a0a621321e146 Executed endpoint 'DataHub.Api.Modules.SyncJobsController.Run (DataHub.Api)'
+2026-12-23 00:51:01.093 [INF] 3394ce4ce95b8638e07a0a621321e146 HTTP POST /api/v1/sync-jobs/8/run => 200 (8ms)
+2026-12-23 00:51:01.094 [INF] 3394ce4ce95b8638e07a0a621321e146 Request finished HTTP/1.1 POST http://localhost:5080/api/v1/sync-jobs/8/run - 200 null application/json; charset=utf-8 8.9763ms
+2026-12-23 00:51:01.093 [ERR] 3394ce4ce95b8638e07a0a621321e146 同步批次执行异常 B20261222002
+System.InvalidOperationException: Collection was modified; enumeration operation may not execute.
+   at System.Linq.Enumerable.TryGetFirst[TSource](IEnumerable`1 source, Func`2 predicate, Boolean& found)
+   at System.Linq.Enumerable.FirstOrDefault[TSource](IEnumerable`1 source, Func`2 predicate)
+   at SqlSugar.PostgreSQLBuilder.GetTranslationColumnName(String entityName, String propertyName)
+   at SqlSugar.QueryBuilder.GetSelectStringByColumnInfo(EntityColumnInfo it, String pre)
+   at SqlSugar.QueryBuilder.<>c__DisplayClass265_0.<GetSelectValueByString>b__2(EntityColumnInfo it)
+   at System.Linq.Enumerable.WhereSelectListIterator`2.MoveNext()
+   at System.String.Join(String separator, IEnumerable`1 values)
+   at SqlSugar.QueryBuilder.GetSelectValueByString()
+   at SqlSugar.PostgreSQLQueryBuilder.get_GetSelectValue()
+   at SqlSugar.PostgreSQLQueryBuilder.ToSqlString()
+   at SqlSugar.QueryableProvider`1._ToSql()
+   at SqlSugar.QueryableProvider`1._ToListAsync[TResult]()
+   at SqlSugar.QueryableProvider`1.FirstAsync()
+   at DataHub.Api.Sync.SyncRunner.ExecuteAsync(String batchNo, Int64 taskId) in E:\Demo\manufacture_data_center\src\DataHub.Api\Sync\SyncRunner.cs:line 122
+   at DataHub.Api.Sync.SyncRunner.ExecuteInScopeAsync(String batchNo, Int64 taskId, String triggerType, RunOptions options) in E:\Demo\manufacture_data_center\src\DataHub.Api\Sync\SyncRunner.cs:line 101
+2026-12-23 00:51:05.116 [INF] f02ecb728d761991a17e69ab9892fc88 Request starting HTTP/1.1 GET http://localhost:5080/api/v1/sync-batches/B20261222002 - null null
+2026-12-23 00:51:05.116 [INF] f02ecb728d761991a17e69ab9892fc88 Executing endpoint 'DataHub.Api.Modules.SyncBatchesController.Detail (DataHub.Api)'
+2026-12-23 00:51:05.118 [INF] f02ecb728d761991a17e69ab9892fc88 Route matched with {action = "Detail", controller = "SyncBatches"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] Detail(System.String) on controller DataHub.Api.Modules.SyncBatchesController (DataHub.Api).
+2026-12-23 00:51:05.125 [INF] f02ecb728d761991a17e69ab9892fc88 Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-23 00:51:05.127 [INF] f02ecb728d761991a17e69ab9892fc88 Executed action DataHub.Api.Modules.SyncBatchesController.Detail (DataHub.Api) in 9.0337ms
+2026-12-23 00:51:05.127 [INF] f02ecb728d761991a17e69ab9892fc88 Executed endpoint 'DataHub.Api.Modules.SyncBatchesController.Detail (DataHub.Api)'
+2026-12-23 00:51:05.127 [INF] f02ecb728d761991a17e69ab9892fc88 HTTP GET /api/v1/sync-batches/B20261222002 => 200 (11ms)
+2026-12-23 00:51:05.127 [INF] f02ecb728d761991a17e69ab9892fc88 Request finished HTTP/1.1 GET http://localhost:5080/api/v1/sync-batches/B20261222002 - 200 null application/json; charset=utf-8 11.7818ms
+2026-12-23 00:51:05.164 [INF] 518d1c846d40de0dd4bcd5f5b1099afe Request starting HTTP/1.1 GET http://localhost:5080/api/v1/standard-orders?pageSize=5 - null null
+2026-12-23 00:51:05.165 [INF] 518d1c846d40de0dd4bcd5f5b1099afe Executing endpoint 'DataHub.Api.Modules.StandardOrdersController.List (DataHub.Api)'
+2026-12-23 00:51:05.168 [INF] 518d1c846d40de0dd4bcd5f5b1099afe Route matched with {action = "List", controller = "StandardOrders"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] List(System.String, System.String, System.String, System.String, System.String, System.Nullable`1[System.Int64], System.String, System.String, System.String, System.Nullable`1[System.DateTime], System.Nullable`1[System.DateTime], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32]) on controller DataHub.Api.Modules.StandardOrdersController (DataHub.Api).
+2026-12-23 00:51:05.180 [INF] 518d1c846d40de0dd4bcd5f5b1099afe Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-23 00:51:05.180 [INF] 518d1c846d40de0dd4bcd5f5b1099afe Executed action DataHub.Api.Modules.StandardOrdersController.List (DataHub.Api) in 12.3919ms
+2026-12-23 00:51:05.180 [INF] 518d1c846d40de0dd4bcd5f5b1099afe Executed endpoint 'DataHub.Api.Modules.StandardOrdersController.List (DataHub.Api)'
+2026-12-23 00:51:05.180 [INF] 518d1c846d40de0dd4bcd5f5b1099afe Request finished HTTP/1.1 GET http://localhost:5080/api/v1/standard-orders?pageSize=5 - 200 null application/json; charset=utf-8 15.8314ms
+2026-12-23 00:51:41.850 [INF]  数据库连接正常：Host=127.0.0.1;Port=5432;Database=datahub;Username=postgres;Password=postgres
+2026-12-23 00:51:42.029 [INF]  实体元数据预热完成，共 27 个表实体
+2026-12-23 00:51:42.087 [INF]  数据中心管理平台服务启动完成
+2026-12-23 00:51:42.127 [INF]  User profile is available. Using 'C:\Users\EDY\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-23 00:51:44.228 [INF]  Initialized Scheduler Signaller of type: Quartz.Core.SchedulerSignalerImpl
+2026-12-23 00:51:44.228 [INF]  Quartz Scheduler created
+2026-12-23 00:51:44.228 [INF]  JobFactory set to: Quartz.Simpl.MicrosoftDependencyInjectionJobFactory
+2026-12-23 00:51:44.228 [INF]  RAMJobStore initialized.
+2026-12-23 00:51:44.228 [INF]  Quartz Scheduler 3.13.1.0 - 'DataHub Sync Scheduler' with instanceId 'datahub-scheduler' initialized
+2026-12-23 00:51:44.229 [INF]  Using thread pool 'Quartz.Simpl.DefaultThreadPool', size: 4
+2026-12-23 00:51:44.229 [INF]  Using job store 'Quartz.Simpl.RAMJobStore', supports persistence: False, clustered: False
+2026-12-23 00:51:44.235 [INF]  Adding 0 jobs, 0 triggers.
+2026-12-23 00:51:44.326 [INF]  Quartz 调度刷新完成，注册任务 3 个
+2026-12-23 00:51:44.346 [INF]  Creating key {0bfe2512-daf1-4fbd-a66c-ce2ab797eda9} with creation date 2026-12-22 16:51:44Z, activation date 2026-12-22 16:51:44Z, and expiration date 2027-03-22 16:51:44Z.
+2026-12-23 00:51:44.355 [ERR]  An error occurred while reading the key ring.
+System.UnauthorizedAccessException: Access to the path 'C:\Users\EDY\AppData\Local\ASP.NET\DataProtection-Keys\0db88399-5149-4824-b178-15fcc6b255e6.tmp' is denied.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.File.OpenWrite(String path)
+   at Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository.StoreElementCore(XElement element, String filename)
+   at Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository.StoreElement(XElement element, String friendlyName)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager.Microsoft.AspNetCore.DataProtection.KeyManagement.Internal.IInternalXmlKeyManager.CreateNewKey(Guid keyId, DateTimeOffset creationDate, DateTimeOffset activationDate, DateTimeOffset expirationDate)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager.CreateNewKey(DateTimeOffset activationDate, DateTimeOffset expirationDate)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingProvider.CreateCacheableKeyRingCore(DateTimeOffset now, IKey keyJustAdded)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingProvider.GetCurrentKeyRingCore(DateTime utcNow, Boolean forceRefresh)
+2026-12-23 00:51:44.356 [INF]  Key ring failed to load during application startup.
+System.UnauthorizedAccessException: Access to the path 'C:\Users\EDY\AppData\Local\ASP.NET\DataProtection-Keys\0db88399-5149-4824-b178-15fcc6b255e6.tmp' is denied.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.File.OpenWrite(String path)
+   at Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository.StoreElementCore(XElement element, String filename)
+   at Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository.StoreElement(XElement element, String friendlyName)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager.Microsoft.AspNetCore.DataProtection.KeyManagement.Internal.IInternalXmlKeyManager.CreateNewKey(Guid keyId, DateTimeOffset creationDate, DateTimeOffset activationDate, DateTimeOffset expirationDate)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager.CreateNewKey(DateTimeOffset activationDate, DateTimeOffset expirationDate)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingProvider.CreateCacheableKeyRingCore(DateTimeOffset now, IKey keyJustAdded)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingProvider.GetCurrentKeyRingCore(DateTime utcNow, Boolean forceRefresh)
+   at Microsoft.AspNetCore.DataProtection.Internal.DataProtectionHostedService.StartAsync(CancellationToken token)
+2026-12-23 00:51:44.387 [INF]  Now listening on: http://localhost:5080
+2026-12-23 00:51:44.388 [INF]  Application started. Press Ctrl+C to shut down.
+2026-12-23 00:51:44.388 [INF]  Hosting environment: Development
+2026-12-23 00:51:44.388 [INF]  Content root path: E:\Demo\manufacture_data_center\src\DataHub.Api
+2026-12-23 00:51:44.390 [INF]  Scheduler DataHub Sync Scheduler_$_datahub-scheduler started.
+2026-12-23 00:51:51.149 [INF] 0ae9b6e2055b327976f6a0745e080734 Request starting HTTP/1.1 POST http://localhost:5080/api/v1/sync-jobs/8/run - application/json 2
+2026-12-23 00:51:51.210 [INF] 0ae9b6e2055b327976f6a0745e080734 Executing endpoint 'DataHub.Api.Modules.SyncJobsController.Run (DataHub.Api)'
+2026-12-23 00:51:51.220 [INF] 0ae9b6e2055b327976f6a0745e080734 Route matched with {action = "Run", controller = "SyncJobs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] Run(Int64, DataHub.Api.Modules.SyncRunRequest) on controller DataHub.Api.Modules.SyncJobsController (DataHub.Api).
+2026-12-23 00:51:51.419 [INF] 0ae9b6e2055b327976f6a0745e080734 Executed action DataHub.Api.Modules.SyncJobsController.Run (DataHub.Api) in 197.8414ms
+2026-12-23 00:51:51.421 [INF] 0ae9b6e2055b327976f6a0745e080734 Executed endpoint 'DataHub.Api.Modules.SyncJobsController.Run (DataHub.Api)'
+2026-12-23 00:51:51.417 [ERR] 0ae9b6e2055b327976f6a0745e080734 同步批次执行异常 B20261222003
+System.InvalidOperationException: No resultset is currently being traversed
+   at Npgsql.NpgsqlDataReader.GetName(Int32 ordinal)
+   at SqlSugar.DbBindAccessory.GetDataReaderNames(IDataReader dataReader, String& types)
+   at SqlSugar.DbBindAccessory.GetEntityListAsync[T](SqlSugarProvider context, IDataReader dataReader)
+   at SqlSugar.DbBindProvider.DataReaderToListAsync[T](Type type, IDataReader dataReader)
+   at SqlSugar.QueryableProvider`1.GetDataAsync[TResult](Boolean isComplexModel, Type entityType, IDataReader dataReader)
+   at SqlSugar.QueryableProvider`1.GetDataAsync[TResult](KeyValuePair`2 sqlObj)
+   at SqlSugar.QueryableProvider`1._ToListAsync[TResult]()
+   at SqlSugar.QueryableProvider`1.FirstAsync()
+   at DataHub.Api.Sync.SyncRunner.ExecuteAsync(String batchNo, Int64 taskId) in E:\Demo\manufacture_data_center\src\DataHub.Api\Sync\SyncRunner.cs:line 124
+   at DataHub.Api.Sync.SyncRunner.ExecuteInScopeAsync(String batchNo, Int64 taskId, String triggerType, RunOptions options) in E:\Demo\manufacture_data_center\src\DataHub.Api\Sync\SyncRunner.cs:line 101
+2026-12-23 00:51:51.421 [ERR] 0ae9b6e2055b327976f6a0745e080734 未捕获异常 /api/v1/sync-jobs/8/run
+Npgsql.NpgsqlOperationInProgressException (0x80004005): A command is already in progress: SELECT "id","batch_no","task_id","connector_id","trigger_type","status","watermark_start","watermark_end","ok_count","fail_count","skip_count","request_params","message","trace_id","elapsed_ms","started_at","finished_at" FROM "job_sync_batch"   WHERE ( "batch_no" = @BatchNo0 )   LIMIT 1 offset 0
+   at Npgsql.NpgsqlConnector.<StartUserAction>g__DoStartUserAction|242_0(<>c__DisplayClass242_0&)
+   at Npgsql.NpgsqlConnector.StartUserAction(ConnectorState newState, NpgsqlCommand command, CancellationToken cancellationToken, Boolean attemptPgCancellation)
+   at Npgsql.NpgsqlCommand.ExecuteReader(CommandBehavior behavior, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(CommandBehavior behavior, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteNonQuery(Boolean async, CancellationToken cancellationToken)
+   at SqlSugar.AdoProvider.ExecuteCommandAsync(String sql, SugarParameter[] parameters)
+   at SqlSugar.InsertableProvider`1.ExecuteCommandAsync()
+   at DataHub.Api.Audit.AuditService.WriteAsync(HttpContext http, String module, String action, String targetKey, String beforeJson, String afterJson, String result) in E:\Demo\manufacture_data_center\src\DataHub.Api\Audit\AuditService.cs:line 37
+   at DataHub.Api.Modules.SyncJobsController.Run(Int64 id, SyncRunRequest request) in E:\Demo\manufacture_data_center\src\DataHub.Api\Modules\Sync\SyncJobsController.cs:line 267
+   at lambda_method170(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at DataHub.Api.Common.ExceptionMiddleware.InvokeAsync(HttpContext context) in E:\Demo\manufacture_data_center\src\DataHub.Api\Common\Middleware.cs:line 64
+2026-12-23 00:51:51.430 [INF] 0ae9b6e2055b327976f6a0745e080734 HTTP POST /api/v1/sync-jobs/8/run => 500 (260ms)
+2026-12-23 00:51:51.431 [INF] 0ae9b6e2055b327976f6a0745e080734 Request finished HTTP/1.1 POST http://localhost:5080/api/v1/sync-jobs/8/run - 500 null application/json; charset=utf-8 282.8965ms
+2026-12-23 00:51:56.583 [INF] caff5072818c061bc7a448acbfa8891e Request starting HTTP/1.1 GET http://localhost:5080/api/v1/sync-batches/ - null null
+2026-12-23 00:51:56.586 [INF] caff5072818c061bc7a448acbfa8891e Executing endpoint 'DataHub.Api.Modules.SyncBatchesController.List (DataHub.Api)'
+2026-12-23 00:51:56.589 [INF] caff5072818c061bc7a448acbfa8891e Route matched with {action = "List", controller = "SyncBatches"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] List(System.String, System.Nullable`1[System.Int64], System.String, System.String, System.String, System.Nullable`1[System.DateTime], System.Nullable`1[System.DateTime], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32]) on controller DataHub.Api.Modules.SyncBatchesController (DataHub.Api).
+2026-12-23 00:51:56.607 [INF] caff5072818c061bc7a448acbfa8891e Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-23 00:51:56.616 [INF] caff5072818c061bc7a448acbfa8891e Executed action DataHub.Api.Modules.SyncBatchesController.List (DataHub.Api) in 26.8096ms
+2026-12-23 00:51:56.616 [INF] caff5072818c061bc7a448acbfa8891e Executed endpoint 'DataHub.Api.Modules.SyncBatchesController.List (DataHub.Api)'
+2026-12-23 00:51:56.616 [INF] caff5072818c061bc7a448acbfa8891e HTTP GET /api/v1/sync-batches/ => 200 (31ms)
+2026-12-23 00:51:56.616 [INF] caff5072818c061bc7a448acbfa8891e Request finished HTTP/1.1 GET http://localhost:5080/api/v1/sync-batches/ - 200 null application/json; charset=utf-8 32.9825ms

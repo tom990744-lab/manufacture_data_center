@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>主数据查询 · 制造数据中台原型</title>
+<link rel="stylesheet" href="../assets/proto.css" />
+</head>
+<body data-page="mdm-master" data-root="../">
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="tabsbar" id="tabsbar" hidden></div>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>主数据查询</h1>
+          <p class="desc">查看经编码归一后的标准主数据：物料、往来单位与员工，均以平台标准编码为主键，可追溯到来源 ERP 编码。</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi is-brand">
+          <div class="kpi-label">物料主数据</div>
+          <div class="kpi-value">2</div>
+          <div class="kpi-foot">来自 U9 物料增量抽取</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">往来单位</div>
+          <div class="kpi-value">2</div>
+          <div class="kpi-foot">客户 1 / 供应商 1</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">员工主数据</div>
+          <div class="kpi-value">2</div>
+          <div class="kpi-foot">覆盖 2 个组织</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">编码映射 / 冲突</div>
+          <div class="kpi-value">8 <span style="font-size:14px;color:var(--c-danger)">/ 2</span></div>
+          <div class="kpi-foot">冲突需在编码映射页仲裁</div>
+        </div>
+      </div>
+
+      <section class="card" style="margin-top:16px">
+        <div class="card-head" style="padding:0 16px;min-height:44px">
+          <div class="tabs" data-tabs="mdm" role="tablist" style="border-bottom:0;padding:0">
+            <button type="button" data-tab="materials" class="is-active" role="tab" aria-selected="true">物料</button>
+            <button type="button" data-tab="partners" role="tab" aria-selected="false">往来单位</button>
+            <button type="button" data-tab="employees" role="tab" aria-selected="false">员工</button>
+          </div>
+          <div class="card-actions">
+            <span class="small dim">数据更新时间：2026-12-22 09:06</span>
+          </div>
+        </div>
+
+        <div data-panel-group="mdm">
+          <!-- 物料 -->
+          <div data-panel="materials" data-table-scope>
+            <div class="filterbar">
+              <input class="input w-240" type="search" placeholder="搜索标准编码 / 物料名称" data-filter="text" aria-label="搜索物料" />
+              <select class="select w-140" data-filter="status" aria-label="按状态筛选">
+                <option value="">全部状态</option>
+                <option value="ACTIVE">ACTIVE</option>
+                <option value="DISABLED">DISABLED</option>
+              </select>
+              <button class="btn" type="button" data-reset>重置</button>
+              <span class="spacer"></span>
+              <span class="small dim">共 <b data-count>2</b> 条</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table" data-table>
+                <thead>
+                  <tr>
+                    <th style="width:180px">标准编码</th>
+                    <th style="width:220px">名称</th>
+                    <th style="width:150px">规格</th>
+                    <th style="width:90px">单位</th>
+                    <th style="width:130px">物料组</th>
+                    <th style="width:90px" class="align-right">税率</th>
+                    <th style="width:160px">来源组织</th>
+                    <th style="width:100px">状态</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-status="ACTIVE">
+                    <td><span class="mono">MAT-10086</span></td>
+                    <td>精密轴承 6205-2RS</td>
+                    <td>25×52×15</td>
+                    <td>PCS</td>
+                    <td>BEARING</td>
+                    <td class="num">13.0000</td>
+                    <td><span class="tag">苏州制造一厂</span></td>
+                    <td><span class="pill pill-ok">ACTIVE</span></td>
+                  </tr>
+                  <tr data-status="ACTIVE">
+                    <td><span class="mono">MAT-10087</span></td>
+                    <td>精密轴承 6206-2RS</td>
+                    <td>30×62×16</td>
+                    <td>PCS</td>
+                    <td>BEARING</td>
+                    <td class="num">13.0000</td>
+                    <td><span class="tag">苏州制造一厂</span></td>
+                    <td><span class="pill pill-ok">ACTIVE</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 往来单位 -->
+          <div data-panel="partners" data-table-scope hidden>
+            <div class="filterbar">
+              <input class="input w-240" type="search" placeholder="搜索标准编码 / 单位名称" data-filter="text" aria-label="搜索往来单位" />
+              <select class="select w-150" data-filter="text" aria-label="按类型筛选">
+                <option value="">全部类型</option>
+                <option>CUSTOMER</option>
+                <option>SUPPLIER</option>
+              </select>
+              <button class="btn" type="button" data-reset>重置</button>
+              <span class="spacer"></span>
+              <span class="small dim">共 <b data-count>2</b> 条</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table" data-table>
+                <thead>
+                  <tr>
+                    <th style="width:180px">标准编码</th>
+                    <th style="width:230px">单位名称</th>
+                    <th style="width:120px">类型</th>
+                    <th style="width:210px">统一信用代码</th>
+                    <th style="width:160px">金蝶编码</th>
+                    <th style="width:160px">U9 编码</th>
+                    <th style="width:160px">更新时间</th>
+                    <th style="width:100px">状态</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-status="ACTIVE">
+                    <td><span class="mono">C000123</span></td>
+                    <td>苏州精工装备有限公司</td>
+                    <td><span class="tag tag-blue">CUSTOMER</span></td>
+                    <td><span class="mono">91320594MA1X8K2P4L</span></td>
+                    <td><span class="mono">KD.CUST.0321</span></td>
+                    <td><span class="mono">U9-CUST-0321</span></td>
+                    <td><span class="small dim">2026-12-22 09:15:30</span></td>
+                    <td><span class="pill pill-ok">ACTIVE</span></td>
+                  </tr>
+                  <tr data-status="ACTIVE">
+                    <td><span class="mono">SUP-0088</span></td>
+                    <td>无锡特钢贸易有限公司</td>
+                    <td><span class="tag tag-blue">SUPPLIER</span></td>
+                    <td><span class="mono">91320200MA1Y7T6Q8N</span></td>
+                    <td><span class="mono">KD.SUP.0088</span></td>
+                    <td><span class="mono">U9-SUP-0088</span></td>
+                    <td><span class="small dim">2026-12-22 09:16:02</span></td>
+                    <td><span class="pill pill-ok">ACTIVE</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 员工 -->
+          <div data-panel="employees" data-table-scope hidden>
+            <div class="filterbar">
+              <input class="input w-240" type="search" placeholder="搜索工号 / 姓名" data-filter="text" aria-label="搜索员工" />
+              <button class="btn" type="button" data-reset>重置</button>
+              <span class="spacer"></span>
+              <span class="small dim">共 <b data-count>2</b> 条</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table" data-table>
+                <thead>
+                  <tr>
+                    <th style="width:170px">工号</th>
+                    <th style="width:160px">姓名</th>
+                    <th style="width:160px">部门</th>
+                    <th style="width:190px">组织</th>
+                    <th style="width:150px">来源</th>
+                    <th style="width:100px">状态</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-status="ACTIVE">
+                    <td><span class="mono">U9-EMP-1001</span></td>
+                    <td>张伟</td>
+                    <td>ORG-HQ-01</td>
+                    <td>星智制造集团</td>
+                    <td><span class="tag">U9_CLOUD</span></td>
+                    <td><span class="pill pill-ok">ACTIVE</span></td>
+                  </tr>
+                  <tr data-status="ACTIVE">
+                    <td><span class="mono">U9-EMP-1002</span></td>
+                    <td>李娜</td>
+                    <td>ORG-SZ-01</td>
+                    <td>苏州制造一厂</td>
+                    <td><span class="tag">U9_CLOUD</span></td>
+                    <td><span class="pill pill-ok">ACTIVE</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="pager">
+          <span>当前页签共 <b>2</b> 条 · 每页 20 条</span>
+          <div class="pager-pages">
+            <button type="button" class="is-active" aria-current="page">1</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script type="application/json" id="page-meta">
+{
+  "title": "主数据查询",
+  "route": "/mdm/master",
+  "perms": ["mdm:view"],
+  "apis": ["GET /mdm/summary", "GET /mdm/materials", "GET /mdm/partner-master", "GET /mdm/employees"],
+  "purpose": "面向业务人员的标准主数据检索入口，确认物料、往来单位、员工是否已完成归一，并查看来源 ERP 编码。",
+  "interactions": [
+    { "trigger": "点击物料 / 往来单位 / 员工页签", "result": "切换数据集并保留各自筛选条件，分页独立" },
+    { "trigger": "输入关键字", "result": "当前页签表格即时过滤" },
+    { "trigger": "查看 KPI", "result": "物料、往来、员工数量与编码冲突数汇总，点击冲突可跳转编码映射页排查" }
+  ],
+  "states": [
+    "往来单位包含客户与供应商两类，用标签区分。",
+    "物料状态沿用 ACTIVE / DISABLED 原值展示，不做中文化以对齐接口。",
+    "列表只读，主数据维护在编码映射与同步任务中完成。"
+  ],
+  "notes": [
+    "三个页签的数据结构不同，React 版建议按页签懒加载，避免首屏拉三份数据。",
+    "KPI 与页签表格可共用一次 summary 接口返回的统计值。"
+  ]
+}
+</script>
+<script type="application/json" id="tabs-seed">["mdm-codes", "mdm-master", "orders"]</script>
+<script src="../assets/proto.js"></script>
+</body>
+</html>

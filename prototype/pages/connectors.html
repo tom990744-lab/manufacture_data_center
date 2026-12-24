@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>数据源管理 · 制造数据中台原型</title>
+<link rel="stylesheet" href="../assets/proto.css" />
+</head>
+<body data-page="connectors" data-root="../">
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="tabsbar" id="tabsbar" hidden></div>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>数据源管理</h1>
+          <p class="desc">登记金蝶云星空与用友 U9 的连接信息。凭证以引用方式保存（<span class="chip">ENV:变量名</span>），不落库明文；连通性测试会实际调用 ERP 登录接口。</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn" type="button" data-toast="已批量测试全部启用的数据源：2 个通过 / 0 个失败" data-toast-type="info">批量测试</button>
+          <button class="btn btn-primary" type="button" data-open="drawer-connector-form">新增数据源</button>
+        </div>
+      </div>
+
+      <section class="card" data-table-scope>
+        <div class="filterbar">
+          <select class="select w-160" data-filter="text" aria-label="按系统类型筛选">
+            <option value="">全部系统</option>
+            <option value="金蝶">金蝶云星空</option>
+            <option value="用友">用友 U9</option>
+          </select>
+          <input class="input w-220" type="search" placeholder="搜索连接器名称 / 账套" data-filter="text" aria-label="搜索连接器" />
+          <button class="btn" type="button" data-reset>重置</button>
+          <span class="spacer"></span>
+          <span class="small dim">共 <b data-count>2</b> 条</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table" data-table>
+            <thead>
+              <tr>
+                <th style="width:200px">连接器</th>
+                <th style="width:130px">系统</th>
+                <th style="width:250px">服务地址</th>
+                <th style="width:130px">账套</th>
+                <th style="width:140px">鉴权方式</th>
+                <th style="width:80px" class="align-right">任务数</th>
+                <th style="width:210px">最近测试</th>
+                <th style="width:90px">状态</th>
+                <th style="width:220px">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-status="ACTIVE">
+                <td>金蝶-集团账套（模拟）</td>
+                <td><span class="tag tag-blue">金蝶云星空</span></td>
+                <td><span class="mono">http://localhost:5080/mock-erp/kingdee</span></td>
+                <td><span class="small">KD-GROUP</span></td>
+                <td><span class="small">APPSECRET</span></td>
+                <td class="num">6</td>
+                <td><span class="small dim">2026-12-24 08:52:10 · 通过</span></td>
+                <td><span class="pill pill-ok">启用</span></td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-open="modal-connector-test">测试</button>
+                    <button class="link-btn" type="button" data-open="drawer-connector-form">编辑</button>
+                    <button class="link-btn" type="button" data-toast="数据源已停用，相关任务将不再被调度" data-toast-type="info">停用</button>
+                    <button class="link-btn danger" type="button" data-confirm="确认删除数据源「金蝶-集团账套（模拟）」？其下 6 个任务将无法执行。">删除</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="ACTIVE">
+                <td>用友U9-制造账套（模拟）</td>
+                <td><span class="tag tag-orange">用友 U9</span></td>
+                <td><span class="mono">http://localhost:5080/mock-erp/u9</span></td>
+                <td><span class="small">U9-TENANT-01</span></td>
+                <td><span class="small">OAUTH2</span></td>
+                <td class="num">6</td>
+                <td><span class="small dim">2026-12-24 08:58:03 · 通过</span></td>
+                <td><span class="pill pill-ok">启用</span></td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-open="modal-connector-test">测试</button>
+                    <button class="link-btn" type="button" data-open="drawer-connector-form">编辑</button>
+                    <button class="link-btn" type="button" data-toast="数据源已停用，相关任务将不再被调度" data-toast-type="info">停用</button>
+                    <button class="link-btn danger" type="button" data-confirm="确认删除数据源「用友U9-制造账套（模拟）」？其下 6 个任务将无法执行。">删除</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <span>共 2 条 · 每页 20 条</span>
+          <div class="pager-pages">
+            <button type="button" class="is-active" aria-current="page">1</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="notice notice-info" style="margin-top:16px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <div>本地演示使用的数据源指向平台内置 Mock ERP，可在无真实 ERP 凭证的情况下完成端到端联调；切换真实账套只需替换服务地址与凭证引用。</div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- 新增 / 编辑数据源 -->
+<aside class="drawer wide" id="drawer-connector-form" role="dialog" aria-modal="true" aria-labelledby="connector-form-title">
+  <div class="drawer-head">
+    <h2 id="connector-form-title">新增数据源</h2>
+    <button class="icon-btn" type="button" data-close aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <div class="form-grid two">
+      <div class="field">
+        <label class="req" for="cf-system">系统类型</label>
+        <select class="select" id="cf-system">
+          <option>用友 U9</option>
+          <option>金蝶云星空</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="req" for="cf-name">连接器名称</label>
+        <input class="input" id="cf-name" placeholder="如 用友U9-制造账套" />
+      </div>
+      <div class="field" style="grid-column:1 / -1">
+        <label class="req" for="cf-endpoint">服务地址</label>
+        <input class="input" id="cf-endpoint" placeholder="https://erp.example.com/api 或本地演示 http://localhost:5080/mock-erp/u9" />
+        <span class="hint">生产环境要求 HTTPS；本地联调允许 http://localhost。</span>
+      </div>
+      <div class="field">
+        <label class="req" for="cf-account">账套 / 租户</label>
+        <input class="input" id="cf-account" placeholder="U9-TENANT-01" />
+      </div>
+      <div class="field">
+        <label for="cf-auth">鉴权方式</label>
+        <select class="select" id="cf-auth">
+          <option>APPSECRET</option>
+          <option>OAUTH2</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="req" for="cf-ref">凭证引用</label>
+        <input class="input" id="cf-ref" placeholder="ENV:U9_APP_SECRET" />
+        <span class="hint">仅保存引用名，实际密钥由运行环境注入。</span>
+      </div>
+      <div class="field">
+        <label for="cf-page">分页大小</label>
+        <input class="input" id="cf-page" value="500" />
+      </div>
+      <div class="field">
+        <label for="cf-org">归属组织</label>
+        <select class="select" id="cf-org">
+          <option>（不限）</option>
+          <option>星智制造集团</option>
+          <option>苏州制造一厂</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>启用状态</label>
+        <div class="row"><button class="switch" type="button" aria-checked="true" data-switch-label="数据源"></button><span class="small muted">启用后允许任务调度</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn" type="button" data-close>取消</button>
+    <button class="btn" type="button" data-toast="连通性测试通过，耗时 126 ms">保存并测试</button>
+    <button class="btn btn-primary" type="button" data-save="数据源已保存（原型演示）">保存</button>
+  </div>
+</aside>
+
+<!-- 连通性测试结果 -->
+<div class="modal" id="modal-connector-test" role="dialog" aria-modal="true" aria-labelledby="test-title">
+  <div class="modal-head" id="test-title">连通性测试结果</div>
+  <div class="modal-body">
+    <dl class="desc cols-2" style="margin-bottom:12px">
+      <div class="desc-item"><dt>测试结果</dt><dd><span class="pill pill-ok">通过</span></dd></div>
+      <div class="desc-item"><dt>耗时</dt><dd>126 ms</dd></div>
+      <div class="desc-item"><dt>返回码</dt><dd><span class="mono">200 OK</span></dd></div>
+      <div class="desc-item"><dt>接口</dt><dd><span class="mono small">/mock-erp/u9/login</span></dd></div>
+    </dl>
+    <div class="code-block">{
+  "success": true,
+  "elapsedMs": 126,
+  "message": "登录成功，账套 U9-TENANT-01 可用",
+  "traceId": "c41f7a9b2e6d0358"
+}</div>
+  </div>
+  <div class="modal-foot">
+    <button class="btn" type="button" data-close>关闭</button>
+    <button class="btn btn-primary" type="button" data-close data-toast="已重新测试，结果通过">重新测试</button>
+  </div>
+</div>
+
+<script type="application/json" id="page-meta">
+{
+  "title": "数据源管理",
+  "route": "/connectors",
+  "perms": ["connector:view", "connector:edit", "connector:test"],
+  "apis": ["GET/POST /connectors", "PUT/DELETE /connectors/{id}", "PUT /connectors/{id}/status", "POST /connectors/{id}/test"],
+  "purpose": "集中管理 ERP 连接信息与凭证引用，并提供连通性自检，避免调度执行时才发现网络或凭证问题。",
+  "interactions": [
+    { "trigger": "点击「测试」", "result": "弹出结果弹窗，展示耗时、返回码与返回报文，可重新测试" },
+    { "trigger": "点击「新增 / 编辑」", "result": "宽抽屉内维护系统类型、地址、账套、鉴权与凭证引用" },
+    { "trigger": "点击「停用」", "result": "状态切换为停用并提示相关任务不再调度" },
+    { "trigger": "删除数据源", "result": "二次确认，并提示该数据源下的任务数量" }
+  ],
+  "states": [
+    "状态启用 ACTIVE / 停用 DISABLED，停用后任务调度跳过。",
+    "凭证仅保存引用名（ENV: 前缀），接口不回传明文。",
+    "同一系统类型 + 账套组合唯一，重复登记时提示冲突。"
+  ],
+  "notes": [
+    "测试按钮需权限码 connector:test，React 版注意按钮级权限控制。",
+    "Endpoint 建议做前端格式校验（https 或 localhost），错误就地提示。"
+  ]
+}
+</script>
+<script type="application/json" id="tabs-seed">["connectors", "mappings", "sync-jobs"]</script>
+<script src="../assets/proto.js"></script>
+</body>
+</html>

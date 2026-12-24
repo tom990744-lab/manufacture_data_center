@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>同步任务 · 制造数据中台原型</title>
+<link rel="stylesheet" href="../assets/proto.css" />
+</head>
+<body data-page="sync-jobs" data-root="../">
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="tabsbar" id="tabsbar" hidden></div>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>同步任务</h1>
+          <p class="desc">任务由 Quartz 按 Cron 动态注册，启用即挂触发器、停用即移除。手工执行会异步启动批次并返回批次号，同一任务并发执行会被锁拒绝。</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn" type="button" data-toast="已刷新调度状态，共 3 个任务处于启用" data-toast-type="info">刷新调度</button>
+          <button class="btn btn-primary" type="button" data-open="drawer-job-form">新增任务</button>
+        </div>
+      </div>
+
+      <section class="card" data-table-scope>
+        <div class="filterbar">
+          <input class="input w-220" type="search" placeholder="搜索任务编码 / 名称" data-filter="text" aria-label="搜索任务" />
+          <select class="select w-160" data-filter="text" aria-label="按业务对象筛选">
+            <option value="">全部对象</option>
+            <option>SALES_ORDER</option>
+            <option>PURCHASE_ORDER</option>
+            <option>MATERIAL</option>
+            <option>PARTNER</option>
+            <option>STOCK_BILL</option>
+            <option>FINANCE_BILL</option>
+            <option>RECONCILE</option>
+          </select>
+          <select class="select w-140" data-filter="status" aria-label="按启用状态筛选">
+            <option value="">全部状态</option>
+            <option value="ENABLED">启用</option>
+            <option value="DISABLED">停用</option>
+          </select>
+          <button class="btn" type="button" data-reset>重置</button>
+          <span class="spacer"></span>
+          <span class="tag tag-blue">启用 3</span>
+          <span class="small dim">共 <b data-count>12</b> 条</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table table-compact" data-table>
+            <thead>
+              <tr>
+                <th style="width:220px">任务</th>
+                <th style="width:160px">数据源</th>
+                <th style="width:140px">对象</th>
+                <th style="width:110px">模式</th>
+                <th style="width:150px">Cron</th>
+                <th style="width:170px">水位线</th>
+                <th style="width:200px">最近批次</th>
+                <th style="width:90px">状态</th>
+                <th style="width:270px">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-status="ENABLED">
+                <td><div class="cell-2line"><span>U9 销售订单增量抽取</span><span class="sub mono">u9_sales_order_incr</span></div></td>
+                <td><span class="small">用友U9-制造账套</span></td>
+                <td><span class="tag">SALES_ORDER</span></td>
+                <td>INCREMENTAL</td>
+                <td><span class="mono">0 0/5 * * * ?</span></td>
+                <td><span class="small dim nowrap">2026-12-24 09:05:00</span></td>
+                <td><div class="cell-2line"><span class="pill pill-ok" style="justify-self:start">SUCCESS</span><span class="sub mono">B20261224090500-4F2A</span></div></td>
+                <td><span class="pill pill-ok">启用</span></td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-toast="已触发批次 B20261224091200-7A3C">执行</button>
+                    <button class="link-btn" type="button" data-toast="已发送终止标记，任务将在当前分页处理完后停止" data-toast-type="info">终止</button>
+                    <button class="link-btn" type="button" data-open="drawer-watermark">水位线</button>
+                    <button class="link-btn" type="button" data-open="drawer-job-form">编辑</button>
+                    <button class="link-btn danger" type="button" data-toast="任务已停用，触发器已移除" data-toast-type="info">停用</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="ENABLED">
+                <td><div class="cell-2line"><span>U9 物料增量抽取</span><span class="sub mono">u9_material_incr</span></div></td>
+                <td><span class="small">用友U9-制造账套</span></td>
+                <td><span class="tag">MATERIAL</span></td>
+                <td>INCREMENTAL</td>
+                <td><span class="mono">0 5 * * * ?</span></td>
+                <td><span class="small dim nowrap">2026-12-24 08:05:12</span></td>
+                <td><div class="cell-2line"><span class="pill pill-ok" style="justify-self:start">SUCCESS</span><span class="sub mono">B20261224080500-1C9D</span></div></td>
+                <td><span class="pill pill-ok">启用</span></td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-toast="已触发批次 B20261224091201-9B1E">执行</button>
+                    <button class="link-btn" type="button" data-toast="已发送终止标记" data-toast-type="info">终止</button>
+                    <button class="link-btn" type="button" data-open="drawer-watermark">水位线</button>
+                    <button class="link-btn" type="button" data-open="drawer-job-form">编辑</button>
+                    <button class="link-btn danger" type="button" data-toast="任务已停用，触发器已移除" data-toast-type="info">停用</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="ENABLED">
+                <td><div class="cell-2line"><span>业财对账小时级预计算</span><span class="sub mono">dws_reconcile_hourly</span></div></td>
+                <td><span class="small">金蝶-集团账套</span></td>
+                <td><span class="tag">RECONCILE</span></td>
+                <td>FULL</td>
+                <td><span class="mono">0 0 * * * ?</span></td>
+                <td><span class="dim small">—（全量任务）</span></td>
+                <td><div class="cell-2line"><span class="pill pill-ok" style="justify-self:start">SUCCESS</span><span class="sub mono">B20261224090000-3E7F</span></div></td>
+                <td><span class="pill pill-ok">启用</span></td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-toast="已触发批次 B20261224091202-2D8A">执行</button>
+                    <button class="link-btn" type="button" data-toast="已发送终止标记" data-toast-type="info">终止</button>
+                    <button class="link-btn" type="button" data-open="drawer-watermark">水位线</button>
+                    <button class="link-btn" type="button" data-open="drawer-job-form">编辑</button>
+                    <button class="link-btn danger" type="button" data-toast="任务已停用，触发器已移除" data-toast-type="info">停用</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="DISABLED">
+                <td><div class="cell-2line"><span>U9 组织增量抽取</span><span class="sub mono">u9_org_incr</span></div></td>
+                <td><span class="small">用友U9-制造账套</span></td>
+                <td><span class="tag">ORG</span></td>
+                <td>INCREMENTAL</td>
+                <td><span class="mono">0 0/30 * * * ?</span></td>
+                <td><span class="small dim nowrap">2026-12-01 00:00:00</span></td>
+                <td><span class="dim">—</span></td>
+                <td><span class="pill">停用</span></td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-toast="已触发批次 B20261224091203-5A1B">执行</button>
+                    <button class="link-btn" type="button" data-open="drawer-watermark">水位线</button>
+                    <button class="link-btn" type="button" data-open="drawer-job-form">编辑</button>
+                    <button class="link-btn" type="button" data-toast="任务已启用，已按 Cron 注册触发器">启用</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="DISABLED">
+                <td><div class="cell-2line"><span>U9 客户/供应商增量抽取</span><span class="sub mono">u9_partner_incr</span></div></td>
+                <td><span class="small">用友U9-制造账套</span></td>
+                <td><span class="tag">PARTNER</span></td>
+                <td>INCREMENTAL</td>
+                <td><span class="mono">0 15 * * * ?</span></td>
+                <td><span class="small dim nowrap">2026-12-01 00:00:00</span></td>
+                <td><span class="dim">—</span></td>
+                <td><span class="pill">停用</span></td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-toast="已触发批次 B20261224091204-6C2D">执行</button>
+                    <button class="link-btn" type="button" data-open="drawer-watermark">水位线</button>
+                    <button class="link-btn" type="button" data-open="drawer-job-form">编辑</button>
+                    <button class="link-btn" type="button" data-toast="任务已启用，已按 Cron 注册触发器">启用</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="DISABLED">
+                <td><div class="cell-2line"><span>U9 采购订单增量抽取</span><span class="sub mono">u9_purchase_order_incr</span></div></td>
+                <td><span class="small">用友U9-制造账套</span></td>
+                <td><span class="tag">PURCHASE_ORDER</span></td>
+                <td>INCREMENTAL</td>
+                <td><span class="mono">0 1/5 * * * ?</span></td>
+                <td><span class="small dim nowrap">2026-12-01 00:00:00</span></td>
+                <td><div class="cell-2line"><span class="pill pill-warn" style="justify-self:start">PARTIAL</span><span class="sub mono">B20261223161000-9D4E</span></div></td>
+                <td><span class="pill">停用</span></td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-toast="已触发批次 B20261224091205-8E3F">执行</button>
+                    <button class="link-btn" type="button" data-open="drawer-watermark">水位线</button>
+                    <button class="link-btn" type="button" data-open="drawer-job-form">编辑</button>
+                    <button class="link-btn" type="button" data-toast="任务已启用，已按 Cron 注册触发器">启用</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="DISABLED">
+                <td><div class="cell-2line"><span>U9 出入库单增量抽取</span><span class="sub mono">u9_stock_bill_incr</span></div></td>
+                <td><span class="small">用友U9-制造账套</span></td>
+                <td><span class="tag">STOCK_BILL</span></td>
+                <td>INCREMENTAL</td>
+                <td><span class="mono">0 3/5 * * * ?</span></td>
+                <td><span class="small dim nowrap">2026-12-01 00:00:00</span></td>
+                <td><span class="dim">—</span></td>
+                <td><span class="pill">停用</span></td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-toast="已触发批次 B20261224091206-0F4A">执行</button>
+                    <button class="link-btn" type="button" data-open="drawer-watermark">水位线</button>
+                    <button class="link-btn" type="button" data-open="drawer-job-form">编辑</button>
+                    <button class="link-btn" type="button" data-toast="任务已启用，已按 Cron 注册触发器">启用</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="DISABLED">
+                <td><div class="cell-2line"><span>金蝶收付款与凭证抽取</span><span class="sub mono">kingdee_finance_bill_incr</span></div></td>
+                <td><span class="small">金蝶-集团账套</span></td>
+                <td><span class="tag">FINANCE_BILL</span></td>
+                <td>INCREMENTAL</td>
+                <td><span class="mono">0 25 * * * ?</span></td>
+                <td><span class="small dim nowrap">2026-12-01 00:00:00</span></td>
+                <td><div class="cell-2line"><span class="pill pill-danger" style="justify-self:start">FAILED</span><span class="sub mono">B20261223142500-7B2C</span></div></td>
+                <td><span class="pill">停用</span></td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-toast="已触发批次 B20261224091207-1A5B">执行</button>
+                    <button class="link-btn" type="button" data-open="drawer-watermark">水位线</button>
+                    <button class="link-btn" type="button" data-open="drawer-job-form">编辑</button>
+                    <button class="link-btn" type="button" data-toast="任务已启用，已按 Cron 注册触发器">启用</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="DISABLED">
+                <td><div class="cell-2line"><span>U9 人员增量抽取</span><span class="sub mono">u9_employee_incr</span></div></td>
+                <td><span class="small">用友U9-制造账套</span></td>
+                <td><span class="tag">EMPLOYEE</span></td>
+                <td>INCREMENTAL</td>
+                <td><span class="mono">0 10 * * * ?</span></td>
+                <td><span class="small dim nowrap">2026-12-01 00:00:00</span></td>
+                <td><span class="dim">—</span></td>
+                <td><span class="pill">停用</span></td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-toast="已触发批次 B20261224091208-3C6A">执行</button>
+                    <button class="link-btn" type="button" data-open="drawer-watermark">水位线</button>
+                    <button class="link-btn" type="button" data-open="drawer-job-form">编辑</button>
+                    <button class="link-btn" type="button" data-toast="任务已启用，已按 Cron 注册触发器">启用</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="DISABLED">
+                <td><div class="cell-2line"><span>金蝶销售订单反向抽取</span><span class="sub mono">kingdee_sales_order_incr</span></div></td>
+                <td><span class="small">金蝶-集团账套</span></td>
+                <td><span class="tag">SALES_ORDER</span></td>
+                <td>INCREMENTAL</td>
+                <td><span class="mono">0 2/5 * * * ?</span></td>
+                <td><span class="small dim nowrap">2026-12-01 00:00:00</span></td>
+                <td><span class="dim">—</span></td>
+                <td><span class="pill">停用</span></td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-toast="已触发批次 B20261224091209-4D7B">执行</button>
+                    <button class="link-btn" type="button" data-open="drawer-watermark">水位线</button>
+                    <button class="link-btn" type="button" data-open="drawer-job-form">编辑</button>
+                    <button class="link-btn" type="button" data-toast="任务已启用，已按 Cron 注册触发器">启用</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <span>共 12 条 · 每页 200 条</span>
+          <div class="pager-pages">
+            <button type="button" class="is-active" aria-current="page">1</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- 水位线 -->
+<aside class="drawer" id="drawer-watermark" role="dialog" aria-modal="true" aria-labelledby="watermark-title">
+  <div class="drawer-head">
+    <h2 id="watermark-title">水位线 · U9 销售订单增量抽取</h2>
+    <button class="icon-btn" type="button" data-close aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <div class="form-grid">
+      <div class="field">
+        <label>当前水位线</label>
+        <pre class="code-block">{
+  "taskId": 5,
+  "watermarkValue": "2026-12-24T09:05:00Z",
+  "updatedAt": "2026-12-24T09:05:31Z",
+  "updatedBy": "dataadmin",
+  "overlapMinutes": 5
+}</pre>
+        <span class="hint">下一批次将从 09:00:00Z 开始（含 5 分钟重叠窗口，避免边界漏数）。</span>
+      </div>
+      <div class="field">
+        <label class="req" for="wm-value">调整为目标时间</label>
+        <input class="input" id="wm-value" type="datetime-local" value="2026-12-23T00:00" />
+        <span class="hint">用于补数或回退；请确认目标时间之前的数据可被重新拉取。</span>
+      </div>
+      <div class="field">
+        <label class="req" for="wm-reason">调整原因</label>
+        <input class="input" id="wm-reason" placeholder="如 补拉 12-23 缺失订单" />
+      </div>
+      <div class="field">
+        <label>最近变更</label>
+        <table class="table table-compact">
+          <thead><tr><th>时间</th><th>旧值 → 新值</th><th>操作人</th></tr></thead>
+          <tbody>
+            <tr><td class="small">2026-12-23 10:12</td><td class="mono small">12-22 09:05 → 12-23 00:00</td><td class="small">dataadmin</td></tr>
+            <tr><td class="small">2026-12-22 16:40</td><td class="mono small">12-20 00:00 → 12-22 09:05</td><td class="small">admin</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn" type="button" data-close>取消</button>
+    <button class="btn btn-primary" type="button" data-save="水位线已调整，下次执行将从新时间开始">保存调整</button>
+  </div>
+</aside>
+
+<!-- 新增 / 编辑任务 -->
+<aside class="drawer wide" id="drawer-job-form" role="dialog" aria-modal="true" aria-labelledby="job-form-title">
+  <div class="drawer-head">
+    <h2 id="job-form-title">编辑同步任务</h2>
+    <button class="icon-btn" type="button" data-close aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <div class="form-grid two">
+      <div class="field">
+        <label class="req" for="jf-code">任务编码</label>
+        <input class="input" id="jf-code" value="u9_sales_order_incr" disabled />
+        <span class="hint">创建后不可修改。</span>
+      </div>
+      <div class="field">
+        <label class="req" for="jf-name">任务名称</label>
+        <input class="input" id="jf-name" value="U9 销售订单增量抽取" />
+      </div>
+      <div class="field">
+        <label for="jf-connector">数据源</label>
+        <select class="select" id="jf-connector">
+          <option>用友U9-制造账套（模拟）</option>
+          <option>金蝶-集团账套（模拟）</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="jf-object">业务对象</label>
+        <select class="select" id="jf-object">
+          <option>SALES_ORDER</option>
+          <option>PURCHASE_ORDER</option>
+          <option>STOCK_BILL</option>
+          <option>FINANCE_BILL</option>
+          <option>MATERIAL</option>
+          <option>PARTNER</option>
+          <option>ORG</option>
+          <option>EMPLOYEE</option>
+          <option>RECONCILE</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="jf-mode">同步模式</label>
+        <select class="select" id="jf-mode">
+          <option>INCREMENTAL</option>
+          <option>FULL</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="jf-cron">Cron 表达式</label>
+        <input class="input mono" id="jf-cron" value="0 0/5 * * * ?" />
+        <span class="hint">Quartz 6 位格式，秒 分 时 日 月 周。</span>
+      </div>
+      <div class="field">
+        <label for="jf-overlap">水位线重叠（分钟）</label>
+        <input class="input" id="jf-overlap" value="5" />
+      </div>
+      <div class="field">
+        <label for="jf-page">分页大小 / 最大页数</label>
+        <div class="row"><input class="input" id="jf-page" value="500" /><input class="input" value="100" aria-label="最大页数" /></div>
+      </div>
+      <div class="field">
+        <label for="jf-retry">重试次数</label>
+        <input class="input" id="jf-retry" value="3" />
+      </div>
+      <div class="field">
+        <label>启用调度</label>
+        <div class="row"><button class="switch" type="button" aria-checked="true" data-switch-label="调度"></button><span class="small muted">启用后按 Cron 注册触发器</span></div>
+      </div>
+      <div class="notice notice-info" style="grid-column:1 / -1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <div>幂等键为 <span class="chip">source_system + source_bill_no + line_no</span>，重复拉取不会产生重复单据行。</div>
+      </div>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn" type="button" data-close>取消</button>
+    <button class="btn btn-primary" type="button" data-save="任务已保存，调度已刷新">保存</button>
+  </div>
+</aside>
+
+<script type="application/json" id="page-meta">
+{
+  "title": "同步任务",
+  "route": "/sync-jobs",
+  "perms": ["syncjob:view", "syncjob:edit", "syncjob:run"],
+  "apis": ["GET/POST /sync-jobs", "PUT/DELETE /sync-jobs/{id}", "PUT /sync-jobs/{id}/status", "POST /sync-jobs/{id}/run", "POST /sync-jobs/{id}/stop", "GET/PUT /sync-jobs/{id}/watermark"],
+  "purpose": "调度中心的控制台：查看任务 Cron 与水位线、启停调度、手工触发执行或终止，并在异常后调整水位线补数。",
+  "interactions": [
+    { "trigger": "点击「执行」", "result": "异步启动批次并返回批次号，提示可前往批次日志查看进度" },
+    { "trigger": "点击「终止」", "result": "发送停止标记，当前分页处理完后批次标记 STOPPED" },
+    { "trigger": "点击「水位线」", "result": "抽屉展示当前水位线 JSON 与最近变更，填写目标时间与原因后提交" },
+    { "trigger": "点击「停用 / 启用」", "result": "即时移除或注册 Quartz 触发器，并刷新调度" }
+  ],
+  "states": [
+    "12 个内置任务，默认启用 u9_material_incr、u9_sales_order_incr、dws_reconcile_hourly。",
+    "最近批次状态：SUCCESS / PARTIAL / FAILED，颜色与批次日志一致。",
+    "同一任务并发执行会被锁拒绝，提示已有运行中的批次。"
+  ],
+  "notes": [
+    "水位线调整属于高风险操作，React 版建议要求填写原因并二次确认。",
+    "Cron 建议提供常用表达式快捷选择，避免业务人员手写 6 位 Quartz 表达式。"
+  ]
+}
+</script>
+<script type="application/json" id="tabs-seed">["sync-jobs", "batches", "errors"]</script>
+<script src="../assets/proto.js"></script>
+</body>
+</html>

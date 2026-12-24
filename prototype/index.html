@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>制造数据中台 · 产品功能原型总览</title>
+<link rel="stylesheet" href="assets/proto.css" />
+</head>
+<body class="overview">
+<header class="ov-header">
+  <div class="ov-container">
+    <div class="ov-kicker">DataHub · Product Prototype P1</div>
+    <h1>制造数据中台 · 产品功能原型</h1>
+    <p>
+      基于现有 <span class="code-inline">src/DataHub.Api</span> 的页面、接口与 <span class="code-inline">db</span> 数据模型梳理而成：
+      覆盖金蝶云星空 / 用友 U9 双源接入、字段映射、主数据归一、调度与批次排错、标准单据与业财对账、下游应用授权共 6 个菜单组、18 个页面。
+      本原型为静态可浏览版本，用于确认信息架构与交互细节，暂不改动现有前端框架。
+    </p>
+    <div class="ov-meta">
+      <div>页面数量<b>18 个</b></div>
+      <div>菜单组<b>6 组</b></div>
+      <div>功能点<b>20 项（F01–F20）</b></div>
+      <div>接口前缀<b>/api/v1</b></div>
+      <div>原型版本<b>P1 · 2026-12</b></div>
+    </div>
+  </div>
+</header>
+
+<main class="ov-body">
+  <div class="ov-container">
+
+    <!-- 使用说明 -->
+    <section class="ov-section">
+      <h2>如何浏览</h2>
+      <p class="ov-desc">原型为纯静态 HTML，直接双击打开即可，无需启动后端服务。</p>
+      <div class="ov-grid">
+        <div class="ov-panel">
+          <h3>1 · 从左下角开始</h3>
+          <ul>
+            <li>推荐入口：<a href="pages/login.html">登录页</a> → 输入任意账号密码（默认已填 admin）→ 进入主框架。</li>
+            <li>左侧菜单可在 18 个页面之间自由跳转，与真实产品的信息架构一致。</li>
+          </ul>
+        </div>
+        <div class="ov-panel">
+          <h3>2 · 顶栏「页面说明」</h3>
+          <ul>
+            <li>每个页面右上角都有 <b>页面说明</b> 按钮，展开后可见：页面目标、对应路由、权限码、接口、交互反馈、状态规则与迁移提示。</li>
+            <li>这份说明即为交付给前端开发的页面规格。</li>
+          </ul>
+        </div>
+        <div class="ov-panel">
+          <h3>3 · 直接点击体验交互</h3>
+          <ul>
+            <li>筛选框可实时过滤表格；新增/编辑打开右侧抽屉；删除弹出二次确认。</li>
+            <li>所有提交均为演示：只提示 Toast，不写入数据。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 主流程 -->
+    <section class="ov-section">
+      <h2>端到端主流程</h2>
+      <p class="ov-desc">制造业集团多 ERP 数据汇聚的典型路径，对应原型中的页面顺序。</p>
+      <table class="ov-table">
+        <thead>
+          <tr><th style="width:70px">步骤</th><th style="width:210px">环节</th><th>关键页面</th><th style="width:340px">用户要完成的事</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-blue">01</span></td>
+            <td>登录与鉴权</td>
+            <td><a href="pages/login.html">登录页</a></td>
+            <td>账号 + 密码 + 验证码登录，按权限渲染左侧菜单。</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-blue">02</span></td>
+            <td>接入配置</td>
+            <td><a href="pages/connectors.html">数据源管理</a> · <a href="pages/mappings.html">字段映射</a></td>
+            <td>登记金蝶 / U9 连接器并测试连通性，配置字段级转换规则与映射试算。</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-blue">03</span></td>
+            <td>主数据归一</td>
+            <td><a href="pages/mdm-codes.html">编码映射</a> · <a href="pages/mdm-master.html">主数据查询</a></td>
+            <td>维护 ERP 编码到标准编码的对应关系，处理有效期冲突，核对物料/往来/人员。</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-blue">04</span></td>
+            <td>调度与排错</td>
+            <td><a href="pages/sync-jobs.html">同步任务</a> · <a href="pages/batches.html">批次日志</a> · <a href="pages/errors.html">同步异常</a></td>
+            <td>按 Cron 调度或手工执行，查看批次统计、水位线区间与异常重试。</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-blue">05</span></td>
+            <td>数据消费</td>
+            <td><a href="pages/orders.html">标准单据</a> · <a href="pages/reconcile.html">业财对账</a></td>
+            <td>查询标准单据与明细原文，按订单号+组织+期间核对业财差异。</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-blue">06</span></td>
+            <td>对外开放</td>
+            <td><a href="pages/apps.html">应用授权</a></td>
+            <td>签发 AppKey、配置订阅主题与回调地址，查看推送日志。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 页面清单 -->
+    <section class="ov-section">
+      <h2>页面清单 · 系统管理</h2>
+      <p class="ov-desc">账号、权限、组织与审计，决定“谁能看到什么数据”。</p>
+      <div class="ov-grid">
+        <a class="ov-card" href="pages/login.html">
+          <div class="ov-card-top"><span class="code">F01</span><span class="tag tag-blue">无外壳</span></div>
+          <h3>登录</h3>
+          <p>左品牌叙事 + 右登录卡片，含图形验证码、失败提示与演示账号说明。</p>
+          <div class="ov-tags"><span class="tag">表单校验</span><span class="tag">验证码</span></div>
+        </a>
+        <a class="ov-card" href="pages/users.html">
+          <div class="ov-card-top"><span class="code">F02</span><span class="tag">列表 + 抽屉</span></div>
+          <h3>用户管理</h3>
+          <p>账号/姓名/组织/角色/状态列表，支持新增、编辑、重置密码与逻辑删除。</p>
+          <div class="ov-tags"><span class="tag">多选角色</span><span class="tag">二次确认</span></div>
+        </a>
+        <a class="ov-card" href="pages/roles.html">
+          <div class="ov-card-top"><span class="code">F03</span><span class="tag">列表 + 抽屉</span></div>
+          <h3>角色管理</h3>
+          <p>角色列表与用户数统计，抽屉内分配权限树与数据范围（含自定义组织）。</p>
+          <div class="ov-tags"><span class="tag">权限树</span><span class="tag">数据范围</span></div>
+        </a>
+        <a class="ov-card" href="pages/permissions.html">
+          <div class="ov-card-top"><span class="code">F04</span><span class="tag">只读分组</span></div>
+          <h3>权限管理</h3>
+          <p>46 个权限码按模块分组展示：菜单 16 / 接口 27 / 按钮 3。</p>
+          <div class="ov-tags"><span class="tag">只读</span><span class="tag">权限码</span></div>
+        </a>
+        <a class="ov-card" href="pages/orgs.html">
+          <div class="ov-card-top"><span class="code">F05</span><span class="tag">树形表格</span></div>
+          <h3>组织管理</h3>
+          <p>集团—工厂—部门三级缩进展示，维护金蝶与 U9 双端组织编码对照。</p>
+          <div class="ov-tags"><span class="tag">层级缩进</span><span class="tag">ERP 对照</span></div>
+        </a>
+        <a class="ov-card" href="pages/audit.html">
+          <div class="ov-card-top"><span class="code">F06</span><span class="tag">列表 + 导出</span></div>
+          <h3>审计日志</h3>
+          <p>时间 / 操作人 / 模块 / 动作 / 结果 / IP / TraceId 全链路留痕。</p>
+          <div class="ov-tags"><span class="tag">TraceId</span><span class="tag">CSV 导出</span></div>
+        </a>
+        <a class="ov-card" href="pages/settings.html">
+          <div class="ov-card-top"><span class="code">F07</span><span class="tag">表单</span></div>
+          <h3>系统设置</h3>
+          <p>内容区导航模式（面包屑 / Tab 页签）切换并持久化，展示环境信息。</p>
+          <div class="ov-tags"><span class="tag">导航模式</span><span class="tag">即时生效</span></div>
+        </a>
+        <a class="ov-card" href="pages/profile.html">
+          <div class="ov-card-top"><span class="code">F20</span><span class="tag">详情 + 表单</span></div>
+          <h3>个人中心</h3>
+          <p>个人信息、角色与权限清单，修改密码后强制重新登录。</p>
+          <div class="ov-tags"><span class="tag">权限清单</span><span class="tag">改密</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="ov-section">
+      <h2>页面清单 · 接入 / 主数据</h2>
+      <p class="ov-desc">把两套 ERP 的差异收敛成统一标准，是平台的核心价值环节。</p>
+      <div class="ov-grid">
+        <a class="ov-card" href="pages/connectors.html">
+          <div class="ov-card-top"><span class="code">F08</span><span class="tag">列表 + 抽屉</span></div>
+          <h3>数据源管理</h3>
+          <p>连接器名称、系统类型、服务地址、账套、鉴权与最近测试结果，支持连通性测试。</p>
+          <div class="ov-tags"><span class="tag">连通性测试</span><span class="tag">凭证引用</span></div>
+        </a>
+        <a class="ov-card" href="pages/mappings.html">
+          <div class="ov-card-top"><span class="code">F09</span><span class="tag">列表 + 抽屉</span></div>
+          <h3>字段映射</h3>
+          <p>8 类转换规则（DIRECT/DICT/MDM_CODE/ORG_MAP…），保存即生成新版本，支持报文试算。</p>
+          <div class="ov-tags"><span class="tag">映射试算</span><span class="tag">版本</span></div>
+        </a>
+        <a class="ov-card" href="pages/mdm-codes.html">
+          <div class="ov-card-top"><span class="code">F10</span><span class="tag">列表 + 抽屉</span></div>
+          <h3>主数据编码映射</h3>
+          <p>标准编码与金蝶/U9 编码对照，冲突标记与筛选，支持模板下载、导入导出。</p>
+          <div class="ov-tags"><span class="tag">冲突仲裁</span><span class="tag">Excel 导入</span></div>
+        </a>
+        <a class="ov-card" href="pages/mdm-master.html">
+          <div class="ov-card-top"><span class="code">F11</span><span class="tag">KPI + 页签</span></div>
+          <h3>主数据查询</h3>
+          <p>物料 / 往来单位 / 员工三个页签，展示标准编码、规格、税率与来源组织。</p>
+          <div class="ov-tags"><span class="tag">页签切换</span><span class="tag">KPI</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="ov-section">
+      <h2>页面清单 · 调度 / 数据中心 / 数据服务</h2>
+      <p class="ov-desc">从任务调度到批次排错，再到单据与对账结果消费。</p>
+      <div class="ov-grid">
+        <a class="ov-card" href="pages/sync-jobs.html">
+          <div class="ov-card-top"><span class="code">F12–F13</span><span class="tag">列表 + 抽屉</span></div>
+          <h3>同步任务</h3>
+          <p>12 个任务的任务名/数据源/对象/Cron/水位线/最近批次，行内执行、终止、调整水位线。</p>
+          <div class="ov-tags"><span class="tag">Cron</span><span class="tag">启停</span></div>
+        </a>
+        <a class="ov-card" href="pages/batches.html">
+          <div class="ov-card-top"><span class="code">F14</span><span class="tag">列表 + 详情抽屉</span></div>
+          <h3>批次日志</h3>
+          <p>批次号、触发方式、状态、成功/失败数、耗时与水位线区间，详情含异常分组。</p>
+          <div class="ov-tags"><span class="tag">状态机</span><span class="tag">异常分组</span></div>
+        </a>
+        <a class="ov-card" href="pages/errors.html">
+          <div class="ov-card-top"><span class="code">F15</span><span class="tag">列表 + 批量操作</span></div>
+          <h3>同步异常</h3>
+          <p>按批次号检索异常，展示错误码/幂等键/重试状态，支持单条与按批次重试。</p>
+          <div class="ov-tags"><span class="tag">重试</span><span class="tag">幂等键</span></div>
+        </a>
+        <a class="ov-card" href="pages/orders.html">
+          <div class="ov-card-top"><span class="code">F16</span><span class="tag">列表 + 详情抽屉</span></div>
+          <h3>标准单据</h3>
+          <p>7 类单据统一视图，详情含主表字段、明细行与来源批次、原始报文。</p>
+          <div class="ov-tags"><span class="tag">主从表</span><span class="tag">导出</span></div>
+        </a>
+        <a class="ov-card" href="pages/reconcile.html">
+          <div class="ov-card-top"><span class="code">F17</span><span class="tag">KPI + 列表</span></div>
+          <h3>业财对账</h3>
+          <p>已匹配 / 金额差异 / 单边缺失统计，按组织与期间核对业财金额差额。</p>
+          <div class="ov-tags"><span class="tag">重算</span><span class="tag">差异导出</span></div>
+        </a>
+        <a class="ov-card" href="pages/apps.html">
+          <div class="ov-card-top"><span class="code">F18–F19</span><span class="tag">列表 + 抽屉</span></div>
+          <h3>应用授权</h3>
+          <p>下游应用 AppKey、授权权限码与组织范围，抽屉维护订阅与推送日志。</p>
+          <div class="ov-tags"><span class="tag">AppKey</span><span class="tag">订阅回调</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 设计规范 -->
+    <section class="ov-section">
+      <h2>设计规范</h2>
+      <p class="ov-desc">沿用现有产品的中后台气质，收敛为可迁移到 React 组件的令牌与组件清单。</p>
+      <div class="ov-cols">
+        <div class="ov-panel">
+          <h3>色彩令牌</h3>
+          <div class="ov-swatches" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+            <div class="swatch"><i style="background:#0F172A"></i><span>--c-primary 主色 / 侧栏</span></div>
+            <div class="swatch"><i style="background:#0369A1"></i><span>--c-accent 强调 / 主按钮</span></div>
+            <div class="swatch"><i style="background:#F4F6F9"></i><span>--c-bg 页面底色</span></div>
+            <div class="swatch"><i style="background:#FFFFFF"></i><span>--c-surface 卡片</span></div>
+            <div class="swatch"><i style="background:#E2E8F0"></i><span>--c-border 描边</span></div>
+            <div class="swatch"><i style="background:#047857"></i><span>--c-success 成功</span></div>
+            <div class="swatch"><i style="background:#B45309"></i><span>--c-warning 警示</span></div>
+            <div class="swatch"><i style="background:#DC2626"></i><span>--c-danger 危险</span></div>
+            <div class="swatch"><i style="background:#F8FAFC"></i><span>--c-surface-2 表头</span></div>
+          </div>
+          <h3 style="margin-top:16px">字号层级</h3>
+          <div class="ov-scale">
+            <div><span>19 / 600</span><b style="font-size:19px">页面标题</b></div>
+            <div><span>13.5 / 600</span><b style="font-size:13.5px">卡片标题</b></div>
+            <div><span>13 / 400</span><b style="font-size:13px">正文与表格单元格</b></div>
+            <div><span>12 / 400</span><b style="font-size:12px;color:#475569">辅助说明与表单标签</b></div>
+            <div><span>11.5 / 600</span><b style="font-size:11.5px;color:#475569">表头 / 徽标</b></div>
+          </div>
+        </div>
+        <div class="ov-panel">
+          <h3>基础规则</h3>
+          <ul>
+            <li>密度：紧凑型数据表，行高 36–40px，表头 11.5px。</li>
+            <li>圆角：卡片 10px、控件 6px、徽标 999px。</li>
+            <li>间距：区块 16px，栅格 8px 对齐。</li>
+            <li>交互：悬停 150ms、抽屉 220ms，均遵循 reduced-motion。</li>
+            <li>焦点：2px 强调色描边，键盘可完整操作。</li>
+            <li>状态：颜色 + 文案双通道，不单独用颜色传意。</li>
+          </ul>
+          <h3 style="margin-top:16px">组件清单</h3>
+          <ul>
+            <li>按钮（主/次/幽灵/危险）、输入、下拉、开关、单选。</li>
+            <li>筛选条、数据表、状态徽标、标签、代码片段。</li>
+            <li>KPI 卡、页签、描述列表、分页、空状态。</li>
+            <li>右侧抽屉、确认弹窗、Toast、权限树。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 对照表 -->
+    <section class="ov-section">
+      <h2>功能与页面 / 接口对照</h2>
+      <p class="ov-desc">与现有后端接口一一对应，便于 React 版按模块并行开发。</p>
+      <table class="ov-table">
+        <thead>
+          <tr><th style="width:150px">页面</th><th style="width:120px">功能编号</th><th>主要接口</th><th style="width:130px">核心权限码</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="pages/users.html">用户管理</a></td><td>F02</td><td><span class="code-inline">GET/POST /users</span> <span class="code-inline">PUT/DELETE /users/{id}</span> <span class="code-inline">POST /users/{id}/reset-password</span></td><td>user:view / edit / delete</td></tr>
+          <tr><td><a href="pages/roles.html">角色管理</a></td><td>F03</td><td><span class="code-inline">/roles</span> <span class="code-inline">/roles/{id}/permissions</span> <span class="code-inline">/roles/{id}/data-scope</span></td><td>role:view / edit / delete</td></tr>
+          <tr><td><a href="pages/permissions.html">权限管理</a></td><td>F04</td><td><span class="code-inline">GET /permissions</span></td><td>permission:view</td></tr>
+          <tr><td><a href="pages/orgs.html">组织管理</a></td><td>F05</td><td><span class="code-inline">GET/POST /orgs</span> <span class="code-inline">PUT/DELETE /orgs/{id}</span></td><td>org:view / edit</td></tr>
+          <tr><td><a href="pages/audit.html">审计日志</a></td><td>F06</td><td><span class="code-inline">GET /audit-logs</span> <span class="code-inline">GET /audit-logs/export</span></td><td>auditlog:view / export</td></tr>
+          <tr><td><a href="pages/connectors.html">数据源管理</a></td><td>F08</td><td><span class="code-inline">/connectors</span> <span class="code-inline">/connectors/{id}/test</span> <span class="code-inline">/connectors/{id}/status</span></td><td>connector:view / edit / test</td></tr>
+          <tr><td><a href="pages/mappings.html">字段映射</a></td><td>F09</td><td><span class="code-inline">/field-mappings</span> <span class="code-inline">POST /field-mappings/preview</span></td><td>mapping:view / edit</td></tr>
+          <tr><td><a href="pages/mdm-codes.html">编码映射</a></td><td>F10</td><td><span class="code-inline">/mdm/mappings</span> <span class="code-inline">/mdm/conflicts</span> <span class="code-inline">/mdm/import</span> <span class="code-inline">/mdm/export</span></td><td>mdm:view / edit</td></tr>
+          <tr><td><a href="pages/mdm-master.html">主数据查询</a></td><td>F11</td><td><span class="code-inline">/mdm/materials</span> <span class="code-inline">/mdm/partner-master</span> <span class="code-inline">/mdm/employees</span></td><td>mdm:view</td></tr>
+          <tr><td><a href="pages/sync-jobs.html">同步任务</a></td><td>F12–F13</td><td><span class="code-inline">/sync-jobs</span> <span class="code-inline">/sync-jobs/{id}/run</span> <span class="code-inline">/sync-jobs/{id}/watermark</span></td><td>syncjob:view / edit / run</td></tr>
+          <tr><td><a href="pages/batches.html">批次日志</a></td><td>F14</td><td><span class="code-inline">GET /sync-batches</span> <span class="code-inline">GET /sync-batches/{batchNo}</span></td><td>synclog:view</td></tr>
+          <tr><td><a href="pages/errors.html">同步异常</a></td><td>F15</td><td><span class="code-inline">/sync-errors</span> <span class="code-inline">/sync-errors/{id}/retry</span> <span class="code-inline">/sync-errors/batch-retry</span></td><td>synclog:view / retry</td></tr>
+          <tr><td><a href="pages/orders.html">标准单据</a></td><td>F16</td><td><span class="code-inline">/standard-orders</span> <span class="code-inline">/standard-orders/{id}</span> <span class="code-inline">/standard-orders/export</span></td><td>standarddata:view / export</td></tr>
+          <tr><td><a href="pages/reconcile.html">业财对账</a></td><td>F17</td><td><span class="code-inline">GET /reconciliation</span> <span class="code-inline">POST /reconciliation/recalc</span></td><td>reconcile:view / export</td></tr>
+          <tr><td><a href="pages/apps.html">应用授权</a></td><td>F18–F19</td><td><span class="code-inline">/apps</span> <span class="code-inline">/apps/{id}/subscriptions</span> <span class="code-inline">/apps/{id}/logs</span></td><td>app:view / edit</td></tr>
+          <tr><td><a href="pages/settings.html">系统设置 / 个人中心</a></td><td>F07 / F20</td><td><span class="code-inline">GET /auth/me</span> <span class="code-inline">POST /auth/change-password</span></td><td>登录可见</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 迁移建议 -->
+    <section class="ov-section">
+      <h2>下一步（React 迁移建议，本次未改动代码）</h2>
+      <div class="ov-cols">
+        <div class="ov-panel">
+          <h3>落地顺序</h3>
+          <ul>
+            <li>先做壳层：<b>AppShell</b>（侧栏 + 顶栏 + 页签 + 权限过滤），对应 proto 中的顶栏/侧栏组件。</li>
+            <li>再做通用数据页：<b>FilterBar / DataTable / DetailDrawer</b> 三件套，可覆盖 14 个列表页。</li>
+            <li>最后做特例页：权限树抽屉、水位线抽屉、映射试算、订阅与推送日志。</li>
+          </ul>
+        </div>
+        <div class="ov-panel">
+          <h3>复用约定</h3>
+          <ul>
+            <li>列表接口统一 <span class="code-inline">{ items, total, pageIndex, pageSize }</span>，页面无需各自适配。</li>
+            <li>权限码沿用 <span class="code-inline">xxxx:view / edit / run</span> 前缀，菜单与按钮共用。</li>
+            <li>状态字典（批次 / 对账 / 订阅）集中维护，徽标颜色映射成一张表。</li>
+            <li>时间统一按 UTC 存储、本地展示；金额保留 4 位小数并用等宽字体右对齐。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <p class="small dim" style="margin-top:28px">
+      原型入口：<span class="code-inline">prototype/index.html</span> · 页面目录：<span class="code-inline">prototype/pages/</span> ·
+      静态演示数据仅用于界面评审，不代表真实业务数据。
+    </p>
+  </div>
+</main>
+</body>
+</html>

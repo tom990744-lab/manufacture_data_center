@@ -1,0 +1,423 @@
+[14:59:53 INF] 鏁版嵁搴撹繛鎺ユ甯革細Host=127.0.0.1;Port=5432;Database=datahub;Username=postgres;Password=postgres;Timezone=UTC
+[14:59:53 INF] 瀹炰綋鍏冩暟鎹鐑畬鎴愶紝鍏?27 涓〃瀹炰綋
+[14:59:53 INF] 鏁版嵁涓績绠＄悊骞冲彴鏈嶅姟鍚姩瀹屾垚
+[14:59:53 INF] User profile is available. Using 'C:\Users\EDY\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+[14:59:55 INF] Initialized Scheduler Signaller of type: Quartz.Core.SchedulerSignalerImpl
+[14:59:55 INF] Quartz Scheduler created
+[14:59:55 INF] JobFactory set to: Quartz.Simpl.MicrosoftDependencyInjectionJobFactory
+[14:59:55 INF] RAMJobStore initialized.
+[14:59:55 INF] Quartz Scheduler 3.13.1.0 - 'DataHub Sync Scheduler' with instanceId 'datahub-scheduler' initialized
+[14:59:55 INF] Using thread pool 'Quartz.Simpl.DefaultThreadPool', size: 4
+[14:59:55 INF] Using job store 'Quartz.Simpl.RAMJobStore', supports persistence: False, clustered: False
+[14:59:55 INF] Adding 0 jobs, 0 triggers.
+[14:59:55 INF] Quartz 璋冨害鍒锋柊瀹屾垚锛屾敞鍐屼换鍔?3 涓?
+[14:59:55 INF] Now listening on: http://localhost:5080
+[14:59:55 INF] Application started. Press Ctrl+C to shut down.
+[14:59:55 INF] Hosting environment: Development
+[14:59:55 INF] Content root path: E:\Demo\manufacture_data_center\src\DataHub.Api
+[14:59:55 INF] Scheduler DataHub Sync Scheduler_$_datahub-scheduler started.
+[14:59:55 INF] Request starting HTTP/1.1 GET http://localhost:5080/ - null null
+[14:59:55 INF] Executing endpoint 'Fallback {*path:nonfile}'
+[14:59:55 INF] Executed endpoint 'Fallback {*path:nonfile}'
+[14:59:55 INF] HTTP GET / => 200 (21ms)
+[14:59:55 INF] Request finished HTTP/1.1 GET http://localhost:5080/ - 200 null text/html; charset=utf-8 41.3288ms
+[14:59:55 INF] Request starting HTTP/1.1 GET http://localhost:5080/ - null null
+[14:59:55 INF] Executing endpoint 'Fallback {*path:nonfile}'
+[14:59:55 INF] Executed endpoint 'Fallback {*path:nonfile}'
+[14:59:55 INF] HTTP GET / => 200 (3ms)
+[14:59:55 INF] Request finished HTTP/1.1 GET http://localhost:5080/ - 200 null text/html; charset=utf-8 3.736ms
+[14:59:55 INF] Request starting HTTP/1.1 GET http://localhost:5080/styles.css - null null
+[14:59:55 INF] Request starting HTTP/1.1 GET http://localhost:5080/vendor/vue.global.prod.js - null null
+[14:59:55 INF] Request starting HTTP/1.1 GET http://localhost:5080/vendor/dayjs.min.js - null null
+[14:59:55 INF] Request starting HTTP/1.1 GET http://localhost:5080/vendor/dayjs-zh-cn.js - null null
+[14:59:55 INF] Request starting HTTP/1.1 GET http://localhost:5080/vendor/antd.min.js - null null
+[14:59:55 INF] Request starting HTTP/1.1 GET http://localhost:5080/vendor/dayjs.plugins.js - null null
+[14:59:55 INF] Sending file. Request path: '/vendor/dayjs.plugins.js'. Physical path: 'E:\Demo\manufacture_data_center\src\DataHub.Api\wwwroot\vendor\dayjs.plugins.js'
+[14:59:55 INF] Sending file. Request path: '/styles.css'. Physical path: 'E:\Demo\manufacture_data_center\src\DataHub.Api\wwwroot\styles.css'
+[14:59:55 INF] Sending file. Request path: '/vendor/dayjs.min.js'. Physical path: 'E:\Demo\manufacture_data_center\src\DataHub.Api\wwwroot\vendor\dayjs.min.js'
+[14:59:55 INF] Sending file. Request path: '/vendor/dayjs-zh-cn.js'. Physical path: 'E:\Demo\manufacture_data_center\src\DataHub.Api\wwwroot\vendor\dayjs-zh-cn.js'
+[14:59:55 INF] HTTP GET /vendor/dayjs.plugins.js => 200 (11ms)
+[14:59:55 INF] HTTP GET /vendor/dayjs.min.js => 200 (16ms)
+[14:59:55 INF] HTTP GET /styles.css => 200 (16ms)
+[14:59:55 INF] HTTP GET /vendor/dayjs-zh-cn.js => 200 (14ms)
+[14:59:55 INF] Request finished HTTP/1.1 GET http://localhost:5080/vendor/dayjs.plugins.js - 200 9793 text/javascript 12.5991ms
+[14:59:55 INF] Request finished HTTP/1.1 GET http://localhost:5080/styles.css - 200 5872 text/css 19.5155ms
+[14:59:55 INF] Request finished HTTP/1.1 GET http://localhost:5080/vendor/dayjs-zh-cn.js - 200 1463 text/javascript 15.125ms
+[14:59:55 INF] Sending file. Request path: '/vendor/vue.global.prod.js'. Physical path: 'E:\Demo\manufacture_data_center\src\DataHub.Api\wwwroot\vendor\vue.global.prod.js'
+[14:59:55 INF] Request finished HTTP/1.1 GET http://localhost:5080/vendor/dayjs.min.js - 200 7160 text/javascript 19.0071ms
+[14:59:55 INF] HTTP GET /vendor/vue.global.prod.js => 200 (17ms)
+[14:59:55 INF] Request starting HTTP/1.1 GET http://localhost:5080/app.js - null null
+[14:59:55 INF] Request finished HTTP/1.1 GET http://localhost:5080/vendor/vue.global.prod.js - 200 157924 text/javascript 20.1473ms
+[14:59:55 INF] Sending file. Request path: '/app.js'. Physical path: 'E:\Demo\manufacture_data_center\src\DataHub.Api\wwwroot\app.js'
+[14:59:55 INF] HTTP GET /app.js => 200 (2ms)
+[14:59:55 INF] Request finished HTTP/1.1 GET http://localhost:5080/app.js - 200 94171 text/javascript 2.7929ms
+[14:59:55 INF] Sending file. Request path: '/vendor/antd.min.js'. Physical path: 'E:\Demo\manufacture_data_center\src\DataHub.Api\wwwroot\vendor\antd.min.js'
+[14:59:55 INF] HTTP GET /vendor/antd.min.js => 200 (60ms)
+[14:59:55 INF] Request finished HTTP/1.1 GET http://localhost:5080/vendor/antd.min.js - 200 1523067 text/javascript 61.0762ms
+[14:59:55 INF] Request starting HTTP/1.1 GET http://localhost:5080/api/v1/auth/captcha - null null
+[14:59:55 INF] Executing endpoint 'DataHub.Api.Modules.AuthController.Captcha (DataHub.Api)'
+[14:59:56 INF] Request starting HTTP/1.1 GET http://localhost:5080/favicon.ico - null null
+[14:59:56 INF] HTTP GET /favicon.ico => 404 (0ms)
+[14:59:56 INF] Request finished HTTP/1.1 GET http://localhost:5080/favicon.ico - 404 0 null 1.5513ms
+[14:59:56 INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5080/favicon.ico, Response status code: 404
+[14:59:56 INF] Route matched with {action = "Captcha", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.ActionResult Captcha() on controller DataHub.Api.Modules.AuthController (DataHub.Api).
+[14:59:56 INF] Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+[14:59:56 INF] Executed action DataHub.Api.Modules.AuthController.Captcha (DataHub.Api) in 110.2524ms
+[14:59:56 INF] Executed endpoint 'DataHub.Api.Modules.AuthController.Captcha (DataHub.Api)'
+[14:59:56 INF] HTTP GET /api/v1/auth/captcha => 200 (141ms)
+[14:59:56 INF] Request finished HTTP/1.1 GET http://localhost:5080/api/v1/auth/captcha - 200 null application/json; charset=utf-8 143.724ms
+[15:00:00 INF] 瀹氭椂浠诲姟宸茶Е鍙?8 B20261224001
+[15:00:00 WRN] 鍑瘉寮曠敤 ENV:U9_APP_SECRET 鏈湪鐜鍙橀噺涓厤缃紝婕旂ず鐜浣跨敤鍐呯疆妯℃嫙瀵嗛挜
+[15:00:00 INF] 瀹氭椂浠诲姟宸茶Е鍙?1 B20261224002
+[15:00:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/u9/oauth/login
+[15:00:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/u9/oauth/login
+[15:00:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/oauth/login - application/json; charset=utf-8 null
+[15:00:00 INF] Executing endpoint 'HTTP: POST /mock-erp/u9/oauth/login'
+[15:00:00 INF] 涓氳储瀵硅处棰勮绠楀畬鎴愶細3 鏉?
+[15:00:00 INF] Writing value of type '<>f__AnonymousType8`3' as Json.
+[15:00:00 INF] Executed endpoint 'HTTP: POST /mock-erp/u9/oauth/login'
+[15:00:00 INF] HTTP POST /mock-erp/u9/oauth/login => 200 (13ms)
+[15:00:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/oauth/login - 200 null application/json; charset=utf-8 14.1272ms
+[15:00:00 INF] Received HTTP response headers after 91.5521ms - 200
+[15:00:00 INF] End processing HTTP request after 102.821ms - 200
+[15:00:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+[15:00:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+[15:00:00 INF] Sync batch completed B20261224002 dws_reconcile_hourly ok=3 fail=0 status=SUCCESS elapsed=208ms
+[15:00:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+[15:00:00 INF] Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+[15:00:00 INF] Writing value of type '<>f__AnonymousType8`3' as Json.
+[15:00:00 INF] Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+[15:00:00 INF] HTTP POST /mock-erp/u9/bill/query => 200 (25ms)
+[15:00:00 INF] Received HTTP response headers after 32.751ms - 200
+[15:00:00 INF] End processing HTTP request after 33.5971ms - 200
+[15:00:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 29.2287ms
+[15:00:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+[15:00:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/callback
+[15:00:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 150
+[15:00:00 INF] Executing endpoint 'HTTP: POST /mock-erp/callback'
+[15:00:00 INF] Writing value of type '<>f__AnonymousType11`3' as Json.
+[15:00:00 INF] Executed endpoint 'HTTP: POST /mock-erp/callback'
+[15:00:00 INF] HTTP POST /mock-erp/callback => 200 (13ms)
+[15:00:00 INF] Received HTTP response headers after 15.0948ms - 200
+[15:00:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 14.208ms
+[15:00:00 INF] End processing HTTP request after 16.0104ms - 200
+[15:00:00 INF] Sync batch completed B20261224001 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=439ms
+[15:00:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+[15:00:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/callback
+[15:00:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+[15:00:00 INF] Executing endpoint 'HTTP: POST /mock-erp/callback'
+[15:00:00 INF] Writing value of type '<>f__AnonymousType11`3' as Json.
+[15:00:00 INF] Executed endpoint 'HTTP: POST /mock-erp/callback'
+[15:00:00 INF] HTTP POST /mock-erp/callback => 200 (1ms)
+[15:00:00 INF] Received HTTP response headers after 2.9718ms - 200
+[15:00:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 2.4999ms
+[15:00:00 INF] End processing HTTP request after 3.972ms - 200
+[15:00:01 INF] Request starting HTTP/1.1 POST http://localhost:5080/api/v1/auth/login - application/json 109
+[15:00:01 INF] Executing endpoint 'DataHub.Api.Modules.AuthController.Login (DataHub.Api)'
+[15:00:01 INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] Login(DataHub.Api.Modules.LoginRequest) on controller DataHub.Api.Modules.AuthController (DataHub.Api).
+[15:00:01 INF] Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+[15:00:01 INF] Executed action DataHub.Api.Modules.AuthController.Login (DataHub.Api) in 349.8957ms
+[15:00:01 INF] Executed endpoint 'DataHub.Api.Modules.AuthController.Login (DataHub.Api)'
+[15:00:01 INF] HTTP POST /api/v1/auth/login => 200 (371ms)
+[15:00:01 INF] Request finished HTTP/1.1 POST http://localhost:5080/api/v1/auth/login - 200 null application/json; charset=utf-8 376.9734ms
+[15:00:01 INF] Request starting HTTP/1.1 GET http://localhost:5080/api/v1/users?pageIndex=1&pageSize=20 - null null
+[15:00:01 INF] Executing endpoint 'DataHub.Api.Modules.UsersController.List (DataHub.Api)'
+[15:00:01 INF] Route matched with {action = "List", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] List(System.String, System.String, System.Nullable`1[System.Int64], System.Nullable`1[System.Int64], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32]) on controller DataHub.Api.Modules.UsersController (DataHub.Api).
+[15:00:01 INF] Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+[15:00:02 INF] Executed action DataHub.Api.Modules.UsersController.List (DataHub.Api) in 88.5356ms
+[15:00:02 INF] Executed endpoint 'DataHub.Api.Modules.UsersController.List (DataHub.Api)'
+[15:00:02 INF] HTTP GET /api/v1/users => 200 (161ms)
+[15:00:02 INF] Request finished HTTP/1.1 GET http://localhost:5080/api/v1/users?pageIndex=1&pageSize=20 - 200 null application/json; charset=utf-8 161.835ms
+[15:00:20 INF] Request starting HTTP/1.1 GET http://localhost:5080/api/v1/connectors?pageIndex=1&pageSize=20 - null null
+[15:00:20 INF] Executing endpoint 'DataHub.Api.Modules.ConnectorsController.List (DataHub.Api)'
+[15:00:20 INF] Route matched with {action = "List", controller = "Connectors"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] List(System.String, System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Int32]) on controller DataHub.Api.Modules.ConnectorsController (DataHub.Api).
+[15:00:20 INF] Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+[15:00:20 INF] Executed action DataHub.Api.Modules.ConnectorsController.List (DataHub.Api) in 98.515ms
+[15:00:20 INF] Executed endpoint 'DataHub.Api.Modules.ConnectorsController.List (DataHub.Api)'
+[15:00:20 INF] HTTP GET /api/v1/connectors => 200 (106ms)
+[15:00:20 INF] Request finished HTTP/1.1 GET http://localhost:5080/api/v1/connectors?pageIndex=1&pageSize=20 - 200 null application/json; charset=utf-8 107.4438ms
+[15:00:21 INF] Request starting HTTP/1.1 GET http://localhost:5080/api/v1/connectors?pageIndex=1&pageSize=20 - null null
+[15:00:21 INF] Executing endpoint 'DataHub.Api.Modules.ConnectorsController.List (DataHub.Api)'
+[15:00:21 INF] Route matched with {action = "List", controller = "Connectors"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] List(System.String, System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Int32]) on controller DataHub.Api.Modules.ConnectorsController (DataHub.Api).
+[15:00:21 INF] Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+[15:00:21 INF] Executed action DataHub.Api.Modules.ConnectorsController.List (DataHub.Api) in 7.8785ms
+[15:00:21 INF] Executed endpoint 'DataHub.Api.Modules.ConnectorsController.List (DataHub.Api)'
+[15:00:21 INF] HTTP GET /api/v1/connectors => 200 (9ms)
+[15:00:21 INF] Request finished HTTP/1.1 GET http://localhost:5080/api/v1/connectors?pageIndex=1&pageSize=20 - 200 null application/json; charset=utf-8 9.6845ms
+[15:00:23 INF] Request starting HTTP/1.1 GET http://localhost:5080/api/v1/orgs - null null
+[15:00:23 INF] Executing endpoint 'DataHub.Api.Modules.OrgsController.Tree (DataHub.Api)'
+[15:00:23 INF] Route matched with {action = "Tree", controller = "Orgs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] Tree() on controller DataHub.Api.Modules.OrgsController (DataHub.Api).
+[15:00:23 INF] Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+[15:00:23 INF] Executed action DataHub.Api.Modules.OrgsController.Tree (DataHub.Api) in 21.5357ms
+[15:00:23 INF] Executed endpoint 'DataHub.Api.Modules.OrgsController.Tree (DataHub.Api)'
+[15:00:23 INF] HTTP GET /api/v1/orgs => 200 (29ms)
+[15:00:23 INF] Request finished HTTP/1.1 GET http://localhost:5080/api/v1/orgs - 200 null application/json; charset=utf-8 30.0615ms
+[15:00:28 INF] Request starting HTTP/1.1 GET http://localhost:5080/api/v1/field-mappings?pageIndex=1&pageSize=20 - null null
+[15:00:28 INF] Executing endpoint 'DataHub.Api.Modules.FieldMappingsController.List (DataHub.Api)'
+[15:00:28 INF] Route matched with {action = "List", controller = "FieldMappings"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] List(System.String, System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Boolean], System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Int32]) on controller DataHub.Api.Modules.FieldMappingsController (DataHub.Api).
+[15:00:28 INF] Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+[15:00:28 INF] Executed action DataHub.Api.Modules.FieldMappingsController.List (DataHub.Api) in 35.3383ms
+[15:00:28 INF] Executed endpoint 'DataHub.Api.Modules.FieldMappingsController.List (DataHub.Api)'
+[15:00:28 INF] HTTP GET /api/v1/field-mappings => 200 (45ms)
+[15:00:28 INF] Request finished HTTP/1.1 GET http://localhost:5080/api/v1/field-mappings?pageIndex=1&pageSize=20 - 200 null application/json; charset=utf-8 45.9757ms
+[15:00:41 INF] Request starting HTTP/1.1 GET http://localhost:5080/api/v1/mdm/mappings?pageIndex=1&pageSize=20 - null null
+[15:00:41 INF] Executing endpoint 'DataHub.Api.Modules.MdmController.Mappings (DataHub.Api)'
+[15:00:41 INF] Route matched with {action = "Mappings", controller = "Mdm"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] Mappings(System.String, System.String, System.Nullable`1[System.Boolean], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32]) on controller DataHub.Api.Modules.MdmController (DataHub.Api).
+[15:00:41 INF] Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+[15:00:41 INF] Executed action DataHub.Api.Modules.MdmController.Mappings (DataHub.Api) in 23.2838ms
+[15:00:41 INF] Executed endpoint 'DataHub.Api.Modules.MdmController.Mappings (DataHub.Api)'
+[15:00:41 INF] Request finished HTTP/1.1 GET http://localhost:5080/api/v1/mdm/mappings?pageIndex=1&pageSize=20 - 200 null application/json; charset=utf-8 33.1557ms
+[15:00:42 INF] Request starting HTTP/1.1 GET http://localhost:5080/api/v1/mdm/summary - null null
+[15:00:42 INF] Executing endpoint 'DataHub.Api.Modules.MdmController.Summary (DataHub.Api)'
+[15:00:42 INF] Route matched with {action = "Summary", controller = "Mdm"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] Summary() on controller DataHub.Api.Modules.MdmController (DataHub.Api).
+[15:00:42 INF] Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+[15:00:43 INF] Executed action DataHub.Api.Modules.MdmController.Summary (DataHub.Api) in 25.1512ms
+[15:00:43 INF] Executed endpoint 'DataHub.Api.Modules.MdmController.Summary (DataHub.Api)'
+[15:00:43 INF] Request finished HTTP/1.1 GET http://localhost:5080/api/v1/mdm/summary - 200 null application/json; charset=utf-8 35.4659ms
+[15:00:43 INF] Request starting HTTP/1.1 GET http://localhost:5080/api/v1/mdm/materials?pageIndex=1&pageSize=20 - null null
+[15:00:43 INF] Executing endpoint 'DataHub.Api.Modules.MdmController.Materials (DataHub.Api)'
+[15:00:43 INF] Route matched with {action = "Materials", controller = "Mdm"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] Materials(System.String, System.Nullable`1[System.Int64], System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Int32]) on controller DataHub.Api.Modules.MdmController (DataHub.Api).
+[15:00:43 INF] Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+[15:00:43 INF] Executed action DataHub.Api.Modules.MdmController.Materials (DataHub.Api) in 35.2906ms
+[15:00:43 INF] Executed endpoint 'DataHub.Api.Modules.MdmController.Materials (DataHub.Api)'
+[15:00:43 INF] Request finished HTTP/1.1 GET http://localhost:5080/api/v1/mdm/materials?pageIndex=1&pageSize=20 - 200 null application/json; charset=utf-8 42.6276ms
+[15:00:48 INF] Request starting HTTP/1.1 GET http://localhost:5080/api/v1/standard-orders?pageIndex=1&pageSize=20 - null null
+[15:00:48 INF] Executing endpoint 'DataHub.Api.Modules.StandardOrdersController.List (DataHub.Api)'
+[15:00:48 INF] Route matched with {action = "List", controller = "StandardOrders"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] List(System.String, System.String, System.String, System.String, System.String, System.Nullable`1[System.Int64], System.String, System.String, System.String, System.Nullable`1[System.DateTime], System.Nullable`1[System.DateTime], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32]) on controller DataHub.Api.Modules.StandardOrdersController (DataHub.Api).
+[15:00:48 INF] Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+[15:00:48 INF] Executed action DataHub.Api.Modules.StandardOrdersController.List (DataHub.Api) in 25.1671ms
+[15:00:48 INF] Executed endpoint 'DataHub.Api.Modules.StandardOrdersController.List (DataHub.Api)'
+[15:00:48 INF] Request finished HTTP/1.1 GET http://localhost:5080/api/v1/standard-orders?pageIndex=1&pageSize=20 - 200 null application/json; charset=utf-8 37.1335ms
+[15:00:51 INF] Request starting HTTP/1.1 POST http://localhost:5080/api/v1/auth/logout - application/json 62
+[15:00:51 INF] Executing endpoint 'DataHub.Api.Modules.AuthController.Logout (DataHub.Api)'
+[15:00:51 INF] Route matched with {action = "Logout", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] Logout(System.Collections.Generic.Dictionary`2[System.String,System.String]) on controller DataHub.Api.Modules.AuthController (DataHub.Api).
+[15:00:51 INF] Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+[15:00:51 INF] Executed action DataHub.Api.Modules.AuthController.Logout (DataHub.Api) in 12.7214ms
+[15:00:51 INF] Executed endpoint 'DataHub.Api.Modules.AuthController.Logout (DataHub.Api)'
+[15:00:51 INF] HTTP POST /api/v1/auth/logout => 200 (21ms)
+[15:00:51 INF] Request finished HTTP/1.1 POST http://localhost:5080/api/v1/auth/logout - 200 null application/json; charset=utf-8 22.4428ms
+[15:00:51 INF] Request starting HTTP/1.1 GET http://localhost:5080/api/v1/auth/captcha - null null
+[15:00:51 INF] Executing endpoint 'DataHub.Api.Modules.AuthController.Captcha (DataHub.Api)'
+[15:00:51 INF] Route matched with {action = "Captcha", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.ActionResult Captcha() on controller DataHub.Api.Modules.AuthController (DataHub.Api).
+[15:00:51 INF] Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+[15:00:51 INF] Executed action DataHub.Api.Modules.AuthController.Captcha (DataHub.Api) in 0.6982ms
+[15:00:51 INF] Executed endpoint 'DataHub.Api.Modules.AuthController.Captcha (DataHub.Api)'
+[15:00:51 INF] HTTP GET /api/v1/auth/captcha => 200 (1ms)
+[15:00:51 INF] Request finished HTTP/1.1 GET http://localhost:5080/api/v1/auth/captcha - 200 null application/json; charset=utf-8 2.1561ms
+[15:05:00 INF] 瀹氭椂浠诲姟宸茶Е鍙?10 B20261224003
+[15:05:00 WRN] 鍑瘉寮曠敤 ENV:U9_APP_SECRET 鏈湪鐜鍙橀噺涓厤缃紝婕旂ず鐜浣跨敤鍐呯疆妯℃嫙瀵嗛挜
+[15:05:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+[15:05:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+[15:05:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+[15:05:00 INF] Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+[15:05:00 INF] Writing value of type '<>f__AnonymousType8`3' as Json.
+[15:05:00 INF] Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+[15:05:00 INF] HTTP POST /mock-erp/u9/bill/query => 200 (1ms)
+[15:05:00 INF] Received HTTP response headers after 6.5912ms - 200
+[15:05:00 INF] End processing HTTP request after 6.8747ms - 200
+[15:05:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 1.7964ms
+[15:05:00 INF] Sync batch completed B20261224003 u9_material_incr ok=2 fail=0 status=SUCCESS elapsed=68ms
+[15:05:00 INF] 瀹氭椂浠诲姟宸茶Е鍙?8 B20261224004
+[15:05:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+[15:05:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/callback
+[15:05:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 177
+[15:05:00 INF] Executing endpoint 'HTTP: POST /mock-erp/callback'
+[15:05:00 INF] Writing value of type '<>f__AnonymousType11`3' as Json.
+[15:05:00 INF] Executed endpoint 'HTTP: POST /mock-erp/callback'
+[15:05:00 INF] HTTP POST /mock-erp/callback => 200 (0ms)
+[15:05:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 0.774ms
+[15:05:00 INF] Received HTTP response headers after 1.1963ms - 200
+[15:05:00 INF] End processing HTTP request after 1.3495ms - 200
+[15:05:00 WRN] 鍑瘉寮曠敤 ENV:U9_APP_SECRET 鏈湪鐜鍙橀噺涓厤缃紝婕旂ず鐜浣跨敤鍐呯疆妯℃嫙瀵嗛挜
+[15:05:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+[15:05:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+[15:05:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+[15:05:00 INF] Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+[15:05:00 INF] Writing value of type '<>f__AnonymousType8`3' as Json.
+[15:05:00 INF] Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+[15:05:00 INF] HTTP POST /mock-erp/u9/bill/query => 200 (0ms)
+[15:05:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 0.5332ms
+[15:05:00 INF] Received HTTP response headers after 0.9243ms - 200
+[15:05:00 INF] End processing HTTP request after 1.2092ms - 200
+[15:05:00 INF] Sync batch completed B20261224004 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=30ms
+[15:05:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+[15:05:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/callback
+[15:05:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+[15:05:00 INF] Executing endpoint 'HTTP: POST /mock-erp/callback'
+[15:05:00 INF] Writing value of type '<>f__AnonymousType11`3' as Json.
+[15:05:00 INF] Executed endpoint 'HTTP: POST /mock-erp/callback'
+[15:05:00 INF] HTTP POST /mock-erp/callback => 200 (0ms)
+[15:05:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 0.3619ms
+[15:05:00 INF] Received HTTP response headers after 0.9147ms - 200
+[15:05:00 INF] End processing HTTP request after 1.2225ms - 200
+[15:10:00 INF] 瀹氭椂浠诲姟宸茶Е鍙?8 B20261224005
+[15:10:00 WRN] 鍑瘉寮曠敤 ENV:U9_APP_SECRET 鏈湪鐜鍙橀噺涓厤缃紝婕旂ず鐜浣跨敤鍐呯疆妯℃嫙瀵嗛挜
+[15:10:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+[15:10:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+[15:10:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+[15:10:00 INF] Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+[15:10:00 INF] Writing value of type '<>f__AnonymousType8`3' as Json.
+[15:10:00 INF] Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+[15:10:00 INF] HTTP POST /mock-erp/u9/bill/query => 200 (1ms)
+[15:10:00 INF] Received HTTP response headers after 10.3088ms - 200
+[15:10:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 2.3462ms
+[15:10:00 INF] End processing HTTP request after 11.3467ms - 200
+[15:10:00 INF] Sync batch completed B20261224005 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=59ms
+[15:10:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+[15:10:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/callback
+[15:10:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+[15:10:00 INF] Executing endpoint 'HTTP: POST /mock-erp/callback'
+[15:10:00 INF] Writing value of type '<>f__AnonymousType11`3' as Json.
+[15:10:00 INF] Executed endpoint 'HTTP: POST /mock-erp/callback'
+[15:10:00 INF] HTTP POST /mock-erp/callback => 200 (0ms)
+[15:10:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 1.1671ms
+[15:10:00 INF] Received HTTP response headers after 1.6554ms - 200
+[15:10:00 INF] End processing HTTP request after 2.2843ms - 200
+[15:15:00 INF] 瀹氭椂浠诲姟宸茶Е鍙?8 B20261224006
+[15:15:00 WRN] 鍑瘉寮曠敤 ENV:U9_APP_SECRET 鏈湪鐜鍙橀噺涓厤缃紝婕旂ず鐜浣跨敤鍐呯疆妯℃嫙瀵嗛挜
+[15:15:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+[15:15:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+[15:15:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+[15:15:00 INF] Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+[15:15:00 INF] Writing value of type '<>f__AnonymousType8`3' as Json.
+[15:15:00 INF] Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+[15:15:00 INF] HTTP POST /mock-erp/u9/bill/query => 200 (1ms)
+[15:15:00 INF] Received HTTP response headers after 8.0417ms - 200
+[15:15:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 2.0901ms
+[15:15:00 INF] End processing HTTP request after 8.5596ms - 200
+[15:15:00 INF] Sync batch completed B20261224006 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=47ms
+[15:15:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+[15:15:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/callback
+[15:15:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+[15:15:00 INF] Executing endpoint 'HTTP: POST /mock-erp/callback'
+[15:15:00 INF] Writing value of type '<>f__AnonymousType11`3' as Json.
+[15:15:00 INF] Executed endpoint 'HTTP: POST /mock-erp/callback'
+[15:15:00 INF] HTTP POST /mock-erp/callback => 200 (0ms)
+[15:15:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 1.0591ms
+[15:15:00 INF] Received HTTP response headers after 1.579ms - 200
+[15:15:00 INF] End processing HTTP request after 2.0576ms - 200
+[15:20:00 INF] 瀹氭椂浠诲姟宸茶Е鍙?8 B20261224007
+[15:20:00 WRN] 鍑瘉寮曠敤 ENV:U9_APP_SECRET 鏈湪鐜鍙橀噺涓厤缃紝婕旂ず鐜浣跨敤鍐呯疆妯℃嫙瀵嗛挜
+[15:20:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+[15:20:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+[15:20:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+[15:20:00 INF] Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+[15:20:00 INF] Writing value of type '<>f__AnonymousType8`3' as Json.
+[15:20:00 INF] Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+[15:20:00 INF] HTTP POST /mock-erp/u9/bill/query => 200 (0ms)
+[15:20:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 0.9344ms
+[15:20:00 INF] Received HTTP response headers after 6.0798ms - 200
+[15:20:00 INF] End processing HTTP request after 6.3573ms - 200
+[15:20:00 INF] Sync batch completed B20261224007 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=38ms
+[15:20:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+[15:20:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/callback
+[15:20:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+[15:20:00 INF] Executing endpoint 'HTTP: POST /mock-erp/callback'
+[15:20:00 INF] Writing value of type '<>f__AnonymousType11`3' as Json.
+[15:20:00 INF] Executed endpoint 'HTTP: POST /mock-erp/callback'
+[15:20:00 INF] HTTP POST /mock-erp/callback => 200 (0ms)
+[15:20:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 0.9755ms
+[15:20:00 INF] Received HTTP response headers after 1.4525ms - 200
+[15:20:00 INF] End processing HTTP request after 1.9115ms - 200
+[15:25:00 INF] 瀹氭椂浠诲姟宸茶Е鍙?8 B20261224008
+[15:25:00 WRN] 鍑瘉寮曠敤 ENV:U9_APP_SECRET 鏈湪鐜鍙橀噺涓厤缃紝婕旂ず鐜浣跨敤鍐呯疆妯℃嫙瀵嗛挜
+[15:25:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/u9/oauth/login
+[15:25:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/u9/oauth/login
+[15:25:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/oauth/login - application/json; charset=utf-8 null
+[15:25:00 INF] Executing endpoint 'HTTP: POST /mock-erp/u9/oauth/login'
+[15:25:00 INF] Writing value of type '<>f__AnonymousType8`3' as Json.
+[15:25:00 INF] Executed endpoint 'HTTP: POST /mock-erp/u9/oauth/login'
+[15:25:00 INF] HTTP POST /mock-erp/u9/oauth/login => 200 (2ms)
+[15:25:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/oauth/login - 200 null application/json; charset=utf-8 3.4564ms
+[15:25:00 INF] Received HTTP response headers after 9.4843ms - 200
+[15:25:00 INF] End processing HTTP request after 10.1097ms - 200
+[15:25:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+[15:25:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+[15:25:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+[15:25:00 INF] Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+[15:25:00 INF] Writing value of type '<>f__AnonymousType8`3' as Json.
+[15:25:00 INF] Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+[15:25:00 INF] HTTP POST /mock-erp/u9/bill/query => 200 (0ms)
+[15:25:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 0.428ms
+[15:25:00 INF] Received HTTP response headers after 0.8323ms - 200
+[15:25:00 INF] End processing HTTP request after 0.9784ms - 200
+[15:25:00 INF] Sync batch completed B20261224008 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=38ms
+[15:25:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+[15:25:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/callback
+[15:25:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+[15:25:00 INF] Executing endpoint 'HTTP: POST /mock-erp/callback'
+[15:25:00 INF] Writing value of type '<>f__AnonymousType11`3' as Json.
+[15:25:00 INF] Executed endpoint 'HTTP: POST /mock-erp/callback'
+[15:25:00 INF] HTTP POST /mock-erp/callback => 200 (0ms)
+[15:25:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 0.875ms
+[15:25:00 INF] Received HTTP response headers after 1.4021ms - 200
+[15:25:00 INF] End processing HTTP request after 1.8136ms - 200
+[15:30:00 INF] 瀹氭椂浠诲姟宸茶Е鍙?8 B20261224009
+[15:30:00 WRN] 鍑瘉寮曠敤 ENV:U9_APP_SECRET 鏈湪鐜鍙橀噺涓厤缃紝婕旂ず鐜浣跨敤鍐呯疆妯℃嫙瀵嗛挜
+[15:30:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+[15:30:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+[15:30:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+[15:30:00 INF] Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+[15:30:00 INF] Writing value of type '<>f__AnonymousType8`3' as Json.
+[15:30:00 INF] Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+[15:30:00 INF] HTTP POST /mock-erp/u9/bill/query => 200 (2ms)
+[15:30:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 3.5212ms
+[15:30:00 INF] Received HTTP response headers after 15.8004ms - 200
+[15:30:00 INF] End processing HTTP request after 16.3324ms - 200
+[15:30:00 INF] Sync batch completed B20261224009 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=56ms
+[15:30:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+[15:30:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/callback
+[15:30:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+[15:30:00 INF] Executing endpoint 'HTTP: POST /mock-erp/callback'
+[15:30:00 INF] Writing value of type '<>f__AnonymousType11`3' as Json.
+[15:30:00 INF] Executed endpoint 'HTTP: POST /mock-erp/callback'
+[15:30:00 INF] HTTP POST /mock-erp/callback => 200 (0ms)
+[15:30:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 1.2174ms
+[15:30:00 INF] Received HTTP response headers after 1.9885ms - 200
+[15:30:00 INF] End processing HTTP request after 2.2774ms - 200
+[15:35:00 INF] 瀹氭椂浠诲姟宸茶Е鍙?8 B20261224010
+[15:35:00 WRN] 鍑瘉寮曠敤 ENV:U9_APP_SECRET 鏈湪鐜鍙橀噺涓厤缃紝婕旂ず鐜浣跨敤鍐呯疆妯℃嫙瀵嗛挜
+[15:35:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+[15:35:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+[15:35:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+[15:35:00 INF] Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+[15:35:00 INF] Writing value of type '<>f__AnonymousType8`3' as Json.
+[15:35:00 INF] Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+[15:35:00 INF] HTTP POST /mock-erp/u9/bill/query => 200 (0ms)
+[15:35:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 0.8046ms
+[15:35:00 INF] Received HTTP response headers after 7.064ms - 200
+[15:35:00 INF] End processing HTTP request after 7.3115ms - 200
+[15:35:00 INF] Sync batch completed B20261224010 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=41ms
+[15:35:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+[15:35:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/callback
+[15:35:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+[15:35:00 INF] Executing endpoint 'HTTP: POST /mock-erp/callback'
+[15:35:00 INF] Writing value of type '<>f__AnonymousType11`3' as Json.
+[15:35:00 INF] Executed endpoint 'HTTP: POST /mock-erp/callback'
+[15:35:00 INF] HTTP POST /mock-erp/callback => 200 (0ms)
+[15:35:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 1.122ms
+[15:35:00 INF] Received HTTP response headers after 1.7679ms - 200
+[15:35:00 INF] End processing HTTP request after 2.3509ms - 200
+[15:40:00 INF] 瀹氭椂浠诲姟宸茶Е鍙?8 B20261224011
+[15:40:00 WRN] 鍑瘉寮曠敤 ENV:U9_APP_SECRET 鏈湪鐜鍙橀噺涓厤缃紝婕旂ず鐜浣跨敤鍐呯疆妯℃嫙瀵嗛挜
+[15:40:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+[15:40:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+[15:40:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+[15:40:00 INF] Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+[15:40:00 INF] Writing value of type '<>f__AnonymousType8`3' as Json.
+[15:40:00 INF] Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+[15:40:00 INF] HTTP POST /mock-erp/u9/bill/query => 200 (1ms)
+[15:40:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 1.8216ms
+[15:40:00 INF] Received HTTP response headers after 12.4756ms - 200
+[15:40:00 INF] End processing HTTP request after 13.1064ms - 200
+[15:40:00 INF] Sync batch completed B20261224011 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=61ms
+[15:40:00 INF] Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+[15:40:00 INF] Sending HTTP request POST http://localhost:5080/mock-erp/callback
+[15:40:00 INF] Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+[15:40:00 INF] Executing endpoint 'HTTP: POST /mock-erp/callback'
+[15:40:00 INF] Writing value of type '<>f__AnonymousType11`3' as Json.
+[15:40:00 INF] Executed endpoint 'HTTP: POST /mock-erp/callback'
+[15:40:00 INF] HTTP POST /mock-erp/callback => 200 (0ms)
+[15:40:00 INF] Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 1.0448ms
+[15:40:00 INF] Received HTTP response headers after 1.8833ms - 200
+[15:40:00 INF] End processing HTTP request after 2.4299ms - 200

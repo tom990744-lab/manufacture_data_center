@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>用户管理 · 制造数据中台原型</title>
+<link rel="stylesheet" href="../assets/proto.css" />
+</head>
+<body data-page="users" data-root="../">
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="tabsbar" id="tabsbar" hidden></div>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>用户管理</h1>
+          <p class="desc">维护平台账号、所属组织与角色。角色决定菜单与接口权限，组织决定可见数据范围。</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn" type="button" data-toast="已按当前条件导出用户清单（原型演示）">导出</button>
+          <button class="btn btn-primary" type="button" data-open="drawer-user-form">新增用户</button>
+        </div>
+      </div>
+
+      <section class="card" data-table-scope>
+        <div class="filterbar">
+          <input class="input w-220" type="search" placeholder="搜索账号 / 姓名" data-filter="text" aria-label="按账号或姓名搜索" />
+          <select class="select w-140" data-filter="status" aria-label="按状态筛选">
+            <option value="">全部状态</option>
+            <option value="ACTIVE">启用</option>
+            <option value="DISABLED">停用</option>
+          </select>
+          <select class="select w-160" data-filter="text" aria-label="按组织筛选">
+            <option value="">全部组织</option>
+            <option value="集团管理总部">集团管理总部</option>
+            <option value="苏州制造一厂">苏州制造一厂</option>
+            <option value="苏州制造二厂">苏州制造二厂</option>
+            <option value="南京制造工厂">南京制造工厂</option>
+          </select>
+          <button class="btn" type="button" data-reset>重置</button>
+          <span class="spacer"></span>
+          <span class="small dim">共 <b data-count>5</b> 条</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table" data-table>
+            <thead>
+              <tr>
+                <th style="width:150px">账号</th>
+                <th style="width:130px">姓名</th>
+                <th style="width:180px">所属组织</th>
+                <th style="width:250px">角色</th>
+                <th style="width:100px">状态</th>
+                <th style="width:170px">最近登录</th>
+                <th style="width:180px">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-status="ACTIVE">
+                <td><span class="mono">admin</span></td>
+                <td>系统管理员</td>
+                <td>集团管理总部</td>
+                <td><div class="tag-list"><span class="tag tag-blue">系统管理员</span></div></td>
+                <td><span class="pill pill-ok">启用</span></td>
+                <td><span class="small dim">2026-12-24 09:12:38</span></td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-open="drawer-user-form">编辑</button>
+                    <button class="link-btn" type="button" data-toast="已生成临时密码并通过短信下发（原型演示）" data-toast-type="info">重置密码</button>
+                    <button class="link-btn danger" type="button" data-confirm="内置管理员账号不允许删除，确认继续？" data-confirm-ok="仍然删除">删除</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="ACTIVE">
+                <td><span class="mono">dataadmin</span></td>
+                <td>数据管理员</td>
+                <td>集团管理总部</td>
+                <td><div class="tag-list"><span class="tag tag-blue">数据管理员</span></div></td>
+                <td><span class="pill pill-ok">启用</span></td>
+                <td><span class="small dim">2026-12-24 08:47:05</span></td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-open="drawer-user-form">编辑</button>
+                    <button class="link-btn" type="button" data-toast="已生成临时密码并通过短信下发（原型演示）" data-toast-type="info">重置密码</button>
+                    <button class="link-btn danger" type="button" data-confirm="确认删除用户 dataadmin？删除后其登录凭证立即失效。">删除</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="ACTIVE">
+                <td><span class="mono">auditor</span></td>
+                <td>审计员</td>
+                <td>集团管理总部</td>
+                <td><div class="tag-list"><span class="tag tag-blue">审计员</span></div></td>
+                <td><span class="pill pill-ok">启用</span></td>
+                <td><span class="small dim">2026-12-23 17:20:44</span></td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-open="drawer-user-form">编辑</button>
+                    <button class="link-btn" type="button" data-toast="已生成临时密码并通过短信下发（原型演示）" data-toast-type="info">重置密码</button>
+                    <button class="link-btn danger" type="button" data-confirm="确认删除用户 auditor？删除后其登录凭证立即失效。">删除</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="ACTIVE">
+                <td><span class="mono">viewer</span></td>
+                <td>业务查询员</td>
+                <td>苏州制造一厂</td>
+                <td><div class="tag-list"><span class="tag tag-blue">业务查询员</span></div></td>
+                <td><span class="pill pill-ok">启用</span></td>
+                <td><span class="small dim">2026-12-23 15:02:11</span></td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-open="drawer-user-form">编辑</button>
+                    <button class="link-btn" type="button" data-toast="已生成临时密码并通过短信下发（原型演示）" data-toast-type="info">重置密码</button>
+                    <button class="link-btn danger" type="button" data-confirm="确认删除用户 viewer？删除后其登录凭证立即失效。">删除</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="DISABLED">
+                <td><span class="mono">mes_app</span></td>
+                <td>MES 服务账号</td>
+                <td>苏州制造一厂</td>
+                <td><div class="tag-list"><span class="tag tag-blue">下游集成账号</span></div></td>
+                <td><span class="pill">停用</span></td>
+                <td><span class="small dim">2026-12-21 22:31:09</span></td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-open="drawer-user-form">编辑</button>
+                    <button class="link-btn" type="button" data-toast="已生成临时密码并通过短信下发（原型演示）" data-toast-type="info">重置密码</button>
+                    <button class="link-btn danger" type="button" data-confirm="确认删除用户 mes_app？删除后其登录凭证立即失效。">删除</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <span>共 5 条 · 每页 20 条</span>
+          <div class="pager-pages">
+            <button type="button" aria-label="上一页">‹</button>
+            <button type="button" class="is-active" aria-current="page">1</button>
+            <button type="button" aria-label="下一页">›</button>
+            <span class="goto">跳至 <input class="input input-sm" value="1" aria-label="页码" /> 页</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- 新增 / 编辑用户 -->
+<aside class="drawer" id="drawer-user-form" role="dialog" aria-modal="true" aria-labelledby="user-form-title">
+  <div class="drawer-head">
+    <h2 id="user-form-title">新增用户</h2>
+    <button class="icon-btn" type="button" data-close aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <div class="form-grid">
+      <div class="field">
+        <label class="req" for="uf-account">账号</label>
+        <input class="input" id="uf-account" placeholder="如 zhangsan，创建后不可修改" />
+        <span class="hint">账号用于登录，全平台唯一。</span>
+      </div>
+      <div class="field">
+        <label class="req" for="uf-name">姓名</label>
+        <input class="input" id="uf-name" placeholder="请输入真实姓名" />
+      </div>
+      <div class="field">
+        <label for="uf-org">所属组织</label>
+        <select class="select" id="uf-org">
+          <option>集团管理总部</option>
+          <option>苏州制造一厂</option>
+          <option>苏州制造二厂</option>
+          <option>南京制造工厂</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="req">角色</label>
+        <div class="row-wrap" style="gap:10px 16px">
+          <label class="check"><input type="checkbox" checked /> 系统管理员</label>
+          <label class="check"><input type="checkbox" /> 数据管理员</label>
+          <label class="check"><input type="checkbox" /> 审计员</label>
+          <label class="check"><input type="checkbox" /> 业务查询员</label>
+          <label class="check"><input type="checkbox" /> 下游集成账号</label>
+        </div>
+        <span class="hint">角色可多选，最终权限为各角色并集。</span>
+      </div>
+      <div class="form-grid two">
+        <div class="field">
+          <label for="uf-phone">手机</label>
+          <input class="input" id="uf-phone" placeholder="列表中将脱敏展示" />
+        </div>
+        <div class="field">
+          <label for="uf-email">邮箱</label>
+          <input class="input" id="uf-email" placeholder="name@example.com" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="uf-status">状态</label>
+        <select class="select" id="uf-status">
+          <option>启用</option>
+          <option>停用</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn" type="button" data-close>取消</button>
+    <button class="btn btn-primary" type="button" data-save="用户已保存（原型演示）">保存</button>
+  </div>
+</aside>
+
+<script type="application/json" id="page-meta">
+{
+  "title": "用户管理",
+  "route": "/users",
+  "perms": ["user:view", "user:edit", "user:delete"],
+  "apis": ["GET /users", "POST /users", "PUT /users/{id}", "DELETE /users/{id}", "POST /users/{id}/reset-password"],
+  "purpose": "平台账号的唯一维护入口：新建账号、分配组织与角色、重置密码、逻辑删除。角色决定可见菜单与接口权限。",
+  "interactions": [
+    { "trigger": "输入关键字或切换状态/组织", "result": "表格即时过滤，右侧「共 N 条」同步变化，无结果时展示空状态" },
+    { "trigger": "点击「新增用户 / 编辑」", "result": "右侧抽屉打开表单，账号创建后置灰不可改" },
+    { "trigger": "点击「保存」", "result": "抽屉关闭并弹出成功提示；真实实现需刷新列表并回写分页" },
+    { "trigger": "点击「重置密码」", "result": "生成临时密码并写入密码历史，提示通过短信下发" },
+    { "trigger": "点击「删除」", "result": "弹出二次确认，说明登录凭证将失效；删除为逻辑删除" }
+  ],
+  "states": [
+    "启用 ACTIVE / 停用 DISABLED 两种状态，停用账号不可登录。",
+    "禁止删除当前登录账号与内置管理员账号。",
+    "手机号、邮箱在列表中脱敏展示。"
+  ],
+  "notes": [
+    "表格 + 抽屉是 14 个列表页的通用形态，React 版可先抽 DataTable 与 FormDrawer。",
+    "角色多选建议用可搜索的穿梭框或标签输入，避免角色变多后勾选区过长。"
+  ]
+}
+</script>
+<script type="application/json" id="tabs-seed">["users", "roles", "batches"]</script>
+<script src="../assets/proto.js"></script>
+</body>
+</html>

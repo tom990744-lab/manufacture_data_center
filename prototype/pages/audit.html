@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>审计日志 · 制造数据中台原型</title>
+<link rel="stylesheet" href="../assets/proto.css" />
+</head>
+<body data-page="audit" data-root="../">
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="tabsbar" id="tabsbar" hidden></div>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>审计日志</h1>
+          <p class="desc">记录登录成功/失败、退出、改密、增删改操作与权限拒绝。TraceId 可与同步批次、推送日志串联，用于问题追溯。</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn" type="button" data-toast="已导出审计日志 CSV（原型演示）">导出</button>
+        </div>
+      </div>
+
+      <section class="card" data-table-scope>
+        <div class="filterbar">
+          <input class="input w-180" type="search" placeholder="模块，如 auth / sync" data-filter="text" aria-label="按模块筛选" />
+          <input class="input w-180" type="search" placeholder="动作，如 LOGIN" data-filter="text" aria-label="按动作筛选" />
+          <select class="select w-140" data-filter="status" aria-label="按结果筛选">
+            <option value="">全部结果</option>
+            <option value="SUCCESS">成功</option>
+            <option value="FAILED">失败</option>
+          </select>
+          <input class="input w-160" type="date" value="2026-12-01" aria-label="开始日期" />
+          <span class="dim">至</span>
+          <input class="input w-160" type="date" value="2026-12-24" aria-label="结束日期" />
+          <button class="btn" type="button" data-reset>重置</button>
+          <span class="spacer"></span>
+          <span class="small dim">共 <b data-count>8</b> 条</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table" data-table>
+            <thead>
+              <tr>
+                <th style="width:175px">时间</th>
+                <th style="width:120px">操作人</th>
+                <th style="width:110px">模块</th>
+                <th style="width:170px">动作</th>
+                <th style="width:190px">对象</th>
+                <th style="width:90px">结果</th>
+                <th style="width:130px">IP</th>
+                <th>TraceId</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-status="SUCCESS">
+                <td><span class="small nowrap">2026-12-24 09:12:38</span></td>
+                <td>系统管理员</td>
+                <td>auth</td>
+                <td><span class="chip">LOGIN</span></td>
+                <td>admin</td>
+                <td><span class="pill pill-ok">成功</span></td>
+                <td><span class="small dim">10.20.8.31</span></td>
+                <td><span class="mono">7f3c9a1e4b2d8c60</span></td>
+              </tr>
+              <tr data-status="SUCCESS">
+                <td><span class="small nowrap">2026-12-24 09:05:12</span></td>
+                <td>数据管理员</td>
+                <td>syncjob</td>
+                <td><span class="chip">SYNC_JOB_RUN</span></td>
+                <td>u9_sales_order_incr</td>
+                <td><span class="pill pill-ok">成功</span></td>
+                <td><span class="small dim">10.20.8.44</span></td>
+                <td><span class="mono">2a8d51c7e9034fbb</span></td>
+              </tr>
+              <tr data-status="SUCCESS">
+                <td><span class="small nowrap">2026-12-24 08:58:03</span></td>
+                <td>数据管理员</td>
+                <td>connector</td>
+                <td><span class="chip">CONNECTOR_TEST</span></td>
+                <td>用友U9-制造账套（模拟）</td>
+                <td><span class="pill pill-ok">成功</span></td>
+                <td><span class="small dim">10.20.8.44</span></td>
+                <td><span class="mono">6c1b7f0a2e5d4983</span></td>
+              </tr>
+              <tr data-status="SUCCESS">
+                <td><span class="small nowrap">2026-12-23 17:26:55</span></td>
+                <td>数据管理员</td>
+                <td>mdm</td>
+                <td><span class="chip">MDM_IMPORT</span></td>
+                <td>主数据编码映射.xlsx（18 行）</td>
+                <td><span class="pill pill-ok">成功</span></td>
+                <td><span class="small dim">10.20.8.44</span></td>
+                <td><span class="mono">b93e4a6c1d807f25</span></td>
+              </tr>
+              <tr data-status="FAILED">
+                <td><span class="small nowrap">2026-12-23 16:41:20</span></td>
+                <td>业务查询员</td>
+                <td>auth</td>
+                <td><span class="chip">LOGIN</span></td>
+                <td>viewer</td>
+                <td><span class="pill pill-danger">失败</span></td>
+                <td><span class="small dim">10.20.9.18</span></td>
+                <td><span class="mono">4f0d92b7c6a13e58</span></td>
+              </tr>
+              <tr data-status="FAILED">
+                <td><span class="small nowrap">2026-12-23 15:30:47</span></td>
+                <td>业务查询员</td>
+                <td>iam</td>
+                <td><span class="chip">PERMISSION_DENIED</span></td>
+                <td>/api/v1/users</td>
+                <td><span class="pill pill-danger">失败</span></td>
+                <td><span class="small dim">10.20.9.18</span></td>
+                <td><span class="mono">8e2c5b1a09f74d3c</span></td>
+              </tr>
+              <tr data-status="SUCCESS">
+                <td><span class="small nowrap">2026-12-23 14:12:09</span></td>
+                <td>系统管理员</td>
+                <td>role</td>
+                <td><span class="chip">ROLE_PERM_UPDATE</span></td>
+                <td>data_admin（34 项）</td>
+                <td><span class="pill pill-ok">成功</span></td>
+                <td><span class="small dim">10.20.8.31</span></td>
+                <td><span class="mono">d5a71e3f8b064c29</span></td>
+              </tr>
+              <tr data-status="SUCCESS">
+                <td><span class="small nowrap">2026-12-23 11:03:26</span></td>
+                <td>审计员</td>
+                <td>auditlog</td>
+                <td><span class="chip">AUDIT_EXPORT</span></td>
+                <td>2026-12-01 ~ 2026-12-23</td>
+                <td><span class="pill pill-ok">成功</span></td>
+                <td><span class="small dim">10.20.8.52</span></td>
+                <td><span class="mono">0c9b4e7a2d156f83</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <span>共 8 条 · 每页 20 条</span>
+          <div class="pager-pages">
+            <button type="button" aria-label="上一页">‹</button>
+            <button type="button" class="is-active" aria-current="page">1</button>
+            <button type="button" aria-label="下一页">›</button>
+            <span class="goto">跳至 <input class="input input-sm" value="1" aria-label="页码" /> 页</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script type="application/json" id="page-meta">
+{
+  "title": "审计日志",
+  "route": "/audit",
+  "perms": ["auditlog:view", "auditlog:export"],
+  "apis": ["GET /audit-logs", "GET /audit-logs/{id}", "GET /audit-logs/export"],
+  "purpose": "合规留痕：谁在什么时间、对什么对象、做了什么操作、结果如何，并与 TraceId 关联。",
+  "interactions": [
+    { "trigger": "按模块 / 动作 / 结果 / 时间范围筛选", "result": "表格过滤，条数同步更新" },
+    { "trigger": "点击「导出」", "result": "按当前筛选条件导出 CSV（原型仅提示）" },
+    { "trigger": "查看 TraceId", "result": "等宽字体展示，可复制后在日志文件中检索整条链路" }
+  ],
+  "states": [
+    "结果只有 SUCCESS / FAILED 两种，失败包含登录失败与权限拒绝。",
+    "审计日志只追加不修改，不提供删除入口。",
+    "导出动作本身也会写入一条审计记录。"
+  ],
+  "notes": [
+    "日志量大的场景，React 版需要服务端分页 + 默认近 7 天，避免全量加载。",
+    "时间范围建议用日期区间组件，后端按 UTC 存储、按本地时区展示。"
+  ]
+}
+</script>
+<script type="application/json" id="tabs-seed">["users", "audit", "batches"]</script>
+<script src="../assets/proto.js"></script>
+</body>
+</html>

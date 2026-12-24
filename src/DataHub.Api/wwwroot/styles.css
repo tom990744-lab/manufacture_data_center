@@ -1,0 +1,130 @@
+/* 数据中心管理平台 · 自定义样式（其余视觉由 Ant Design Vue 提供） */
+:root {
+  --ok: #0f9d58;
+  --warn: #d97706;
+  --danger: #d64545;
+  --brand: #1f5eff;
+  --line: #e4e9f2;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: #f3f5f9;
+}
+
+/* ---------- 登录 ---------- */
+.login-wrap {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  background: radial-gradient(1200px 600px at 10% 10%, #dce7ff 0%, #f3f5f9 55%, #eef2f9 100%);
+}
+.login-side {
+  padding: 64px 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+.login-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: #123a9e; }
+.logo-badge {
+  width: 34px; height: 34px; border-radius: 9px;
+  background: linear-gradient(135deg, #1f5eff, #6f9bff);
+  color: #fff; display: grid; place-items: center; font-size: 15px; font-weight: 700;
+}
+.login-side h1 { margin: 0; font-size: 34px; line-height: 1.35; letter-spacing: .5px; color: #1f2937; }
+.login-side p { margin: 0; color: #5b6b82; line-height: 1.9; max-width: 520px; }
+.login-points { display: grid; gap: 12px; margin-top: 8px; }
+.login-points div { display: flex; gap: 10px; align-items: flex-start; color: #5b6b82; }
+.login-points i { color: #1f5eff; font-style: normal; font-weight: 700; }
+.login-card-wrap { display: grid; place-items: center; padding: 32px; }
+.login-card {
+  width: 380px;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(23, 43, 77, .08);
+}
+.login-wrap .login-card .ant-card-body { padding: 32px 30px; }
+.login-card h2 { margin: 0 0 6px; font-size: 20px; }
+.login-card .sub { color: #5b6b82; margin-bottom: 18px; font-size: 13px; }
+.captcha-row { display: flex; gap: 10px; align-items: center; }
+.captcha-row img { height: 32px; width: 110px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; background: #eef2f8; }
+.login-tip { margin-top: 14px; font-size: 12px; color: #5b6b82; line-height: 1.8; }
+
+/* ---------- 布局 ---------- */
+.shell .side { position: sticky; top: 0; height: 100vh; overflow: auto; }
+.side-brand { display: flex; align-items: center; gap: 10px; padding: 18px 18px 14px; color: #fff; font-weight: 700; }
+.side-brand.collapsed { justify-content: center; padding-left: 0; padding-right: 0; }
+.sider-toggle { font-size: 16px; margin-right: 6px; }
+.nav-current { font-weight: 600; }
+.tabs-bar {
+  display: flex; align-items: center; gap: 8px;
+  background: #fff; border-bottom: 1px solid #e8ecf3;
+  padding: 4px 16px 0; position: sticky; top: 58px; z-index: 15;
+}
+.tabs-bar .page-tabs { flex: 1; min-width: 0; }
+.tabs-bar .page-tabs .ant-tabs-nav { margin-bottom: 0; }
+.tabs-bar .page-tabs .ant-tabs-nav::before { border-bottom: 0; }
+.tabs-bar .tabs-more { font-size: 18px; line-height: 1; }
+.tab-ctx-mask { position: fixed; inset: 0; z-index: 900; }
+.tab-ctx-menu {
+  position: fixed; z-index: 901; min-width: 150px; background: #fff;
+  border: 1px solid #e5e9f2; border-radius: 8px; box-shadow: 0 8px 24px rgba(23, 43, 77, .16);
+  padding: 5px; font-size: 13px;
+}
+.tab-ctx-item { padding: 7px 12px; border-radius: 6px; cursor: pointer; color: #1f2937; }
+.tab-ctx-item:hover { background: #eaf0ff; color: #1f5eff; }
+.side .ant-menu-inline-collapsed { border-right: 0; }
+.ant-drawer .ant-drawer-footer { display: flex; justify-content: flex-end; gap: 10px; }
+.side-foot { padding: 14px 18px; font-size: 11px; color: #7b8dae; line-height: 1.7; }
+.shell .topbar {
+  height: 58px; line-height: 58px; padding: 0 20px; gap: 14px;
+  display: flex; align-items: center;
+  background: #fff; border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 20;
+}
+.user-chip { cursor: pointer; }
+.shell .content { padding: 20px; background: #f3f5f9; min-height: calc(100vh - 58px); }
+
+/* ---------- 通用 ---------- */
+.stack { display: grid; gap: 16px; }
+.page-title { display: flex; align-items: baseline; gap: 12px; }
+.page-title h3 { margin: 0; font-size: 16px; }
+.shell .page-card .ant-card-body { padding: 14px 16px; }
+.kpi { border-radius: 10px; }
+.kpi-foot { color: #93a1b7; font-size: 11px; margin-top: 2px; }
+.shell .kpi.brand { background: linear-gradient(135deg, #1f5eff, #4b82ff); border: none; }
+.shell .kpi.brand .ant-statistic-title,
+.shell .kpi.brand .ant-statistic-content,
+.shell .kpi.brand .kpi-foot { color: #fff; }
+
+.mono { font-family: Consolas, "Courier New", monospace; font-size: 12px; }
+.muted { color: #5b6b82; }
+.small { font-size: 12px; }
+.nowrap { white-space: nowrap; }
+.code-chip {
+  background: #f4f6fb; border: 1px solid var(--line); padding: 1px 6px; border-radius: 5px;
+  font-family: Consolas, monospace; font-size: 11px; margin: 0 4px 4px 0; display: inline-block;
+}
+.block-label { font-size: 12px; color: #5b6b82; margin: 14px 0 6px; }
+.hint { font-size: 11px; color: #93a1b7; margin-top: 4px; }
+.static-val {
+  margin: 0; padding: 8px 10px; background: #f7f9fc; border: 1px solid var(--line); border-radius: 6px;
+  font-family: Consolas, monospace; font-size: 12px; white-space: pre-wrap; word-break: break-all;
+  max-height: 220px; overflow: auto;
+}
+.pre-json {
+  margin: 0; background: #0f1b2d; color: #cfe0ff; padding: 12px; border-radius: 8px;
+  overflow: auto; font-size: 12px; line-height: 1.7; max-height: 320px; white-space: pre-wrap; word-break: break-all;
+}
+.perm-chips { display: flex; flex-wrap: wrap; gap: 4px; max-height: 220px; overflow: auto; }
+.perm-group { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; }
+.perm-group-head { margin-bottom: 6px; }
+.perm-group-body { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 12px; }
+
+@media (max-width: 1080px) {
+  .login-wrap { grid-template-columns: 1fr; }
+  .login-side { display: none; }
+}

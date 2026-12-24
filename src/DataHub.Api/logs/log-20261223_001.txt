@@ -1,0 +1,131 @@
+2026-12-23 00:51:42.052 [INF]  数据库连接正常：Host=127.0.0.1;Port=5432;Database=datahub;Username=postgres;Password=postgres
+2026-12-23 00:51:42.103 [INF]  实体元数据预热完成，共 27 个表实体
+2026-12-23 00:51:42.150 [INF]  数据中心管理平台服务启动完成
+2026-12-23 00:51:42.164 [INF]  User profile is available. Using 'C:\Users\EDY\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-23 00:51:44.253 [INF]  Initialized Scheduler Signaller of type: Quartz.Core.SchedulerSignalerImpl
+2026-12-23 00:51:44.253 [INF]  Quartz Scheduler created
+2026-12-23 00:51:44.253 [INF]  JobFactory set to: Quartz.Simpl.MicrosoftDependencyInjectionJobFactory
+2026-12-23 00:51:44.253 [INF]  RAMJobStore initialized.
+2026-12-23 00:51:44.254 [INF]  Quartz Scheduler 3.13.1.0 - 'DataHub Sync Scheduler' with instanceId 'datahub-scheduler' initialized
+2026-12-23 00:51:44.254 [INF]  Using thread pool 'Quartz.Simpl.DefaultThreadPool', size: 4
+2026-12-23 00:51:44.254 [INF]  Using job store 'Quartz.Simpl.RAMJobStore', supports persistence: False, clustered: False
+2026-12-23 00:51:44.259 [INF]  Adding 0 jobs, 0 triggers.
+2026-12-23 00:51:44.350 [INF]  Quartz 调度刷新完成，注册任务 3 个
+2026-12-23 00:51:44.364 [INF]  Creating key {6dc2c8e0-6dc0-427d-bbf9-d911ecbb671d} with creation date 2026-12-22 16:51:44Z, activation date 2026-12-22 16:51:44Z, and expiration date 2027-03-22 16:51:44Z.
+2026-12-23 00:51:44.370 [INF]  Writing data to file 'C:\Users\EDY\AppData\Local\ASP.NET\DataProtection-Keys\key-6dc2c8e0-6dc0-427d-bbf9-d911ecbb671d.xml'.
+2026-12-23 00:51:44.400 [ERR]  Hosting failed to start
+System.IO.IOException: Failed to bind to address http://127.0.0.1:5080: address already in use.
+ ---> Microsoft.AspNetCore.Connections.AddressInUseException: 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。
+ ---> System.Net.Sockets.SocketException (10048): 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。
+   at System.Net.Sockets.Socket.UpdateStatusAfterSocketErrorAndThrowException(SocketError error, Boolean disconnectOnFailure, String callerName)
+   at System.Net.Sockets.Socket.DoBind(EndPoint endPointSnapshot, SocketAddress socketAddress)
+   at System.Net.Sockets.Socket.Bind(EndPoint localEP)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportOptions.CreateDefaultBoundListenSocket(EndPoint endpoint)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportFactory.BindAsync(EndPoint endpoint, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Infrastructure.TransportManager.BindAsync(EndPoint endPoint, ConnectionDelegate connectionDelegate, EndpointConfig endpointConfig, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.<>c__DisplayClass28_0`1.<<StartAsync>g__OnBind|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.LocalhostListenOptions.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.AddressesStrategy.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindAsync(ListenOptions[] listenOptions, AddressBindContext context, Func`2 useHttps, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.BindAsync(CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.StartAsync[TContext](IHttpApplication`1 application, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Hosting.GenericWebHostService.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>b__15_1(IHostedService service, CancellationToken token)
+   at Microsoft.Extensions.Hosting.Internal.Host.ForeachService[T](IEnumerable`1 services, CancellationToken token, Boolean concurrent, Boolean abortOnFirstException, List`1 exceptions, Func`3 operation)
+2026-12-23 00:52:13.266 [INF]  数据库连接正常：Host=127.0.0.1;Port=5432;Database=datahub;Username=postgres;Password=postgres
+2026-12-23 00:52:13.310 [INF]  实体元数据预热完成，共 27 个表实体
+2026-12-23 00:52:13.357 [INF]  数据中心管理平台服务启动完成
+2026-12-23 00:52:13.372 [INF]  User profile is available. Using 'C:\Users\EDY\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-23 00:52:15.473 [INF]  Initialized Scheduler Signaller of type: Quartz.Core.SchedulerSignalerImpl
+2026-12-23 00:52:15.473 [INF]  Quartz Scheduler created
+2026-12-23 00:52:15.474 [INF]  JobFactory set to: Quartz.Simpl.MicrosoftDependencyInjectionJobFactory
+2026-12-23 00:52:15.474 [INF]  RAMJobStore initialized.
+2026-12-23 00:52:15.474 [INF]  Quartz Scheduler 3.13.1.0 - 'DataHub Sync Scheduler' with instanceId 'datahub-scheduler' initialized
+2026-12-23 00:52:15.474 [INF]  Using thread pool 'Quartz.Simpl.DefaultThreadPool', size: 4
+2026-12-23 00:52:15.474 [INF]  Using job store 'Quartz.Simpl.RAMJobStore', supports persistence: False, clustered: False
+2026-12-23 00:52:15.479 [INF]  Adding 0 jobs, 0 triggers.
+2026-12-23 00:52:15.571 [INF]  Quartz 调度刷新完成，注册任务 3 个
+2026-12-23 00:52:15.608 [INF]  Now listening on: http://localhost:5080
+2026-12-23 00:52:15.609 [INF]  Application started. Press Ctrl+C to shut down.
+2026-12-23 00:52:15.609 [INF]  Hosting environment: Development
+2026-12-23 00:52:15.609 [INF]  Content root path: E:\Demo\manufacture_data_center\src\DataHub.Api
+2026-12-23 00:52:15.611 [INF]  Scheduler DataHub Sync Scheduler_$_datahub-scheduler started.
+2026-12-23 00:52:26.516 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Request starting HTTP/1.1 POST http://localhost:5080/api/v1/sync-jobs/8/run - application/json 2
+2026-12-23 00:52:26.577 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Executing endpoint 'DataHub.Api.Modules.SyncJobsController.Run (DataHub.Api)'
+2026-12-23 00:52:26.586 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Route matched with {action = "Run", controller = "SyncJobs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] Run(Int64, DataHub.Api.Modules.SyncRunRequest) on controller DataHub.Api.Modules.SyncJobsController (DataHub.Api).
+2026-12-23 00:52:26.776 [WRN] 0560e1e8f8ea3436f7dbd4f6c02e9909 凭证引用 ENV:U9_APP_SECRET 未在环境变量中配置，演示环境使用内置模拟密钥
+2026-12-23 00:52:26.777 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Executed action DataHub.Api.Modules.SyncJobsController.Run (DataHub.Api) in 188.9956ms
+2026-12-23 00:52:26.778 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Executed endpoint 'DataHub.Api.Modules.SyncJobsController.Run (DataHub.Api)'
+2026-12-23 00:52:26.779 [ERR] 0560e1e8f8ea3436f7dbd4f6c02e9909 未捕获异常 /api/v1/sync-jobs/8/run
+Npgsql.NpgsqlOperationInProgressException (0x80004005): A command is already in progress: SELECT "id","batch_no","task_id","connector_id","trigger_type","status","watermark_start","watermark_end","ok_count","fail_count","skip_count","request_params","message","trace_id","elapsed_ms","started_at","finished_at" FROM "job_sync_batch"   WHERE ( "batch_no" = @BatchNo0 )   LIMIT 1 offset 0
+   at Npgsql.NpgsqlConnector.<StartUserAction>g__DoStartUserAction|242_0(<>c__DisplayClass242_0&)
+   at Npgsql.NpgsqlConnector.StartUserAction(ConnectorState newState, NpgsqlCommand command, CancellationToken cancellationToken, Boolean attemptPgCancellation)
+   at Npgsql.NpgsqlCommand.ExecuteReader(CommandBehavior behavior, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(CommandBehavior behavior, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteNonQuery(Boolean async, CancellationToken cancellationToken)
+   at SqlSugar.AdoProvider.ExecuteCommandAsync(String sql, SugarParameter[] parameters)
+   at SqlSugar.InsertableProvider`1.ExecuteCommandAsync()
+   at DataHub.Api.Audit.AuditService.WriteAsync(HttpContext http, String module, String action, String targetKey, String beforeJson, String afterJson, String result) in E:\Demo\manufacture_data_center\src\DataHub.Api\Audit\AuditService.cs:line 37
+   at DataHub.Api.Modules.SyncJobsController.Run(Int64 id, SyncRunRequest request) in E:\Demo\manufacture_data_center\src\DataHub.Api\Modules\Sync\SyncJobsController.cs:line 267
+   at lambda_method170(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at DataHub.Api.Common.ExceptionMiddleware.InvokeAsync(HttpContext context) in E:\Demo\manufacture_data_center\src\DataHub.Api\Common\Middleware.cs:line 64
+2026-12-23 00:52:26.784 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Start processing HTTP request POST http://localhost:5080/mock-erp/u9/oauth/login
+2026-12-23 00:52:26.784 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Sending HTTP request POST http://localhost:5080/mock-erp/u9/oauth/login
+2026-12-23 00:52:26.787 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 HTTP POST /api/v1/sync-jobs/8/run => 500 (249ms)
+2026-12-23 00:52:26.789 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Request finished HTTP/1.1 POST http://localhost:5080/api/v1/sync-jobs/8/run - 500 null application/json; charset=utf-8 273.0844ms
+2026-12-23 00:52:26.832 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/oauth/login - application/json; charset=utf-8 null
+2026-12-23 00:52:26.834 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Executing endpoint 'HTTP: POST /mock-erp/u9/oauth/login'
+2026-12-23 00:52:26.836 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-23 00:52:26.839 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Executed endpoint 'HTTP: POST /mock-erp/u9/oauth/login'
+2026-12-23 00:52:26.839 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 HTTP POST /mock-erp/u9/oauth/login => 200 (6ms)
+2026-12-23 00:52:26.839 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/oauth/login - 200 null application/json; charset=utf-8 7.335ms
+2026-12-23 00:52:26.842 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Received HTTP response headers after 56.0252ms - 200
+2026-12-23 00:52:26.842 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 End processing HTTP request after 60.4318ms - 200
+2026-12-23 00:52:26.853 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-23 00:52:26.853 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-23 00:52:26.855 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+2026-12-23 00:52:26.856 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-23 00:52:26.863 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-23 00:52:26.864 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-23 00:52:26.864 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 HTTP POST /mock-erp/u9/bill/query => 200 (8ms)
+2026-12-23 00:52:26.864 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 9.2004ms
+2026-12-23 00:52:26.864 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Received HTTP response headers after 10.5396ms - 200
+2026-12-23 00:52:26.864 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 End processing HTTP request after 10.9712ms - 200
+2026-12-23 00:52:26.974 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Sync batch completed B20261222004 u9_sales_order_incr ok=2 fail=0 status=SUCCESS elapsed=223ms
+2026-12-23 00:52:26.984 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-23 00:52:26.984 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Sending HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-23 00:52:26.985 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 219
+2026-12-23 00:52:26.986 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Executing endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-23 00:52:26.988 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Writing value of type '<>f__AnonymousType11`3' as Json.
+2026-12-23 00:52:26.989 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Executed endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-23 00:52:26.989 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 HTTP POST /mock-erp/callback => 200 (3ms)
+2026-12-23 00:52:26.989 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 3.8347ms
+2026-12-23 00:52:26.989 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 Received HTTP response headers after 4.5561ms - 200
+2026-12-23 00:52:26.989 [INF] 0560e1e8f8ea3436f7dbd4f6c02e9909 End processing HTTP request after 4.9202ms - 200
+2026-12-23 00:52:31.937 [INF] 2968c17e97b720b926946a229233a9b1 Request starting HTTP/1.1 GET http://localhost:5080/api/v1/sync-batches/ - null null
+2026-12-23 00:52:31.940 [INF] 2968c17e97b720b926946a229233a9b1 Executing endpoint 'DataHub.Api.Modules.SyncBatchesController.List (DataHub.Api)'
+2026-12-23 00:52:31.943 [INF] 2968c17e97b720b926946a229233a9b1 Route matched with {action = "List", controller = "SyncBatches"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] List(System.String, System.Nullable`1[System.Int64], System.String, System.String, System.String, System.Nullable`1[System.DateTime], System.Nullable`1[System.DateTime], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32]) on controller DataHub.Api.Modules.SyncBatchesController (DataHub.Api).
+2026-12-23 00:52:31.958 [INF] 2968c17e97b720b926946a229233a9b1 Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-23 00:52:31.964 [INF] 2968c17e97b720b926946a229233a9b1 Executed action DataHub.Api.Modules.SyncBatchesController.List (DataHub.Api) in 21.0319ms
+2026-12-23 00:52:31.964 [INF] 2968c17e97b720b926946a229233a9b1 Executed endpoint 'DataHub.Api.Modules.SyncBatchesController.List (DataHub.Api)'
+2026-12-23 00:52:31.965 [INF] 2968c17e97b720b926946a229233a9b1 HTTP GET /api/v1/sync-batches/ => 200 (25ms)
+2026-12-23 00:52:31.965 [INF] 2968c17e97b720b926946a229233a9b1 Request finished HTTP/1.1 GET http://localhost:5080/api/v1/sync-batches/ - 200 null application/json; charset=utf-8 27.8305ms

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>角色管理 · 制造数据中台原型</title>
+<link rel="stylesheet" href="../assets/proto.css" />
+</head>
+<body data-page="roles" data-root="../">
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="tabsbar" id="tabsbar" hidden></div>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>角色管理</h1>
+          <p class="desc">角色 = 权限码集合 + 数据范围。内置角色不可删除，权限与数据范围修改后对该角色全部用户即时生效。</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary" type="button" data-open="drawer-role-form">新增角色</button>
+        </div>
+      </div>
+
+      <section class="card" data-table-scope>
+        <div class="filterbar">
+          <input class="input w-220" type="search" placeholder="搜索角色编码 / 名称" data-filter="text" aria-label="搜索角色" />
+          <select class="select w-160" data-filter="status" aria-label="按类型筛选">
+            <option value="">全部类型</option>
+            <option value="ADMIN">管理</option>
+            <option value="BUSINESS">业务</option>
+            <option value="AUDIT">审计</option>
+            <option value="SERVICE">服务</option>
+          </select>
+          <button class="btn" type="button" data-reset>重置</button>
+          <span class="spacer"></span>
+          <span class="small dim">共 <b data-count>5</b> 条</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table" data-table>
+            <thead>
+              <tr>
+                <th style="width:160px">角色编码</th>
+                <th style="width:150px">角色名称</th>
+                <th style="width:90px">类型</th>
+                <th style="width:80px" class="align-right">用户数</th>
+                <th style="width:80px" class="align-right">权限数</th>
+                <th style="width:160px">数据范围</th>
+                <th style="width:80px">内置</th>
+                <th style="width:270px">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-status="ADMIN">
+                <td><span class="mono">sys_admin</span></td>
+                <td>系统管理员</td>
+                <td>管理</td>
+                <td class="num">1</td>
+                <td class="num">46</td>
+                <td><span class="tag">全部数据</span></td>
+                <td>是</td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-open="drawer-perms">分配权限</button>
+                    <button class="link-btn" type="button" data-open="drawer-scope">数据范围</button>
+                    <button class="link-btn" type="button" data-toast="内置角色编码不可修改，仅可调整名称与描述" data-toast-type="info">编辑</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="BUSINESS">
+                <td><span class="mono">data_admin</span></td>
+                <td>数据管理员</td>
+                <td>业务</td>
+                <td class="num">1</td>
+                <td class="num">34</td>
+                <td><span class="tag">本组织及下级</span></td>
+                <td>是</td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-open="drawer-perms">分配权限</button>
+                    <button class="link-btn" type="button" data-open="drawer-scope">数据范围</button>
+                    <button class="link-btn" type="button" data-toast="内置角色编码不可修改，仅可调整名称与描述" data-toast-type="info">编辑</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="AUDIT">
+                <td><span class="mono">auditor</span></td>
+                <td>审计员</td>
+                <td>审计</td>
+                <td class="num">1</td>
+                <td class="num">8</td>
+                <td><span class="tag">全部数据</span></td>
+                <td>是</td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-open="drawer-perms">分配权限</button>
+                    <button class="link-btn" type="button" data-open="drawer-scope">数据范围</button>
+                    <button class="link-btn" type="button" data-toast="内置角色编码不可修改，仅可调整名称与描述" data-toast-type="info">编辑</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="BUSINESS">
+                <td><span class="mono">biz_viewer</span></td>
+                <td>业务查询员</td>
+                <td>业务</td>
+                <td class="num">1</td>
+                <td class="num">6</td>
+                <td><span class="tag">本组织</span></td>
+                <td>是</td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-open="drawer-perms">分配权限</button>
+                    <button class="link-btn" type="button" data-open="drawer-scope">数据范围</button>
+                    <button class="link-btn" type="button" data-toast="内置角色编码不可修改，仅可调整名称与描述" data-toast-type="info">编辑</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="SERVICE">
+                <td><span class="mono">downstream_app</span></td>
+                <td>下游集成账号</td>
+                <td>服务</td>
+                <td class="num">1</td>
+                <td class="num">2</td>
+                <td><span class="tag tag-blue">自定义</span></td>
+                <td>是</td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-open="drawer-perms">分配权限</button>
+                    <button class="link-btn" type="button" data-open="drawer-scope">数据范围</button>
+                    <button class="link-btn" type="button" data-toast="内置角色编码不可修改，仅可调整名称与描述" data-toast-type="info">编辑</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <span>共 5 条 · 每页 20 条</span>
+          <div class="pager-pages">
+            <button type="button" aria-label="上一页">‹</button>
+            <button type="button" class="is-active" aria-current="page">1</button>
+            <button type="button" aria-label="下一页">›</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="notice notice-info" style="margin-top:16px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <div>权限树以「菜单」为一级节点，其下挂载接口与按钮权限；数据范围决定列表可见的组织与工厂。当前账号权限为 46 项。</div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- 分配权限 -->
+<aside class="drawer wide" id="drawer-perms" role="dialog" aria-modal="true" aria-labelledby="perms-title">
+  <div class="drawer-head">
+    <h2 id="perms-title">分配权限 · 数据管理员</h2>
+    <button class="icon-btn" type="button" data-close aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <div class="row-wrap" style="margin-bottom:12px">
+      <button class="btn btn-sm" type="button" data-toast="已选择全部 46 项权限" data-toast-type="info">全选</button>
+      <button class="btn btn-sm" type="button" data-toast="已清空选择" data-toast-type="info">清空</button>
+      <span class="small dim">已选 <b>34</b> 项 · 菜单 16 / 接口 27 / 按钮 3</span>
+    </div>
+    <div class="tree">
+      <div>
+        <div class="tree-node"><input type="checkbox" checked aria-label="系统管理" /><span class="tree-title">系统管理</span><span class="tree-count">6 菜单 · 18 权限</span></div>
+        <div class="tree-children">
+          <div class="tree-node"><input type="checkbox" checked aria-label="用户管理" /><span class="tree-title">用户管理</span><span class="tree-count">查看 / 编辑 / 删除</span></div>
+          <div class="tree-node"><input type="checkbox" checked aria-label="角色管理" /><span class="tree-title">角色管理</span><span class="tree-count">查看 / 编辑 / 删除</span></div>
+          <div class="tree-node"><input type="checkbox" checked aria-label="权限管理" /><span class="tree-title">权限管理</span><span class="tree-count">查看</span></div>
+          <div class="tree-node"><input type="checkbox" checked aria-label="组织管理" /><span class="tree-title">组织管理</span><span class="tree-count">查看 / 编辑</span></div>
+          <div class="tree-node"><input type="checkbox" aria-label="审计日志" /><span class="tree-title">审计日志</span><span class="tree-count">查看 / 导出</span></div>
+        </div>
+      </div>
+      <div style="margin-top:8px">
+        <div class="tree-node"><input type="checkbox" checked aria-label="数据接入" /><span class="tree-title">数据接入</span><span class="tree-count">2 菜单 · 7 权限</span></div>
+        <div class="tree-children">
+          <div class="tree-node"><input type="checkbox" checked aria-label="数据源管理" /><span class="tree-title">数据源管理</span><span class="tree-count">查看 / 编辑 / 测试</span></div>
+          <div class="tree-node"><input type="checkbox" checked aria-label="字段映射" /><span class="tree-title">字段映射</span><span class="tree-count">查看 / 编辑</span></div>
+        </div>
+      </div>
+      <div style="margin-top:8px">
+        <div class="tree-node"><input type="checkbox" checked aria-label="主数据" /><span class="tree-title">主数据</span><span class="tree-count">2 菜单 · 4 权限</span></div>
+        <div class="tree-children">
+          <div class="tree-node"><input type="checkbox" checked aria-label="编码映射" /><span class="tree-title">编码映射</span><span class="tree-count">查看 / 编辑</span></div>
+          <div class="tree-node"><input type="checkbox" checked aria-label="主数据查询" /><span class="tree-title">主数据查询</span><span class="tree-count">查看</span></div>
+        </div>
+      </div>
+      <div style="margin-top:8px">
+        <div class="tree-node"><input type="checkbox" checked aria-label="调度中心" /><span class="tree-title">调度中心</span><span class="tree-count">3 菜单 · 6 权限</span></div>
+        <div class="tree-children">
+          <div class="tree-node"><input type="checkbox" checked aria-label="同步任务" /><span class="tree-title">同步任务</span><span class="tree-count">查看 / 编辑 / 执行</span></div>
+          <div class="tree-node"><input type="checkbox" checked aria-label="批次日志" /><span class="tree-title">批次日志 / 同步异常</span><span class="tree-count">查看 / 重试</span></div>
+        </div>
+      </div>
+      <div style="margin-top:8px">
+        <div class="tree-node"><input type="checkbox" checked aria-label="数据中心与数据服务" /><span class="tree-title">数据中心 / 数据服务</span><span class="tree-count">5 权限</span></div>
+        <div class="tree-children">
+          <div class="tree-node"><input type="checkbox" checked aria-label="标准单据" /><span class="tree-title">标准单据</span><span class="tree-count">查看 / 导出</span></div>
+          <div class="tree-node"><input type="checkbox" checked aria-label="业财对账" /><span class="tree-title">业财对账</span><span class="tree-count">查看 / 导出</span></div>
+          <div class="tree-node"><input type="checkbox" checked aria-label="应用授权" /><span class="tree-title">应用授权</span><span class="tree-count">查看 / 编辑</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn" type="button" data-close>取消</button>
+    <button class="btn btn-primary" type="button" data-save="权限已保存，对该角色用户即时生效">保存</button>
+  </div>
+</aside>
+
+<!-- 数据范围 -->
+<aside class="drawer" id="drawer-scope" role="dialog" aria-modal="true" aria-labelledby="scope-title">
+  <div class="drawer-head">
+    <h2 id="scope-title">数据范围 · 数据管理员</h2>
+    <button class="icon-btn" type="button" data-close aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <div class="form-grid">
+      <div class="field">
+        <label>范围类型</label>
+        <label class="radio"><input type="radio" name="scope" /> 全部数据</label>
+        <label class="radio"><input type="radio" name="scope" /> 本人所属组织</label>
+        <label class="radio"><input type="radio" name="scope" checked /> 本组织及下级</label>
+        <label class="radio"><input type="radio" name="scope" /> 自定义组织</label>
+        <span class="hint">数据范围作用于标准单据、对账结果与主数据列表的可见性。</span>
+      </div>
+      <div class="field">
+        <label>自定义组织（选择「自定义组织」时生效）</label>
+        <div class="row-wrap" style="gap:10px 18px">
+          <label class="check"><input type="checkbox" checked disabled /> 星智制造集团</label>
+          <label class="check"><input type="checkbox" checked /> 集团管理总部</label>
+          <label class="check"><input type="checkbox" checked /> 苏州制造一厂</label>
+          <label class="check"><input type="checkbox" /> 苏州制造二厂</label>
+          <label class="check"><input type="checkbox" /> 南京制造工厂</label>
+        </div>
+      </div>
+      <div class="notice notice-warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+        <div>组织范围收窄后，已打开的列表需重新加载才能看到最新可见数据。</div>
+      </div>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn" type="button" data-close>取消</button>
+    <button class="btn btn-primary" type="button" data-save="数据范围已保存">保存</button>
+  </div>
+</aside>
+
+<!-- 新增角色 -->
+<aside class="drawer" id="drawer-role-form" role="dialog" aria-modal="true" aria-labelledby="role-form-title">
+  <div class="drawer-head">
+    <h2 id="role-form-title">新增角色</h2>
+    <button class="icon-btn" type="button" data-close aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <div class="form-grid">
+      <div class="field">
+        <label class="req" for="rf-code">角色编码</label>
+        <input class="input" id="rf-code" placeholder="如 warehouse_operator" />
+        <span class="hint">小写下划线，创建后不可修改。</span>
+      </div>
+      <div class="field">
+        <label class="req" for="rf-name">角色名称</label>
+        <input class="input" id="rf-name" placeholder="请输入中文名称" />
+      </div>
+      <div class="field">
+        <label for="rf-type">角色类型</label>
+        <select class="select" id="rf-type">
+          <option>业务</option>
+          <option>管理</option>
+          <option>审计</option>
+          <option>服务</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rf-desc">描述</label>
+        <textarea class="textarea" id="rf-desc" rows="3" placeholder="说明该角色的使用场景"></textarea>
+      </div>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn" type="button" data-close>取消</button>
+    <button class="btn btn-primary" type="button" data-save="角色已创建，请继续分配权限">保存</button>
+  </div>
+</aside>
+
+<script type="application/json" id="page-meta">
+{
+  "title": "角色管理",
+  "route": "/roles",
+  "perms": ["role:view", "role:edit", "role:delete", "permission:view"],
+  "apis": ["GET/POST /roles", "PUT/DELETE /roles/{id}", "GET/PUT /roles/{id}/permissions", "GET/PUT /roles/{id}/data-scope"],
+  "purpose": "以角色为粒度管理「功能权限 + 数据范围」。功能权限决定能看到哪些菜单与接口，数据范围决定能看到哪些组织的数据。",
+  "interactions": [
+    { "trigger": "点击「分配权限」", "result": "打开宽抽屉，展示菜单为一级、接口/按钮为二级的权限树，可全选、清空" },
+    { "trigger": "点击「数据范围」", "result": "抽屉内单选范围类型；选择自定义组织时展开组织勾选" },
+    { "trigger": "点击「保存」", "result": "即时生效，无需重新登录，提示已更新" },
+    { "trigger": "删除自定义角色", "result": "二次确认；内置角色隐藏删除入口，且需先解除用户关联" }
+  ],
+  "states": [
+    "内置角色 isBuiltIn 不可删除，编码不可修改。",
+    "删除角色前需先解除用户关联，否则返回角色仍被引用错误。",
+    "权限树节点标题展示中文名称，不展示权限码，避免业务人员误读。"
+  ],
+  "notes": [
+    "权限树建议做成受控组件，checked 为数组，后端只接受 id 集合。",
+    "数据范围四档与现有一致：ALL / SELF / SELF_AND_CHILD / CUSTOM。"
+  ]
+}
+</script>
+<script type="application/json" id="tabs-seed">["users", "roles", "batches"]</script>
+<script src="../assets/proto.js"></script>
+</body>
+</html>

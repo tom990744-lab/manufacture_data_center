@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>权限管理 · 制造数据中台原型</title>
+<link rel="stylesheet" href="../assets/proto.css" />
+</head>
+<body data-page="permissions" data-root="../">
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="tabsbar" id="tabsbar" hidden></div>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>权限管理</h1>
+          <p class="desc">权限码是菜单渲染与接口鉴权的同一份来源，共 46 项：菜单 16 / 接口 27 / 按钮 3。本页只读，权限分配在角色管理中完成。</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi is-brand">
+          <div class="kpi-label">权限码总数</div>
+          <div class="kpi-value">46</div>
+          <div class="kpi-foot">全系统唯一，命名规范 模块:动作</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">菜单权限</div>
+          <div class="kpi-value">16</div>
+          <div class="kpi-foot">承载左侧菜单树</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">接口权限</div>
+          <div class="kpi-value">27</div>
+          <div class="kpi-foot">对应 /api/v1 资源</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">按钮权限</div>
+          <div class="kpi-value">3</div>
+          <div class="kpi-foot">导出类动作</div>
+        </div>
+      </div>
+
+      <section class="card" style="margin-top:16px">
+        <div class="card-head">
+          <span class="card-title">菜单权限 · 16 项</span>
+          <span class="hint">一级为菜单组，二级为具体菜单页</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th style="width:150px">菜单组</th><th>菜单项与权限码</th><th style="width:110px" class="align-right">数量</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>系统管理</td>
+                <td><div class="tag-list">
+                  <span class="chip">menu:iam</span>
+                  <span class="chip">menu:user</span>
+                  <span class="chip">menu:role</span>
+                  <span class="chip">menu:permission</span>
+                  <span class="chip">menu:org</span>
+                  <span class="chip">menu:auditlog</span>
+                </div></td>
+                <td class="num">6</td>
+              </tr>
+              <tr>
+                <td>数据接入</td>
+                <td><div class="tag-list"><span class="chip">menu:connector</span><span class="chip">menu:field_mapping</span></div></td>
+                <td class="num">2</td>
+              </tr>
+              <tr>
+                <td>主数据</td>
+                <td><div class="tag-list"><span class="chip">menu:mdm_mapping</span><span class="chip">menu:mdm</span></div></td>
+                <td class="num">2</td>
+              </tr>
+              <tr>
+                <td>调度中心</td>
+                <td><div class="tag-list"><span class="chip">menu:syncjob</span><span class="chip">menu:synclog</span><span class="chip">menu:watermark</span></div></td>
+                <td class="num">3</td>
+              </tr>
+              <tr>
+                <td>数据中心</td>
+                <td><div class="tag-list"><span class="chip">menu:standard_order</span><span class="chip">menu:reconcile</span></div></td>
+                <td class="num">2</td>
+              </tr>
+              <tr>
+                <td>数据服务</td>
+                <td><div class="tag-list"><span class="chip">menu:app</span></div></td>
+                <td class="num">1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">系统管理 · 12 项</span>
+          <span class="hint">接口 11 + 按钮 1</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table table-compact">
+            <thead>
+              <tr><th style="width:190px">权限码</th><th style="width:110px">类型</th><th style="width:150px">名称</th><th>资源路径</th><th style="width:80px" class="align-right">排序</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="mono">user:view</span></td><td><span class="tag">API</span></td><td>查看用户</td><td><span class="mono dim">/api/v1/users</span></td><td class="num">110</td></tr>
+              <tr><td><span class="mono">user:edit</span></td><td><span class="tag">API</span></td><td>编辑用户</td><td><span class="mono dim">/api/v1/users</span></td><td class="num">111</td></tr>
+              <tr><td><span class="mono">user:delete</span></td><td><span class="tag">API</span></td><td>删除用户</td><td><span class="mono dim">/api/v1/users/{id}</span></td><td class="num">112</td></tr>
+              <tr><td><span class="mono">role:view</span></td><td><span class="tag">API</span></td><td>查看角色</td><td><span class="mono dim">/api/v1/roles</span></td><td class="num">120</td></tr>
+              <tr><td><span class="mono">role:edit</span></td><td><span class="tag">API</span></td><td>编辑角色</td><td><span class="mono dim">/api/v1/roles</span></td><td class="num">121</td></tr>
+              <tr><td><span class="mono">role:delete</span></td><td><span class="tag">API</span></td><td>删除角色</td><td><span class="mono dim">/api/v1/roles/{id}</span></td><td class="num">122</td></tr>
+              <tr><td><span class="mono">permission:view</span></td><td><span class="tag">API</span></td><td>查看权限</td><td><span class="mono dim">/api/v1/permissions</span></td><td class="num">130</td></tr>
+              <tr><td><span class="mono">permission:edit</span></td><td><span class="tag">API</span></td><td>编辑权限</td><td><span class="mono dim">/api/v1/permissions</span></td><td class="num">131</td></tr>
+              <tr><td><span class="mono">org:view</span></td><td><span class="tag">API</span></td><td>查看组织</td><td><span class="mono dim">/api/v1/orgs</span></td><td class="num">140</td></tr>
+              <tr><td><span class="mono">org:edit</span></td><td><span class="tag">API</span></td><td>编辑组织</td><td><span class="mono dim">/api/v1/orgs</span></td><td class="num">141</td></tr>
+              <tr><td><span class="mono">auditlog:view</span></td><td><span class="tag">API</span></td><td>查看审计日志</td><td><span class="mono dim">/api/v1/audit-logs</span></td><td class="num">150</td></tr>
+              <tr><td><span class="mono">auditlog:export</span></td><td><span class="tag tag-orange">BUTTON</span></td><td>导出审计日志</td><td><span class="mono dim">/api/v1/audit-logs/export</span></td><td class="num">151</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">数据接入与主数据 · 7 项</span>
+          <span class="hint">连接器、映射与主数据维护</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table table-compact">
+            <thead>
+              <tr><th style="width:190px">权限码</th><th style="width:110px">类型</th><th style="width:150px">名称</th><th>资源路径</th><th style="width:80px" class="align-right">排序</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="mono">connector:view</span></td><td><span class="tag">API</span></td><td>查看数据源</td><td><span class="mono dim">/api/v1/connectors</span></td><td class="num">210</td></tr>
+              <tr><td><span class="mono">connector:edit</span></td><td><span class="tag">API</span></td><td>编辑数据源</td><td><span class="mono dim">/api/v1/connectors</span></td><td class="num">211</td></tr>
+              <tr><td><span class="mono">connector:test</span></td><td><span class="tag">API</span></td><td>测试连通性</td><td><span class="mono dim">/api/v1/connectors/{id}/test</span></td><td class="num">212</td></tr>
+              <tr><td><span class="mono">mapping:view</span></td><td><span class="tag">API</span></td><td>查看字段映射</td><td><span class="mono dim">/api/v1/field-mappings</span></td><td class="num">220</td></tr>
+              <tr><td><span class="mono">mapping:edit</span></td><td><span class="tag">API</span></td><td>编辑字段映射</td><td><span class="mono dim">/api/v1/field-mappings</span></td><td class="num">221</td></tr>
+              <tr><td><span class="mono">mdm:view</span></td><td><span class="tag">API</span></td><td>查看主数据</td><td><span class="mono dim">/api/v1/mdm/partners</span></td><td class="num">310</td></tr>
+              <tr><td><span class="mono">mdm:edit</span></td><td><span class="tag">API</span></td><td>编辑主数据</td><td><span class="mono dim">/api/v1/mdm/partners</span></td><td class="num">311</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">调度中心 · 5 项</span>
+          <span class="hint">任务执行、日志查询与异常重试</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table table-compact">
+            <thead>
+              <tr><th style="width:190px">权限码</th><th style="width:110px">类型</th><th style="width:150px">名称</th><th>资源路径</th><th style="width:80px" class="align-right">排序</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="mono">syncjob:view</span></td><td><span class="tag">API</span></td><td>查看同步任务</td><td><span class="mono dim">/api/v1/sync-jobs</span></td><td class="num">410</td></tr>
+              <tr><td><span class="mono">syncjob:edit</span></td><td><span class="tag">API</span></td><td>编辑同步任务</td><td><span class="mono dim">/api/v1/sync-jobs/{id}</span></td><td class="num">411</td></tr>
+              <tr><td><span class="mono">syncjob:run</span></td><td><span class="tag">API</span></td><td>执行同步任务</td><td><span class="mono dim">/api/v1/sync-jobs/{id}/run</span></td><td class="num">412</td></tr>
+              <tr><td><span class="mono">synclog:view</span></td><td><span class="tag">API</span></td><td>查看批次日志</td><td><span class="mono dim">/api/v1/sync-batches</span></td><td class="num">420</td></tr>
+              <tr><td><span class="mono">synclog:retry</span></td><td><span class="tag">API</span></td><td>重试同步异常</td><td><span class="mono dim">/api/v1/sync-errors/{id}/retry</span></td><td class="num">421</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">数据中心与数据服务 · 6 项</span>
+          <span class="hint">接口 4 + 按钮 2</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table table-compact">
+            <thead>
+              <tr><th style="width:190px">权限码</th><th style="width:110px">类型</th><th style="width:150px">名称</th><th>资源路径</th><th style="width:80px" class="align-right">排序</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="mono">standarddata:view</span></td><td><span class="tag">API</span></td><td>查看标准单据</td><td><span class="mono dim">/api/v1/standard-orders</span></td><td class="num">510</td></tr>
+              <tr><td><span class="mono">standarddata:export</span></td><td><span class="tag tag-orange">BUTTON</span></td><td>导出标准单据</td><td><span class="mono dim">/api/v1/standard-orders/export</span></td><td class="num">511</td></tr>
+              <tr><td><span class="mono">reconcile:view</span></td><td><span class="tag">API</span></td><td>查看业财对账</td><td><span class="mono dim">/api/v1/reconciliation</span></td><td class="num">520</td></tr>
+              <tr><td><span class="mono">reconcile:export</span></td><td><span class="tag tag-orange">BUTTON</span></td><td>导出对账差异</td><td><span class="mono dim">/api/v1/reconciliation/export</span></td><td class="num">521</td></tr>
+              <tr><td><span class="mono">app:view</span></td><td><span class="tag">API</span></td><td>查看应用授权</td><td><span class="mono dim">/api/v1/apps</span></td><td class="num">610</td></tr>
+              <tr><td><span class="mono">app:edit</span></td><td><span class="tag">API</span></td><td>编辑应用授权</td><td><span class="mono dim">/api/v1/apps</span></td><td class="num">611</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script type="application/json" id="page-meta">
+{
+  "title": "权限管理",
+  "route": "/permissions",
+  "perms": ["permission:view"],
+  "apis": ["GET /permissions"],
+  "purpose": "只读展示平台全部权限码，按业务模块分组，作为角色授权与接口鉴权的字典来源。",
+  "interactions": [
+    { "trigger": "进入页面", "result": "一次性加载 46 条权限，按模块分卡片展示，无需分页" },
+    { "trigger": "查看接口列", "result": "资源路径以等宽字体展示，便于与后端对齐" }
+  ],
+  "states": [
+    "权限类型三分：MENU / API / BUTTON，用颜色区分。",
+    "菜单权限存在 menu:watermark 等仅用于菜单树展示的节点。",
+    "本页不提供编辑能力，权限变更走角色授权。"
+  ],
+  "notes": [
+    "React 版可用一个 Tabs + 分组表格替代 5 张卡片，减少页面长度。",
+    "权限码建议由后端字典接口下发，前端不硬编码中文名称映射。"
+  ]
+}
+</script>
+<script type="application/json" id="tabs-seed">["users", "roles", "permissions"]</script>
+<script src="../assets/proto.js"></script>
+</body>
+</html>

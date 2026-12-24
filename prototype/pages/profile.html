@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>个人中心 · 制造数据中台原型</title>
+<link rel="stylesheet" href="../assets/proto.css" />
+</head>
+<body data-page="profile" data-root="../">
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="tabsbar" id="tabsbar" hidden></div>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>个人中心</h1>
+          <p class="desc">查看本人账号信息、角色与权限清单，并在此修改登录密码。</p>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.35fr .65fr;gap:16px;align-items:start">
+        <section class="card">
+          <div class="card-head"><span class="card-title">个人信息</span></div>
+          <div class="card-body">
+            <dl class="desc cols-2">
+              <div class="desc-item"><dt>账号</dt><dd><span class="mono">admin</span></dd></div>
+              <div class="desc-item"><dt>姓名</dt><dd>系统管理员</dd></div>
+              <div class="desc-item"><dt>邮箱</dt><dd>admin@example.com</dd></div>
+              <div class="desc-item"><dt>手机</dt><dd>138****6021</dd></div>
+              <div class="desc-item"><dt>所属组织</dt><dd>集团管理总部</dd></div>
+              <div class="desc-item"><dt>数据范围</dt><dd>全部数据</dd></div>
+            </dl>
+
+            <div class="field" style="margin-top:18px">
+              <label>角色</label>
+              <div class="row-wrap">
+                <span class="tag tag-blue">系统管理员</span>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top:14px">
+              <label>权限（46 项）</label>
+              <div class="row-wrap" style="gap:4px;max-height:220px;overflow:auto">
+                <span class="chip">menu:iam</span><span class="chip">menu:user</span><span class="chip">menu:role</span>
+                <span class="chip">menu:permission</span><span class="chip">menu:org</span><span class="chip">menu:auditlog</span>
+                <span class="chip">menu:connector</span><span class="chip">menu:field_mapping</span><span class="chip">menu:mdm</span>
+                <span class="chip">menu:syncjob</span><span class="chip">menu:synclog</span><span class="chip">menu:standard_order</span>
+                <span class="chip">menu:reconcile</span><span class="chip">menu:app</span><span class="chip">user:view</span>
+                <span class="chip">user:edit</span><span class="chip">user:delete</span><span class="chip">role:view</span>
+                <span class="chip">role:edit</span><span class="chip">role:delete</span><span class="chip">permission:view</span>
+                <span class="chip">org:view</span><span class="chip">org:edit</span><span class="chip">auditlog:view</span>
+                <span class="chip">connector:view</span><span class="chip">connector:edit</span><span class="chip">connector:test</span>
+                <span class="chip">mapping:view</span><span class="chip">mapping:edit</span><span class="chip">mdm:view</span>
+                <span class="chip">mdm:edit</span><span class="chip">syncjob:view</span><span class="chip">syncjob:edit</span>
+                <span class="chip">syncjob:run</span><span class="chip">synclog:view</span><span class="chip">synclog:retry</span>
+                <span class="chip">standarddata:view</span><span class="chip">reconcile:view</span><span class="chip">app:view</span>
+                <span class="chip">app:edit</span><span class="chip">auditlog:export</span><span class="chip">standarddata:export</span>
+                <span class="chip">reconcile:export</span><span class="chip">...</span>
+              </div>
+              <span class="hint">权限来源于所绑定角色的并集，修改角色后重新登录生效。</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="card-title">修改密码</span></div>
+          <div class="card-body">
+            <form class="form-grid" onsubmit="event.preventDefault(); window.proto.toast('密码已修改，请重新登录（原型演示）', 'ok');">
+              <div class="field">
+                <label class="req" for="pw-old">原密码</label>
+                <input class="input" id="pw-old" type="password" placeholder="请输入原密码" />
+              </div>
+              <div class="field">
+                <label class="req" for="pw-new">新密码</label>
+                <input class="input" id="pw-new" type="password" placeholder="8-32 位，含大小写与数字" />
+                <span class="hint">不可复用最近 3 次历史密码。</span>
+              </div>
+              <div class="field">
+                <label class="req" for="pw-confirm">确认新密码</label>
+                <input class="input" id="pw-confirm" type="password" placeholder="请再次输入新密码" />
+              </div>
+              <button class="btn btn-primary" type="submit">保存并重新登录</button>
+            </form>
+            <div class="notice notice-info" style="margin-top:14px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <div>改密成功后系统会撤销该账号全部刷新令牌，所有已登录会话需重新登录。</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script type="application/json" id="page-meta">
+{
+  "title": "个人中心",
+  "route": "/profile",
+  "perms": [],
+  "apis": ["GET /auth/me", "POST /auth/change-password"],
+  "purpose": "当前登录人的账号信息、角色与权限自查入口，并提供修改密码能力。",
+  "interactions": [
+    { "trigger": "进入页面", "result": "加载 /auth/me，展示账号、组织、数据范围、角色与权限清单" },
+    { "trigger": "提交修改密码", "result": "校验原密码与新密码强度，成功后撤销全部刷新令牌并强制重新登录" },
+    { "trigger": "新密码与确认不一致", "result": "按钮下方提示两次输入不一致，不提交" }
+  ],
+  "states": [
+    "权限清单较长时区域内部滚动，不撑高页面。",
+    "无任何菜单权限的账号仍可访问本页。",
+    "手机号脱敏展示，邮箱完整展示。"
+  ],
+  "notes": [
+    "React 版可将权限清单改为可折叠面板，默认收起。",
+    "修改密码后建议清空 store 中的 token 并跳转登录页。"
+  ]
+}
+</script>
+<script type="application/json" id="tabs-seed">["users", "profile"]</script>
+<script src="../assets/proto.js"></script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>组织管理 · 制造数据中台原型</title>
+<link rel="stylesheet" href="../assets/proto.css" />
+</head>
+<body data-page="orgs" data-root="../">
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="tabsbar" id="tabsbar" hidden></div>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>组织管理</h1>
+          <p class="desc">维护集团—工厂—部门三级组织树，并登记每个组织在金蝶云星空与用友 U9 中的对应编码。组织映射缺失会导致同步批次报映射缺失异常。</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary" type="button" data-open="drawer-org-form">新增组织</button>
+        </div>
+      </div>
+
+      <section class="card" data-table-scope>
+        <div class="filterbar">
+          <input class="input w-220" type="search" placeholder="搜索组织编码 / 名称" data-filter="text" aria-label="搜索组织" />
+          <select class="select w-140" data-filter="status" aria-label="按状态筛选">
+            <option value="">全部状态</option>
+            <option value="ACTIVE">启用</option>
+            <option value="DISABLED">停用</option>
+          </select>
+          <select class="select w-140" data-filter="text" aria-label="按类型筛选">
+            <option value="">全部类型</option>
+            <option value="工厂">工厂</option>
+            <option value="部门">部门</option>
+            <option value="集团">集团</option>
+          </select>
+          <button class="btn" type="button" data-reset>重置</button>
+          <span class="spacer"></span>
+          <span class="small dim">共 <b data-count>5</b> 条</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table" data-table>
+            <thead>
+              <tr>
+                <th style="width:170px">组织编码</th>
+                <th style="width:250px">组织名称</th>
+                <th style="width:100px">类型</th>
+                <th style="width:150px">金蝶组织</th>
+                <th style="width:150px">U9 组织</th>
+                <th style="width:100px">状态</th>
+                <th style="width:150px">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-status="ACTIVE">
+                <td><span class="mono">ORG-GROUP</span></td>
+                <td><span class="indent" style="width:0"></span>星智制造集团</td>
+                <td><span class="tag tag-blue">集团</span></td>
+                <td><span class="mono">KD-GROUP</span></td>
+                <td><span class="mono">u9-1000</span></td>
+                <td><span class="pill pill-ok">启用</span></td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-open="drawer-org-form">编辑</button>
+                    <button class="link-btn danger" type="button" data-confirm="星智制造集团存在下级组织，删除前需先迁移下级节点。确认继续？">删除</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="ACTIVE">
+                <td><span class="mono">ORG-HQ-01</span></td>
+                <td><span class="indent" style="width:20px"></span>集团管理总部</td>
+                <td><span class="tag">部门</span></td>
+                <td><span class="mono">KD-HQ-01</span></td>
+                <td><span class="dim">—</span></td>
+                <td><span class="pill pill-ok">启用</span></td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-open="drawer-org-form">编辑</button>
+                    <button class="link-btn danger" type="button" data-confirm="确认删除组织「集团管理总部」？存在关联用户时不允许删除。">删除</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="ACTIVE">
+                <td><span class="mono">ORG-SZ-01</span></td>
+                <td><span class="indent" style="width:20px"></span>苏州制造一厂</td>
+                <td><span class="tag tag-blue">工厂</span></td>
+                <td><span class="mono">KD-SZ-01</span></td>
+                <td><span class="mono">u9-1001</span></td>
+                <td><span class="pill pill-ok">启用</span></td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-open="drawer-org-form">编辑</button>
+                    <button class="link-btn danger" type="button" data-confirm="确认删除组织「苏州制造一厂」？存在关联用户时不允许删除。">删除</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="ACTIVE">
+                <td><span class="mono">ORG-SZ-02</span></td>
+                <td><span class="indent" style="width:20px"></span>苏州制造二厂</td>
+                <td><span class="tag tag-blue">工厂</span></td>
+                <td><span class="mono">KD-SZ-02</span></td>
+                <td><span class="mono">u9-1002</span></td>
+                <td><span class="pill pill-ok">启用</span></td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-open="drawer-org-form">编辑</button>
+                    <button class="link-btn danger" type="button" data-confirm="确认删除组织「苏州制造二厂」？存在关联用户时不允许删除。">删除</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="ACTIVE">
+                <td><span class="mono">ORG-NJ-01</span></td>
+                <td><span class="indent" style="width:20px"></span>南京制造工厂</td>
+                <td><span class="tag tag-blue">工厂</span></td>
+                <td><span class="mono">KD-NJ-01</span></td>
+                <td><span class="mono">u9-1003</span></td>
+                <td><span class="pill pill-ok">启用</span></td>
+                <td class="actions">
+                  <div class="ops">
+                    <button class="link-btn" type="button" data-open="drawer-org-form">编辑</button>
+                    <button class="link-btn danger" type="button" data-confirm="确认删除组织「南京制造工厂」？存在关联用户时不允许删除。">删除</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <span>共 5 条 · 树形结构不分页</span>
+          <div class="pager-pages">
+            <span class="small dim">缩进表示层级，展开/收起由上级节点控制</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="notice notice-warn" style="margin-top:16px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+        <div>「集团管理总部」的 U9 组织编码为空，来自该组织的单据在 ORG_MAP 转换时会命中 <span class="chip">SYNC_MAPPING_MISS</span> 异常，需补齐后重跑批次。</div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer-org-form" role="dialog" aria-modal="true" aria-labelledby="org-form-title">
+  <div class="drawer-head">
+    <h2 id="org-form-title">新增组织</h2>
+    <button class="icon-btn" type="button" data-close aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <div class="form-grid">
+      <div class="field">
+        <label class="req" for="of-code">组织编码</label>
+        <input class="input" id="of-code" placeholder="如 ORG-SZ-03" />
+        <span class="hint">编码唯一，建议使用 ORG- 前缀 + 城市/序号。</span>
+      </div>
+      <div class="field">
+        <label class="req" for="of-name">组织名称</label>
+        <input class="input" id="of-name" placeholder="如 苏州制造三厂" />
+      </div>
+      <div class="field">
+        <label for="of-type">组织类型</label>
+        <select class="select" id="of-type">
+          <option>工厂</option>
+          <option>部门</option>
+          <option>法人</option>
+          <option>集团</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="of-parent">上级组织</label>
+        <select class="select" id="of-parent">
+          <option>（无，作为根节点）</option>
+          <option>星智制造集团</option>
+          <option>集团管理总部</option>
+        </select>
+      </div>
+      <div class="form-grid two">
+        <div class="field">
+          <label for="of-kd">金蝶组织编码</label>
+          <input class="input" id="of-kd" placeholder="KD-SZ-03" />
+        </div>
+        <div class="field">
+          <label for="of-u9">U9 组织编码</label>
+          <input class="input" id="of-u9" placeholder="u9-1004" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="of-status">状态</label>
+        <select class="select" id="of-status">
+          <option>启用</option>
+          <option>停用</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn" type="button" data-close>取消</button>
+    <button class="btn btn-primary" type="button" data-save="组织已保存（原型演示）">保存</button>
+  </div>
+</aside>
+
+<script type="application/json" id="page-meta">
+{
+  "title": "组织管理",
+  "route": "/orgs",
+  "perms": ["org:view", "org:edit"],
+  "apis": ["GET /orgs", "POST /orgs", "PUT /orgs/{id}", "DELETE /orgs/{id}"],
+  "purpose": "维护集团组织树与双 ERP 组织编码对照，是 ORG_MAP 字段转换与数据范围（按组织过滤）的基础数据。",
+  "interactions": [
+    { "trigger": "输入编码/名称或选择类型", "result": "表格即时过滤，保留树形缩进关系" },
+    { "trigger": "点击「新增组织」", "result": "抽屉内填写编码、名称、类型与上级组织，可同时登记金蝶/U9 编码" },
+    { "trigger": "删除组织", "result": "二次确认；存在下级或关联用户时后端拒绝并提示原因" }
+  ],
+  "states": [
+    "三种组织类型：LEGAL 法人 / FACTORY 工厂 / DEPT 部门。",
+    "编码唯一，重复时提示「组织编码已存在」。",
+    "U9/金蝶编码为空时，对应来源的同步会触发映射缺失异常。"
+  ],
+  "notes": [
+    "树形表格在 React 中建议用受控展开行（expandable rows）实现，缩进宽度 20px/层。",
+    "ERP 编码对照是产品的关键差异化字段，建议在列头加 tooltip 说明用途。"
+  ]
+}
+</script>
+<script type="application/json" id="tabs-seed">["users", "orgs", "connectors"]</script>
+<script src="../assets/proto.js"></script>
+</body>
+</html>

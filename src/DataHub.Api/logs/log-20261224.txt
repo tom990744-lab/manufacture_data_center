@@ -1,0 +1,561 @@
+2026-12-24 14:43:38.798 [INF]  数据库连接正常：Host=127.0.0.1;Port=5432;Database=datahub;Username=postgres;Password=postgres;Timezone=UTC
+2026-12-24 14:43:39.104 [INF]  实体元数据预热完成，共 27 个表实体
+2026-12-24 14:43:39.185 [INF]  数据中心管理平台服务启动完成
+2026-12-24 14:43:39.234 [INF]  User profile is available. Using 'C:\Users\EDY\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-24 14:43:41.373 [INF]  Initialized Scheduler Signaller of type: Quartz.Core.SchedulerSignalerImpl
+2026-12-24 14:43:41.373 [INF]  Quartz Scheduler created
+2026-12-24 14:43:41.373 [INF]  JobFactory set to: Quartz.Simpl.MicrosoftDependencyInjectionJobFactory
+2026-12-24 14:43:41.374 [INF]  RAMJobStore initialized.
+2026-12-24 14:43:41.374 [INF]  Quartz Scheduler 3.13.1.0 - 'DataHub Sync Scheduler' with instanceId 'datahub-scheduler' initialized
+2026-12-24 14:43:41.374 [INF]  Using thread pool 'Quartz.Simpl.DefaultThreadPool', size: 4
+2026-12-24 14:43:41.374 [INF]  Using job store 'Quartz.Simpl.RAMJobStore', supports persistence: False, clustered: False
+2026-12-24 14:43:41.385 [INF]  Adding 0 jobs, 0 triggers.
+2026-12-24 14:43:41.561 [INF]  Quartz 调度刷新完成，注册任务 3 个
+2026-12-24 14:43:41.729 [INF]  Now listening on: http://localhost:5080
+2026-12-24 14:43:41.730 [INF]  Application started. Press Ctrl+C to shut down.
+2026-12-24 14:43:41.730 [INF]  Hosting environment: Development
+2026-12-24 14:43:41.730 [INF]  Content root path: E:\Demo\manufacture_data_center\src\DataHub.Api
+2026-12-24 14:43:41.732 [INF]  Scheduler DataHub Sync Scheduler_$_datahub-scheduler started.
+2026-12-24 14:43:42.366 [INF] a7c3c94d0d05270948c023f2999a2da2 Request starting HTTP/1.1 GET http://localhost:5080/ - null null
+2026-12-24 14:43:42.443 [INF] a7c3c94d0d05270948c023f2999a2da2 Executing endpoint 'Fallback {*path:nonfile}'
+2026-12-24 14:43:42.462 [INF] a7c3c94d0d05270948c023f2999a2da2 Executed endpoint 'Fallback {*path:nonfile}'
+2026-12-24 14:43:42.463 [INF] a7c3c94d0d05270948c023f2999a2da2 HTTP GET / => 200 (56ms)
+2026-12-24 14:43:42.464 [INF] a7c3c94d0d05270948c023f2999a2da2 Request finished HTTP/1.1 GET http://localhost:5080/ - 200 null text/html; charset=utf-8 99.717ms
+2026-12-24 14:45:32.122 [INF]  数据库连接正常：Host=127.0.0.1;Port=5432;Database=datahub;Username=postgres;Password=postgres;Timezone=UTC
+2026-12-24 14:45:32.927 [INF]  实体元数据预热完成，共 27 个表实体
+2026-12-24 14:45:33.174 [INF]  数据中心管理平台服务启动完成
+2026-12-24 14:45:33.265 [INF]  User profile is available. Using 'C:\Users\EDY\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-24 14:45:35.461 [INF]  Initialized Scheduler Signaller of type: Quartz.Core.SchedulerSignalerImpl
+2026-12-24 14:45:35.461 [INF]  Quartz Scheduler created
+2026-12-24 14:45:35.462 [INF]  JobFactory set to: Quartz.Simpl.MicrosoftDependencyInjectionJobFactory
+2026-12-24 14:45:35.463 [INF]  RAMJobStore initialized.
+2026-12-24 14:45:35.464 [INF]  Quartz Scheduler 3.13.1.0 - 'DataHub Sync Scheduler' with instanceId 'datahub-scheduler' initialized
+2026-12-24 14:45:35.464 [INF]  Using thread pool 'Quartz.Simpl.DefaultThreadPool', size: 4
+2026-12-24 14:45:35.465 [INF]  Using job store 'Quartz.Simpl.RAMJobStore', supports persistence: False, clustered: False
+2026-12-24 14:45:35.485 [INF]  Adding 0 jobs, 0 triggers.
+2026-12-24 14:45:35.707 [INF]  Quartz 调度刷新完成，注册任务 3 个
+2026-12-24 14:45:35.866 [INF]  Now listening on: http://localhost:5080
+2026-12-24 14:45:35.868 [INF]  Application started. Press Ctrl+C to shut down.
+2026-12-24 14:45:35.868 [INF]  Hosting environment: Development
+2026-12-24 14:45:35.869 [INF]  Content root path: E:\Demo\manufacture_data_center\src\DataHub.Api
+2026-12-24 14:45:35.881 [INF]  Scheduler DataHub Sync Scheduler_$_datahub-scheduler started.
+2026-12-24 14:45:35.934 [INF] 6db3d618963195a69c264cdf8f7cb707 Request starting HTTP/1.1 GET http://localhost:5080/ - null null
+2026-12-24 14:45:36.025 [INF] 6db3d618963195a69c264cdf8f7cb707 Executing endpoint 'Fallback {*path:nonfile}'
+2026-12-24 14:45:36.056 [INF] 6db3d618963195a69c264cdf8f7cb707 Executed endpoint 'Fallback {*path:nonfile}'
+2026-12-24 14:45:36.058 [INF] 6db3d618963195a69c264cdf8f7cb707 HTTP GET / => 200 (86ms)
+2026-12-24 14:45:36.066 [INF] 6db3d618963195a69c264cdf8f7cb707 Request finished HTTP/1.1 GET http://localhost:5080/ - 200 null text/html; charset=utf-8 132.069ms
+2026-12-24 14:47:43.037 [INF]  数据库连接正常：Host=127.0.0.1;Port=5432;Database=datahub;Username=postgres;Password=postgres;Timezone=UTC
+2026-12-24 14:47:43.702 [INF]  实体元数据预热完成，共 27 个表实体
+2026-12-24 14:47:43.893 [INF]  数据中心管理平台服务启动完成
+2026-12-24 14:47:44.041 [INF]  User profile is available. Using 'C:\Users\EDY\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-24 14:47:46.265 [INF]  Initialized Scheduler Signaller of type: Quartz.Core.SchedulerSignalerImpl
+2026-12-24 14:47:46.266 [INF]  Quartz Scheduler created
+2026-12-24 14:47:46.266 [INF]  JobFactory set to: Quartz.Simpl.MicrosoftDependencyInjectionJobFactory
+2026-12-24 14:47:46.266 [INF]  RAMJobStore initialized.
+2026-12-24 14:47:46.267 [INF]  Quartz Scheduler 3.13.1.0 - 'DataHub Sync Scheduler' with instanceId 'datahub-scheduler' initialized
+2026-12-24 14:47:46.267 [INF]  Using thread pool 'Quartz.Simpl.DefaultThreadPool', size: 4
+2026-12-24 14:47:46.268 [INF]  Using job store 'Quartz.Simpl.RAMJobStore', supports persistence: False, clustered: False
+2026-12-24 14:47:46.278 [INF]  Adding 0 jobs, 0 triggers.
+2026-12-24 14:47:46.453 [INF]  Quartz 调度刷新完成，注册任务 3 个
+2026-12-24 14:47:46.591 [INF]  Now listening on: http://localhost:5080
+2026-12-24 14:47:46.593 [INF]  Application started. Press Ctrl+C to shut down.
+2026-12-24 14:47:46.593 [INF]  Hosting environment: Development
+2026-12-24 14:47:46.594 [INF]  Content root path: E:\Demo\manufacture_data_center\src\DataHub.Api
+2026-12-24 14:47:46.602 [INF]  Scheduler DataHub Sync Scheduler_$_datahub-scheduler started.
+2026-12-24 14:47:47.350 [INF] 970eb4edfaa6155568ec7c8e94ea4fc0 Request starting HTTP/1.1 GET http://localhost:5080/ - null null
+2026-12-24 14:47:47.490 [INF] 970eb4edfaa6155568ec7c8e94ea4fc0 Executing endpoint 'Fallback {*path:nonfile}'
+2026-12-24 14:47:47.524 [INF] 970eb4edfaa6155568ec7c8e94ea4fc0 Executed endpoint 'Fallback {*path:nonfile}'
+2026-12-24 14:47:47.525 [INF] 970eb4edfaa6155568ec7c8e94ea4fc0 HTTP GET / => 200 (101ms)
+2026-12-24 14:47:47.527 [INF] 970eb4edfaa6155568ec7c8e94ea4fc0 Request finished HTTP/1.1 GET http://localhost:5080/ - 200 null text/html; charset=utf-8 178.7576ms
+2026-12-24 14:51:41.467 [INF]  数据库连接正常：Host=127.0.0.1;Port=5432;Database=datahub;Username=postgres;Password=postgres;Timezone=UTC
+2026-12-24 14:51:42.125 [INF]  实体元数据预热完成，共 27 个表实体
+2026-12-24 14:51:42.298 [INF]  数据中心管理平台服务启动完成
+2026-12-24 14:51:42.411 [INF]  User profile is available. Using 'C:\Users\EDY\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-24 14:51:44.763 [INF]  Initialized Scheduler Signaller of type: Quartz.Core.SchedulerSignalerImpl
+2026-12-24 14:51:44.764 [INF]  Quartz Scheduler created
+2026-12-24 14:51:44.767 [INF]  JobFactory set to: Quartz.Simpl.MicrosoftDependencyInjectionJobFactory
+2026-12-24 14:51:44.768 [INF]  RAMJobStore initialized.
+2026-12-24 14:51:44.770 [INF]  Quartz Scheduler 3.13.1.0 - 'DataHub Sync Scheduler' with instanceId 'datahub-scheduler' initialized
+2026-12-24 14:51:44.770 [INF]  Using thread pool 'Quartz.Simpl.DefaultThreadPool', size: 4
+2026-12-24 14:51:44.771 [INF]  Using job store 'Quartz.Simpl.RAMJobStore', supports persistence: False, clustered: False
+2026-12-24 14:51:44.801 [INF]  Adding 0 jobs, 0 triggers.
+2026-12-24 14:51:45.017 [INF]  Quartz 调度刷新完成，注册任务 3 个
+2026-12-24 14:51:45.175 [INF]  Now listening on: http://localhost:5080
+2026-12-24 14:51:45.177 [INF]  Application started. Press Ctrl+C to shut down.
+2026-12-24 14:51:45.178 [INF]  Hosting environment: Development
+2026-12-24 14:51:45.178 [INF]  Content root path: E:\Demo\manufacture_data_center\src\DataHub.Api
+2026-12-24 14:51:45.186 [INF]  Scheduler DataHub Sync Scheduler_$_datahub-scheduler started.
+2026-12-24 14:51:45.527 [INF] b8c15f7642675d361e798f50fa47e91b Request starting HTTP/1.1 GET http://localhost:5080/ - null null
+2026-12-24 14:51:45.617 [INF] b8c15f7642675d361e798f50fa47e91b Executing endpoint 'Fallback {*path:nonfile}'
+2026-12-24 14:51:45.638 [INF] b8c15f7642675d361e798f50fa47e91b Executed endpoint 'Fallback {*path:nonfile}'
+2026-12-24 14:51:45.639 [INF] b8c15f7642675d361e798f50fa47e91b HTTP GET / => 200 (63ms)
+2026-12-24 14:51:45.641 [INF] b8c15f7642675d361e798f50fa47e91b Request finished HTTP/1.1 GET http://localhost:5080/ - 200 null text/html; charset=utf-8 116.0268ms
+2026-12-24 14:52:48.860 [INF]  数据库连接正常：Host=127.0.0.1;Port=5432;Database=datahub;Username=postgres;Password=postgres;Timezone=UTC
+2026-12-24 14:52:49.509 [INF]  实体元数据预热完成，共 27 个表实体
+2026-12-24 14:52:49.771 [INF]  数据中心管理平台服务启动完成
+2026-12-24 14:52:49.919 [INF]  User profile is available. Using 'C:\Users\EDY\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-24 14:52:52.264 [INF]  Initialized Scheduler Signaller of type: Quartz.Core.SchedulerSignalerImpl
+2026-12-24 14:52:52.265 [INF]  Quartz Scheduler created
+2026-12-24 14:52:52.266 [INF]  JobFactory set to: Quartz.Simpl.MicrosoftDependencyInjectionJobFactory
+2026-12-24 14:52:52.266 [INF]  RAMJobStore initialized.
+2026-12-24 14:52:52.267 [INF]  Quartz Scheduler 3.13.1.0 - 'DataHub Sync Scheduler' with instanceId 'datahub-scheduler' initialized
+2026-12-24 14:52:52.268 [INF]  Using thread pool 'Quartz.Simpl.DefaultThreadPool', size: 4
+2026-12-24 14:52:52.268 [INF]  Using job store 'Quartz.Simpl.RAMJobStore', supports persistence: False, clustered: False
+2026-12-24 14:52:52.284 [INF]  Adding 0 jobs, 0 triggers.
+2026-12-24 14:52:52.577 [INF]  Quartz 调度刷新完成，注册任务 3 个
+2026-12-24 14:52:52.826 [INF]  Now listening on: http://localhost:5080
+2026-12-24 14:52:52.827 [INF]  Application started. Press Ctrl+C to shut down.
+2026-12-24 14:52:52.828 [INF]  Hosting environment: Development
+2026-12-24 14:52:52.828 [INF]  Content root path: E:\Demo\manufacture_data_center\src\DataHub.Api
+2026-12-24 14:52:52.836 [INF]  Scheduler DataHub Sync Scheduler_$_datahub-scheduler started.
+2026-12-24 14:52:53.010 [INF] f4ade71081bd188b59eee0fb7842f607 Request starting HTTP/1.1 GET http://localhost:5080/ - null null
+2026-12-24 14:52:53.158 [INF] f4ade71081bd188b59eee0fb7842f607 Executing endpoint 'Fallback {*path:nonfile}'
+2026-12-24 14:52:53.199 [INF] f4ade71081bd188b59eee0fb7842f607 Executed endpoint 'Fallback {*path:nonfile}'
+2026-12-24 14:52:53.202 [INF] f4ade71081bd188b59eee0fb7842f607 HTTP GET / => 200 (113ms)
+2026-12-24 14:52:53.209 [INF] f4ade71081bd188b59eee0fb7842f607 Request finished HTTP/1.1 GET http://localhost:5080/ - 200 null text/html; charset=utf-8 201.7283ms
+2026-12-24 14:55:55.925 [INF]  数据库连接正常：Host=127.0.0.1;Port=5432;Database=datahub;Username=postgres;Password=postgres;Timezone=UTC
+2026-12-24 14:55:56.539 [INF]  实体元数据预热完成，共 27 个表实体
+2026-12-24 14:55:56.721 [INF]  数据中心管理平台服务启动完成
+2026-12-24 14:55:56.815 [INF]  User profile is available. Using 'C:\Users\EDY\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-24 14:55:59.060 [INF]  Initialized Scheduler Signaller of type: Quartz.Core.SchedulerSignalerImpl
+2026-12-24 14:55:59.061 [INF]  Quartz Scheduler created
+2026-12-24 14:55:59.061 [INF]  JobFactory set to: Quartz.Simpl.MicrosoftDependencyInjectionJobFactory
+2026-12-24 14:55:59.062 [INF]  RAMJobStore initialized.
+2026-12-24 14:55:59.062 [INF]  Quartz Scheduler 3.13.1.0 - 'DataHub Sync Scheduler' with instanceId 'datahub-scheduler' initialized
+2026-12-24 14:55:59.063 [INF]  Using thread pool 'Quartz.Simpl.DefaultThreadPool', size: 4
+2026-12-24 14:55:59.063 [INF]  Using job store 'Quartz.Simpl.RAMJobStore', supports persistence: False, clustered: False
+2026-12-24 14:55:59.078 [INF]  Adding 0 jobs, 0 triggers.
+2026-12-24 14:55:59.273 [INF]  Quartz 调度刷新完成，注册任务 3 个
+2026-12-24 14:55:59.386 [INF]  Now listening on: http://localhost:5080
+2026-12-24 14:55:59.387 [INF]  Application started. Press Ctrl+C to shut down.
+2026-12-24 14:55:59.387 [INF]  Hosting environment: Development
+2026-12-24 14:55:59.387 [INF]  Content root path: E:\Demo\manufacture_data_center\src\DataHub.Api
+2026-12-24 14:55:59.390 [INF]  Scheduler DataHub Sync Scheduler_$_datahub-scheduler started.
+2026-12-24 14:56:00.266 [INF] ce277efbf03064bdc3bf1f01510c21d3 Request starting HTTP/1.1 GET http://localhost:5080/ - null null
+2026-12-24 14:56:00.354 [INF] ce277efbf03064bdc3bf1f01510c21d3 Executing endpoint 'Fallback {*path:nonfile}'
+2026-12-24 14:56:00.374 [INF] ce277efbf03064bdc3bf1f01510c21d3 Executed endpoint 'Fallback {*path:nonfile}'
+2026-12-24 14:56:00.376 [INF] ce277efbf03064bdc3bf1f01510c21d3 HTTP GET / => 200 (60ms)
+2026-12-24 14:56:00.378 [INF] ce277efbf03064bdc3bf1f01510c21d3 Request finished HTTP/1.1 GET http://localhost:5080/ - 200 null text/html; charset=utf-8 113.704ms
+2026-12-24 14:59:53.029 [INF]  数据库连接正常：Host=127.0.0.1;Port=5432;Database=datahub;Username=postgres;Password=postgres;Timezone=UTC
+2026-12-24 14:59:53.070 [INF]  实体元数据预热完成，共 27 个表实体
+2026-12-24 14:59:53.111 [INF]  数据中心管理平台服务启动完成
+2026-12-24 14:59:53.125 [INF]  User profile is available. Using 'C:\Users\EDY\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-24 14:59:55.217 [INF]  Initialized Scheduler Signaller of type: Quartz.Core.SchedulerSignalerImpl
+2026-12-24 14:59:55.217 [INF]  Quartz Scheduler created
+2026-12-24 14:59:55.217 [INF]  JobFactory set to: Quartz.Simpl.MicrosoftDependencyInjectionJobFactory
+2026-12-24 14:59:55.218 [INF]  RAMJobStore initialized.
+2026-12-24 14:59:55.218 [INF]  Quartz Scheduler 3.13.1.0 - 'DataHub Sync Scheduler' with instanceId 'datahub-scheduler' initialized
+2026-12-24 14:59:55.218 [INF]  Using thread pool 'Quartz.Simpl.DefaultThreadPool', size: 4
+2026-12-24 14:59:55.218 [INF]  Using job store 'Quartz.Simpl.RAMJobStore', supports persistence: False, clustered: False
+2026-12-24 14:59:55.223 [INF]  Adding 0 jobs, 0 triggers.
+2026-12-24 14:59:55.310 [INF]  Quartz 调度刷新完成，注册任务 3 个
+2026-12-24 14:59:55.340 [INF]  Now listening on: http://localhost:5080
+2026-12-24 14:59:55.340 [INF]  Application started. Press Ctrl+C to shut down.
+2026-12-24 14:59:55.340 [INF]  Hosting environment: Development
+2026-12-24 14:59:55.340 [INF]  Content root path: E:\Demo\manufacture_data_center\src\DataHub.Api
+2026-12-24 14:59:55.342 [INF]  Scheduler DataHub Sync Scheduler_$_datahub-scheduler started.
+2026-12-24 14:59:55.382 [INF] 36b2cbf54a260105a9e55802768c00b8 Request starting HTTP/1.1 GET http://localhost:5080/ - null null
+2026-12-24 14:59:55.414 [INF] 36b2cbf54a260105a9e55802768c00b8 Executing endpoint 'Fallback {*path:nonfile}'
+2026-12-24 14:59:55.421 [INF] 36b2cbf54a260105a9e55802768c00b8 Executed endpoint 'Fallback {*path:nonfile}'
+2026-12-24 14:59:55.421 [INF] 36b2cbf54a260105a9e55802768c00b8 HTTP GET / => 200 (21ms)
+2026-12-24 14:59:55.423 [INF] 36b2cbf54a260105a9e55802768c00b8 Request finished HTTP/1.1 GET http://localhost:5080/ - 200 null text/html; charset=utf-8 41.3288ms
+2026-12-24 14:59:55.635 [INF] 8e43ad603df16c50bd528bbf322e02d7 Request starting HTTP/1.1 GET http://localhost:5080/ - null null
+2026-12-24 14:59:55.637 [INF] 8e43ad603df16c50bd528bbf322e02d7 Executing endpoint 'Fallback {*path:nonfile}'
+2026-12-24 14:59:55.638 [INF] 8e43ad603df16c50bd528bbf322e02d7 Executed endpoint 'Fallback {*path:nonfile}'
+2026-12-24 14:59:55.638 [INF] 8e43ad603df16c50bd528bbf322e02d7 HTTP GET / => 200 (3ms)
+2026-12-24 14:59:55.638 [INF] 8e43ad603df16c50bd528bbf322e02d7 Request finished HTTP/1.1 GET http://localhost:5080/ - 200 null text/html; charset=utf-8 3.736ms
+2026-12-24 14:59:55.696 [INF] 0656b24a2acfa9d47cc28290ca17665a Request starting HTTP/1.1 GET http://localhost:5080/styles.css - null null
+2026-12-24 14:59:55.696 [INF] 38de7ec015b31d7db4957c5f1d1c27cb Request starting HTTP/1.1 GET http://localhost:5080/vendor/vue.global.prod.js - null null
+2026-12-24 14:59:55.696 [INF] b5d3039d47ac45ee99d72a5ca87c8eca Request starting HTTP/1.1 GET http://localhost:5080/vendor/dayjs.min.js - null null
+2026-12-24 14:59:55.700 [INF] 3877154dc3e644ae7f343270dc99627b Request starting HTTP/1.1 GET http://localhost:5080/vendor/dayjs-zh-cn.js - null null
+2026-12-24 14:59:55.700 [INF] 5dd18c39dcf4e01d595a1de7fed3d8e9 Request starting HTTP/1.1 GET http://localhost:5080/vendor/antd.min.js - null null
+2026-12-24 14:59:55.703 [INF] 43d27076d681100a588829fdfb76b9a0 Request starting HTTP/1.1 GET http://localhost:5080/vendor/dayjs.plugins.js - null null
+2026-12-24 14:59:55.714 [INF] 43d27076d681100a588829fdfb76b9a0 Sending file. Request path: '/vendor/dayjs.plugins.js'. Physical path: 'E:\Demo\manufacture_data_center\src\DataHub.Api\wwwroot\vendor\dayjs.plugins.js'
+2026-12-24 14:59:55.715 [INF] b5d3039d47ac45ee99d72a5ca87c8eca Sending file. Request path: '/vendor/dayjs.min.js'. Physical path: 'E:\Demo\manufacture_data_center\src\DataHub.Api\wwwroot\vendor\dayjs.min.js'
+2026-12-24 14:59:55.714 [INF] 0656b24a2acfa9d47cc28290ca17665a Sending file. Request path: '/styles.css'. Physical path: 'E:\Demo\manufacture_data_center\src\DataHub.Api\wwwroot\styles.css'
+2026-12-24 14:59:55.715 [INF] 3877154dc3e644ae7f343270dc99627b Sending file. Request path: '/vendor/dayjs-zh-cn.js'. Physical path: 'E:\Demo\manufacture_data_center\src\DataHub.Api\wwwroot\vendor\dayjs-zh-cn.js'
+2026-12-24 14:59:55.715 [INF] 43d27076d681100a588829fdfb76b9a0 HTTP GET /vendor/dayjs.plugins.js => 200 (11ms)
+2026-12-24 14:59:55.715 [INF] 0656b24a2acfa9d47cc28290ca17665a HTTP GET /styles.css => 200 (16ms)
+2026-12-24 14:59:55.715 [INF] 3877154dc3e644ae7f343270dc99627b HTTP GET /vendor/dayjs-zh-cn.js => 200 (14ms)
+2026-12-24 14:59:55.715 [INF] b5d3039d47ac45ee99d72a5ca87c8eca HTTP GET /vendor/dayjs.min.js => 200 (16ms)
+2026-12-24 14:59:55.715 [INF] 43d27076d681100a588829fdfb76b9a0 Request finished HTTP/1.1 GET http://localhost:5080/vendor/dayjs.plugins.js - 200 9793 text/javascript 12.5991ms
+2026-12-24 14:59:55.715 [INF] 3877154dc3e644ae7f343270dc99627b Request finished HTTP/1.1 GET http://localhost:5080/vendor/dayjs-zh-cn.js - 200 1463 text/javascript 15.125ms
+2026-12-24 14:59:55.715 [INF] 38de7ec015b31d7db4957c5f1d1c27cb Sending file. Request path: '/vendor/vue.global.prod.js'. Physical path: 'E:\Demo\manufacture_data_center\src\DataHub.Api\wwwroot\vendor\vue.global.prod.js'
+2026-12-24 14:59:55.715 [INF] 0656b24a2acfa9d47cc28290ca17665a Request finished HTTP/1.1 GET http://localhost:5080/styles.css - 200 5872 text/css 19.5155ms
+2026-12-24 14:59:55.715 [INF] b5d3039d47ac45ee99d72a5ca87c8eca Request finished HTTP/1.1 GET http://localhost:5080/vendor/dayjs.min.js - 200 7160 text/javascript 19.0071ms
+2026-12-24 14:59:55.715 [INF] 794f838f51b04d68370e48bc299abf2a Request starting HTTP/1.1 GET http://localhost:5080/app.js - null null
+2026-12-24 14:59:55.715 [INF] 38de7ec015b31d7db4957c5f1d1c27cb HTTP GET /vendor/vue.global.prod.js => 200 (17ms)
+2026-12-24 14:59:55.716 [INF] 38de7ec015b31d7db4957c5f1d1c27cb Request finished HTTP/1.1 GET http://localhost:5080/vendor/vue.global.prod.js - 200 157924 text/javascript 20.1473ms
+2026-12-24 14:59:55.718 [INF] 794f838f51b04d68370e48bc299abf2a Sending file. Request path: '/app.js'. Physical path: 'E:\Demo\manufacture_data_center\src\DataHub.Api\wwwroot\app.js'
+2026-12-24 14:59:55.718 [INF] 794f838f51b04d68370e48bc299abf2a HTTP GET /app.js => 200 (2ms)
+2026-12-24 14:59:55.718 [INF] 794f838f51b04d68370e48bc299abf2a Request finished HTTP/1.1 GET http://localhost:5080/app.js - 200 94171 text/javascript 2.7929ms
+2026-12-24 14:59:55.761 [INF] 5dd18c39dcf4e01d595a1de7fed3d8e9 Sending file. Request path: '/vendor/antd.min.js'. Physical path: 'E:\Demo\manufacture_data_center\src\DataHub.Api\wwwroot\vendor\antd.min.js'
+2026-12-24 14:59:55.761 [INF] 5dd18c39dcf4e01d595a1de7fed3d8e9 HTTP GET /vendor/antd.min.js => 200 (60ms)
+2026-12-24 14:59:55.761 [INF] 5dd18c39dcf4e01d595a1de7fed3d8e9 Request finished HTTP/1.1 GET http://localhost:5080/vendor/antd.min.js - 200 1523067 text/javascript 61.0762ms
+2026-12-24 14:59:55.990 [INF] 26465cec76fadbd54d9b28352095e890 Request starting HTTP/1.1 GET http://localhost:5080/api/v1/auth/captcha - null null
+2026-12-24 14:59:55.994 [INF] 26465cec76fadbd54d9b28352095e890 Executing endpoint 'DataHub.Api.Modules.AuthController.Captcha (DataHub.Api)'
+2026-12-24 14:59:56.008 [INF] 2a7c759ab5003c0ad62eb32100c5b97c Request starting HTTP/1.1 GET http://localhost:5080/favicon.ico - null null
+2026-12-24 14:59:56.010 [INF] 2a7c759ab5003c0ad62eb32100c5b97c HTTP GET /favicon.ico => 404 (0ms)
+2026-12-24 14:59:56.010 [INF] 2a7c759ab5003c0ad62eb32100c5b97c Request finished HTTP/1.1 GET http://localhost:5080/favicon.ico - 404 0 null 1.5513ms
+2026-12-24 14:59:56.010 [INF] 2a7c759ab5003c0ad62eb32100c5b97c Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5080/favicon.ico, Response status code: 404
+2026-12-24 14:59:56.018 [INF] 26465cec76fadbd54d9b28352095e890 Route matched with {action = "Captcha", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.ActionResult Captcha() on controller DataHub.Api.Modules.AuthController (DataHub.Api).
+2026-12-24 14:59:56.091 [INF] 26465cec76fadbd54d9b28352095e890 Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-24 14:59:56.133 [INF] 26465cec76fadbd54d9b28352095e890 Executed action DataHub.Api.Modules.AuthController.Captcha (DataHub.Api) in 110.2524ms
+2026-12-24 14:59:56.133 [INF] 26465cec76fadbd54d9b28352095e890 Executed endpoint 'DataHub.Api.Modules.AuthController.Captcha (DataHub.Api)'
+2026-12-24 14:59:56.133 [INF] 26465cec76fadbd54d9b28352095e890 HTTP GET /api/v1/auth/captcha => 200 (141ms)
+2026-12-24 14:59:56.134 [INF] 26465cec76fadbd54d9b28352095e890 Request finished HTTP/1.1 GET http://localhost:5080/api/v1/auth/captcha - 200 null application/json; charset=utf-8 143.724ms
+2026-12-24 15:00:00.360 [INF]  定时任务已触发 8 B20261224001
+2026-12-24 15:00:00.394 [WRN]  凭证引用 ENV:U9_APP_SECRET 未在环境变量中配置，演示环境使用内置模拟密钥
+2026-12-24 15:00:00.418 [INF]  定时任务已触发 1 B20261224002
+2026-12-24 15:00:00.423 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/u9/oauth/login
+2026-12-24 15:00:00.425 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/u9/oauth/login
+2026-12-24 15:00:00.498 [INF] 0a892aeb92b50ce7da3a5bf606f09313 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/oauth/login - application/json; charset=utf-8 null
+2026-12-24 15:00:00.499 [INF] 0a892aeb92b50ce7da3a5bf606f09313 Executing endpoint 'HTTP: POST /mock-erp/u9/oauth/login'
+2026-12-24 15:00:00.506 [INF]  业财对账预计算完成：3 条
+2026-12-24 15:00:00.507 [INF] 0a892aeb92b50ce7da3a5bf606f09313 Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-24 15:00:00.512 [INF] 0a892aeb92b50ce7da3a5bf606f09313 Executed endpoint 'HTTP: POST /mock-erp/u9/oauth/login'
+2026-12-24 15:00:00.512 [INF] 0a892aeb92b50ce7da3a5bf606f09313 HTTP POST /mock-erp/u9/oauth/login => 200 (13ms)
+2026-12-24 15:00:00.512 [INF] 0a892aeb92b50ce7da3a5bf606f09313 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/oauth/login - 200 null application/json; charset=utf-8 14.1272ms
+2026-12-24 15:00:00.521 [INF]  Received HTTP response headers after 91.5521ms - 200
+2026-12-24 15:00:00.523 [INF]  End processing HTTP request after 102.821ms - 200
+2026-12-24 15:00:00.554 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:00:00.554 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:00:00.558 [INF]  Sync batch completed B20261224002 dws_reconcile_hourly ok=3 fail=0 status=SUCCESS elapsed=208ms
+2026-12-24 15:00:00.558 [INF] 2bd9a7cd0c9f35d398bd05887838a443 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+2026-12-24 15:00:00.561 [INF] 2bd9a7cd0c9f35d398bd05887838a443 Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:00:00.584 [INF] 2bd9a7cd0c9f35d398bd05887838a443 Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-24 15:00:00.587 [INF] 2bd9a7cd0c9f35d398bd05887838a443 Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:00:00.587 [INF] 2bd9a7cd0c9f35d398bd05887838a443 HTTP POST /mock-erp/u9/bill/query => 200 (25ms)
+2026-12-24 15:00:00.587 [INF]  Received HTTP response headers after 32.751ms - 200
+2026-12-24 15:00:00.587 [INF]  End processing HTTP request after 33.5971ms - 200
+2026-12-24 15:00:00.587 [INF] 2bd9a7cd0c9f35d398bd05887838a443 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 29.2287ms
+2026-12-24 15:00:00.596 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:00:00.596 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:00:00.598 [INF] 94a670f66ed262f55c63e87e9fb58160 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 150
+2026-12-24 15:00:00.602 [INF] 94a670f66ed262f55c63e87e9fb58160 Executing endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:00:00.609 [INF] 94a670f66ed262f55c63e87e9fb58160 Writing value of type '<>f__AnonymousType11`3' as Json.
+2026-12-24 15:00:00.611 [INF] 94a670f66ed262f55c63e87e9fb58160 Executed endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:00:00.612 [INF] 94a670f66ed262f55c63e87e9fb58160 HTTP POST /mock-erp/callback => 200 (13ms)
+2026-12-24 15:00:00.612 [INF]  Received HTTP response headers after 15.0948ms - 200
+2026-12-24 15:00:00.612 [INF] 94a670f66ed262f55c63e87e9fb58160 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 14.208ms
+2026-12-24 15:00:00.612 [INF]  End processing HTTP request after 16.0104ms - 200
+2026-12-24 15:00:00.745 [INF]  Sync batch completed B20261224001 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=439ms
+2026-12-24 15:00:00.753 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:00:00.753 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:00:00.755 [INF] 9023a847a4ad5fb7ababeecb687a0e3b Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+2026-12-24 15:00:00.756 [INF] 9023a847a4ad5fb7ababeecb687a0e3b Executing endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:00:00.756 [INF] 9023a847a4ad5fb7ababeecb687a0e3b Writing value of type '<>f__AnonymousType11`3' as Json.
+2026-12-24 15:00:00.756 [INF] 9023a847a4ad5fb7ababeecb687a0e3b Executed endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:00:00.757 [INF] 9023a847a4ad5fb7ababeecb687a0e3b HTTP POST /mock-erp/callback => 200 (1ms)
+2026-12-24 15:00:00.757 [INF]  Received HTTP response headers after 2.9718ms - 200
+2026-12-24 15:00:00.757 [INF] 9023a847a4ad5fb7ababeecb687a0e3b Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 2.4999ms
+2026-12-24 15:00:00.757 [INF]  End processing HTTP request after 3.972ms - 200
+2026-12-24 15:00:01.466 [INF] f0dd6aebe11312e9fb43de6060866c7e Request starting HTTP/1.1 POST http://localhost:5080/api/v1/auth/login - application/json 109
+2026-12-24 15:00:01.471 [INF] f0dd6aebe11312e9fb43de6060866c7e Executing endpoint 'DataHub.Api.Modules.AuthController.Login (DataHub.Api)'
+2026-12-24 15:00:01.492 [INF] f0dd6aebe11312e9fb43de6060866c7e Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] Login(DataHub.Api.Modules.LoginRequest) on controller DataHub.Api.Modules.AuthController (DataHub.Api).
+2026-12-24 15:00:01.826 [INF] f0dd6aebe11312e9fb43de6060866c7e Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-24 15:00:01.842 [INF] f0dd6aebe11312e9fb43de6060866c7e Executed action DataHub.Api.Modules.AuthController.Login (DataHub.Api) in 349.8957ms
+2026-12-24 15:00:01.843 [INF] f0dd6aebe11312e9fb43de6060866c7e Executed endpoint 'DataHub.Api.Modules.AuthController.Login (DataHub.Api)'
+2026-12-24 15:00:01.843 [INF] f0dd6aebe11312e9fb43de6060866c7e HTTP POST /api/v1/auth/login => 200 (371ms)
+2026-12-24 15:00:01.843 [INF] f0dd6aebe11312e9fb43de6060866c7e Request finished HTTP/1.1 POST http://localhost:5080/api/v1/auth/login - 200 null application/json; charset=utf-8 376.9734ms
+2026-12-24 15:00:01.855 [INF] d97652c910ba3e56650474b7384df7bb Request starting HTTP/1.1 GET http://localhost:5080/api/v1/users?pageIndex=1&pageSize=20 - null null
+2026-12-24 15:00:01.914 [INF] d97652c910ba3e56650474b7384df7bb Executing endpoint 'DataHub.Api.Modules.UsersController.List (DataHub.Api)'
+2026-12-24 15:00:01.926 [INF] d97652c910ba3e56650474b7384df7bb Route matched with {action = "List", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] List(System.String, System.String, System.Nullable`1[System.Int64], System.Nullable`1[System.Int64], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32]) on controller DataHub.Api.Modules.UsersController (DataHub.Api).
+2026-12-24 15:00:01.992 [INF] d97652c910ba3e56650474b7384df7bb Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-24 15:00:02.015 [INF] d97652c910ba3e56650474b7384df7bb Executed action DataHub.Api.Modules.UsersController.List (DataHub.Api) in 88.5356ms
+2026-12-24 15:00:02.016 [INF] d97652c910ba3e56650474b7384df7bb Executed endpoint 'DataHub.Api.Modules.UsersController.List (DataHub.Api)'
+2026-12-24 15:00:02.016 [INF] d97652c910ba3e56650474b7384df7bb HTTP GET /api/v1/users => 200 (161ms)
+2026-12-24 15:00:02.016 [INF] d97652c910ba3e56650474b7384df7bb Request finished HTTP/1.1 GET http://localhost:5080/api/v1/users?pageIndex=1&pageSize=20 - 200 null application/json; charset=utf-8 161.835ms
+2026-12-24 15:00:20.325 [INF] eada76772ddf268af7ac63bd0f4f5baf Request starting HTTP/1.1 GET http://localhost:5080/api/v1/connectors?pageIndex=1&pageSize=20 - null null
+2026-12-24 15:00:20.326 [INF] eada76772ddf268af7ac63bd0f4f5baf Executing endpoint 'DataHub.Api.Modules.ConnectorsController.List (DataHub.Api)'
+2026-12-24 15:00:20.333 [INF] eada76772ddf268af7ac63bd0f4f5baf Route matched with {action = "List", controller = "Connectors"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] List(System.String, System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Int32]) on controller DataHub.Api.Modules.ConnectorsController (DataHub.Api).
+2026-12-24 15:00:20.423 [INF] eada76772ddf268af7ac63bd0f4f5baf Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-24 15:00:20.432 [INF] eada76772ddf268af7ac63bd0f4f5baf Executed action DataHub.Api.Modules.ConnectorsController.List (DataHub.Api) in 98.515ms
+2026-12-24 15:00:20.432 [INF] eada76772ddf268af7ac63bd0f4f5baf Executed endpoint 'DataHub.Api.Modules.ConnectorsController.List (DataHub.Api)'
+2026-12-24 15:00:20.432 [INF] eada76772ddf268af7ac63bd0f4f5baf HTTP GET /api/v1/connectors => 200 (106ms)
+2026-12-24 15:00:20.433 [INF] eada76772ddf268af7ac63bd0f4f5baf Request finished HTTP/1.1 GET http://localhost:5080/api/v1/connectors?pageIndex=1&pageSize=20 - 200 null application/json; charset=utf-8 107.4438ms
+2026-12-24 15:00:21.780 [INF] 3c1969e68dc77caddce62c402e368ded Request starting HTTP/1.1 GET http://localhost:5080/api/v1/connectors?pageIndex=1&pageSize=20 - null null
+2026-12-24 15:00:21.781 [INF] 3c1969e68dc77caddce62c402e368ded Executing endpoint 'DataHub.Api.Modules.ConnectorsController.List (DataHub.Api)'
+2026-12-24 15:00:21.781 [INF] 3c1969e68dc77caddce62c402e368ded Route matched with {action = "List", controller = "Connectors"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] List(System.String, System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Int32]) on controller DataHub.Api.Modules.ConnectorsController (DataHub.Api).
+2026-12-24 15:00:21.788 [INF] 3c1969e68dc77caddce62c402e368ded Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-24 15:00:21.789 [INF] 3c1969e68dc77caddce62c402e368ded Executed action DataHub.Api.Modules.ConnectorsController.List (DataHub.Api) in 7.8785ms
+2026-12-24 15:00:21.789 [INF] 3c1969e68dc77caddce62c402e368ded Executed endpoint 'DataHub.Api.Modules.ConnectorsController.List (DataHub.Api)'
+2026-12-24 15:00:21.789 [INF] 3c1969e68dc77caddce62c402e368ded HTTP GET /api/v1/connectors => 200 (9ms)
+2026-12-24 15:00:21.789 [INF] 3c1969e68dc77caddce62c402e368ded Request finished HTTP/1.1 GET http://localhost:5080/api/v1/connectors?pageIndex=1&pageSize=20 - 200 null application/json; charset=utf-8 9.6845ms
+2026-12-24 15:00:23.491 [INF] a46a6fb9483ce5ae2c6a422d874eeca0 Request starting HTTP/1.1 GET http://localhost:5080/api/v1/orgs - null null
+2026-12-24 15:00:23.493 [INF] a46a6fb9483ce5ae2c6a422d874eeca0 Executing endpoint 'DataHub.Api.Modules.OrgsController.Tree (DataHub.Api)'
+2026-12-24 15:00:23.499 [INF] a46a6fb9483ce5ae2c6a422d874eeca0 Route matched with {action = "Tree", controller = "Orgs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] Tree() on controller DataHub.Api.Modules.OrgsController (DataHub.Api).
+2026-12-24 15:00:23.508 [INF] a46a6fb9483ce5ae2c6a422d874eeca0 Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-24 15:00:23.521 [INF] a46a6fb9483ce5ae2c6a422d874eeca0 Executed action DataHub.Api.Modules.OrgsController.Tree (DataHub.Api) in 21.5357ms
+2026-12-24 15:00:23.521 [INF] a46a6fb9483ce5ae2c6a422d874eeca0 Executed endpoint 'DataHub.Api.Modules.OrgsController.Tree (DataHub.Api)'
+2026-12-24 15:00:23.521 [INF] a46a6fb9483ce5ae2c6a422d874eeca0 HTTP GET /api/v1/orgs => 200 (29ms)
+2026-12-24 15:00:23.521 [INF] a46a6fb9483ce5ae2c6a422d874eeca0 Request finished HTTP/1.1 GET http://localhost:5080/api/v1/orgs - 200 null application/json; charset=utf-8 30.0615ms
+2026-12-24 15:00:28.211 [INF] 7621947cd22795631a0cda6dbca56ab5 Request starting HTTP/1.1 GET http://localhost:5080/api/v1/field-mappings?pageIndex=1&pageSize=20 - null null
+2026-12-24 15:00:28.212 [INF] 7621947cd22795631a0cda6dbca56ab5 Executing endpoint 'DataHub.Api.Modules.FieldMappingsController.List (DataHub.Api)'
+2026-12-24 15:00:28.221 [INF] 7621947cd22795631a0cda6dbca56ab5 Route matched with {action = "List", controller = "FieldMappings"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] List(System.String, System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Boolean], System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Int32]) on controller DataHub.Api.Modules.FieldMappingsController (DataHub.Api).
+2026-12-24 15:00:28.245 [INF] 7621947cd22795631a0cda6dbca56ab5 Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-24 15:00:28.257 [INF] 7621947cd22795631a0cda6dbca56ab5 Executed action DataHub.Api.Modules.FieldMappingsController.List (DataHub.Api) in 35.3383ms
+2026-12-24 15:00:28.257 [INF] 7621947cd22795631a0cda6dbca56ab5 Executed endpoint 'DataHub.Api.Modules.FieldMappingsController.List (DataHub.Api)'
+2026-12-24 15:00:28.257 [INF] 7621947cd22795631a0cda6dbca56ab5 HTTP GET /api/v1/field-mappings => 200 (45ms)
+2026-12-24 15:00:28.257 [INF] 7621947cd22795631a0cda6dbca56ab5 Request finished HTTP/1.1 GET http://localhost:5080/api/v1/field-mappings?pageIndex=1&pageSize=20 - 200 null application/json; charset=utf-8 45.9757ms
+2026-12-24 15:00:41.687 [INF] 64723503a1950d919ffd71f5e20a7624 Request starting HTTP/1.1 GET http://localhost:5080/api/v1/mdm/mappings?pageIndex=1&pageSize=20 - null null
+2026-12-24 15:00:41.688 [INF] 64723503a1950d919ffd71f5e20a7624 Executing endpoint 'DataHub.Api.Modules.MdmController.Mappings (DataHub.Api)'
+2026-12-24 15:00:41.696 [INF] 64723503a1950d919ffd71f5e20a7624 Route matched with {action = "Mappings", controller = "Mdm"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] Mappings(System.String, System.String, System.Nullable`1[System.Boolean], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32]) on controller DataHub.Api.Modules.MdmController (DataHub.Api).
+2026-12-24 15:00:41.710 [INF] 64723503a1950d919ffd71f5e20a7624 Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-24 15:00:41.719 [INF] 64723503a1950d919ffd71f5e20a7624 Executed action DataHub.Api.Modules.MdmController.Mappings (DataHub.Api) in 23.2838ms
+2026-12-24 15:00:41.720 [INF] 64723503a1950d919ffd71f5e20a7624 Executed endpoint 'DataHub.Api.Modules.MdmController.Mappings (DataHub.Api)'
+2026-12-24 15:00:41.720 [INF] 64723503a1950d919ffd71f5e20a7624 Request finished HTTP/1.1 GET http://localhost:5080/api/v1/mdm/mappings?pageIndex=1&pageSize=20 - 200 null application/json; charset=utf-8 33.1557ms
+2026-12-24 15:00:42.966 [INF] 265cebec041b5a5e6ec6f8d1ec727566 Request starting HTTP/1.1 GET http://localhost:5080/api/v1/mdm/summary - null null
+2026-12-24 15:00:42.970 [INF] 265cebec041b5a5e6ec6f8d1ec727566 Executing endpoint 'DataHub.Api.Modules.MdmController.Summary (DataHub.Api)'
+2026-12-24 15:00:42.976 [INF] 265cebec041b5a5e6ec6f8d1ec727566 Route matched with {action = "Summary", controller = "Mdm"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] Summary() on controller DataHub.Api.Modules.MdmController (DataHub.Api).
+2026-12-24 15:00:42.996 [INF] 265cebec041b5a5e6ec6f8d1ec727566 Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-24 15:00:43.001 [INF] 265cebec041b5a5e6ec6f8d1ec727566 Executed action DataHub.Api.Modules.MdmController.Summary (DataHub.Api) in 25.1512ms
+2026-12-24 15:00:43.002 [INF] 265cebec041b5a5e6ec6f8d1ec727566 Executed endpoint 'DataHub.Api.Modules.MdmController.Summary (DataHub.Api)'
+2026-12-24 15:00:43.002 [INF] 265cebec041b5a5e6ec6f8d1ec727566 Request finished HTTP/1.1 GET http://localhost:5080/api/v1/mdm/summary - 200 null application/json; charset=utf-8 35.4659ms
+2026-12-24 15:00:43.010 [INF] e518bf6e365f410ca8c2d4da45eded1e Request starting HTTP/1.1 GET http://localhost:5080/api/v1/mdm/materials?pageIndex=1&pageSize=20 - null null
+2026-12-24 15:00:43.011 [INF] e518bf6e365f410ca8c2d4da45eded1e Executing endpoint 'DataHub.Api.Modules.MdmController.Materials (DataHub.Api)'
+2026-12-24 15:00:43.017 [INF] e518bf6e365f410ca8c2d4da45eded1e Route matched with {action = "Materials", controller = "Mdm"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] Materials(System.String, System.Nullable`1[System.Int64], System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Int32]) on controller DataHub.Api.Modules.MdmController (DataHub.Api).
+2026-12-24 15:00:43.035 [INF] e518bf6e365f410ca8c2d4da45eded1e Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-24 15:00:43.052 [INF] e518bf6e365f410ca8c2d4da45eded1e Executed action DataHub.Api.Modules.MdmController.Materials (DataHub.Api) in 35.2906ms
+2026-12-24 15:00:43.052 [INF] e518bf6e365f410ca8c2d4da45eded1e Executed endpoint 'DataHub.Api.Modules.MdmController.Materials (DataHub.Api)'
+2026-12-24 15:00:43.053 [INF] e518bf6e365f410ca8c2d4da45eded1e Request finished HTTP/1.1 GET http://localhost:5080/api/v1/mdm/materials?pageIndex=1&pageSize=20 - 200 null application/json; charset=utf-8 42.6276ms
+2026-12-24 15:00:48.107 [INF] 20df6b514b70d86d73cdcd2256060009 Request starting HTTP/1.1 GET http://localhost:5080/api/v1/standard-orders?pageIndex=1&pageSize=20 - null null
+2026-12-24 15:00:48.108 [INF] 20df6b514b70d86d73cdcd2256060009 Executing endpoint 'DataHub.Api.Modules.StandardOrdersController.List (DataHub.Api)'
+2026-12-24 15:00:48.118 [INF] 20df6b514b70d86d73cdcd2256060009 Route matched with {action = "List", controller = "StandardOrders"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] List(System.String, System.String, System.String, System.String, System.String, System.Nullable`1[System.Int64], System.String, System.String, System.String, System.Nullable`1[System.DateTime], System.Nullable`1[System.DateTime], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32]) on controller DataHub.Api.Modules.StandardOrdersController (DataHub.Api).
+2026-12-24 15:00:48.137 [INF] 20df6b514b70d86d73cdcd2256060009 Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-24 15:00:48.144 [INF] 20df6b514b70d86d73cdcd2256060009 Executed action DataHub.Api.Modules.StandardOrdersController.List (DataHub.Api) in 25.1671ms
+2026-12-24 15:00:48.144 [INF] 20df6b514b70d86d73cdcd2256060009 Executed endpoint 'DataHub.Api.Modules.StandardOrdersController.List (DataHub.Api)'
+2026-12-24 15:00:48.144 [INF] 20df6b514b70d86d73cdcd2256060009 Request finished HTTP/1.1 GET http://localhost:5080/api/v1/standard-orders?pageIndex=1&pageSize=20 - 200 null application/json; charset=utf-8 37.1335ms
+2026-12-24 15:00:51.293 [INF] 1b89aef335fb61bdc48e399bb8084d48 Request starting HTTP/1.1 POST http://localhost:5080/api/v1/auth/logout - application/json 62
+2026-12-24 15:00:51.294 [INF] 1b89aef335fb61bdc48e399bb8084d48 Executing endpoint 'DataHub.Api.Modules.AuthController.Logout (DataHub.Api)'
+2026-12-24 15:00:51.302 [INF] 1b89aef335fb61bdc48e399bb8084d48 Route matched with {action = "Logout", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] Logout(System.Collections.Generic.Dictionary`2[System.String,System.String]) on controller DataHub.Api.Modules.AuthController (DataHub.Api).
+2026-12-24 15:00:51.312 [INF] 1b89aef335fb61bdc48e399bb8084d48 Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-24 15:00:51.315 [INF] 1b89aef335fb61bdc48e399bb8084d48 Executed action DataHub.Api.Modules.AuthController.Logout (DataHub.Api) in 12.7214ms
+2026-12-24 15:00:51.315 [INF] 1b89aef335fb61bdc48e399bb8084d48 Executed endpoint 'DataHub.Api.Modules.AuthController.Logout (DataHub.Api)'
+2026-12-24 15:00:51.316 [INF] 1b89aef335fb61bdc48e399bb8084d48 HTTP POST /api/v1/auth/logout => 200 (21ms)
+2026-12-24 15:00:51.316 [INF] 1b89aef335fb61bdc48e399bb8084d48 Request finished HTTP/1.1 POST http://localhost:5080/api/v1/auth/logout - 200 null application/json; charset=utf-8 22.4428ms
+2026-12-24 15:00:51.318 [INF] d6a551c169a5f85a15db5d13725ea934 Request starting HTTP/1.1 GET http://localhost:5080/api/v1/auth/captcha - null null
+2026-12-24 15:00:51.319 [INF] d6a551c169a5f85a15db5d13725ea934 Executing endpoint 'DataHub.Api.Modules.AuthController.Captcha (DataHub.Api)'
+2026-12-24 15:00:51.319 [INF] d6a551c169a5f85a15db5d13725ea934 Route matched with {action = "Captcha", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.ActionResult Captcha() on controller DataHub.Api.Modules.AuthController (DataHub.Api).
+2026-12-24 15:00:51.320 [INF] d6a551c169a5f85a15db5d13725ea934 Executing OkObjectResult, writing value of type 'DataHub.Api.Common.ApiResult'.
+2026-12-24 15:00:51.320 [INF] d6a551c169a5f85a15db5d13725ea934 Executed action DataHub.Api.Modules.AuthController.Captcha (DataHub.Api) in 0.6982ms
+2026-12-24 15:00:51.320 [INF] d6a551c169a5f85a15db5d13725ea934 Executed endpoint 'DataHub.Api.Modules.AuthController.Captcha (DataHub.Api)'
+2026-12-24 15:00:51.320 [INF] d6a551c169a5f85a15db5d13725ea934 HTTP GET /api/v1/auth/captcha => 200 (1ms)
+2026-12-24 15:00:51.321 [INF] d6a551c169a5f85a15db5d13725ea934 Request finished HTTP/1.1 GET http://localhost:5080/api/v1/auth/captcha - 200 null application/json; charset=utf-8 2.1561ms
+2026-12-24 15:05:00.168 [INF]  定时任务已触发 10 B20261224003
+2026-12-24 15:05:00.174 [WRN]  凭证引用 ENV:U9_APP_SECRET 未在环境变量中配置，演示环境使用内置模拟密钥
+2026-12-24 15:05:00.176 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:05:00.176 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:05:00.181 [INF] c23dcf46f0a9725ae02546304ed27776 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+2026-12-24 15:05:00.182 [INF] c23dcf46f0a9725ae02546304ed27776 Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:05:00.182 [INF] c23dcf46f0a9725ae02546304ed27776 Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-24 15:05:00.183 [INF] c23dcf46f0a9725ae02546304ed27776 Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:05:00.183 [INF] c23dcf46f0a9725ae02546304ed27776 HTTP POST /mock-erp/u9/bill/query => 200 (1ms)
+2026-12-24 15:05:00.183 [INF]  Received HTTP response headers after 6.5912ms - 200
+2026-12-24 15:05:00.183 [INF]  End processing HTTP request after 6.8747ms - 200
+2026-12-24 15:05:00.183 [INF] c23dcf46f0a9725ae02546304ed27776 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 1.7964ms
+2026-12-24 15:05:00.237 [INF]  Sync batch completed B20261224003 u9_material_incr ok=2 fail=0 status=SUCCESS elapsed=68ms
+2026-12-24 15:05:00.240 [INF]  定时任务已触发 8 B20261224004
+2026-12-24 15:05:00.241 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:05:00.242 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:05:00.242 [INF] 4d301a01a2cc596eda71e57f62392f40 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 177
+2026-12-24 15:05:00.242 [INF] 4d301a01a2cc596eda71e57f62392f40 Executing endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:05:00.242 [INF] 4d301a01a2cc596eda71e57f62392f40 Writing value of type '<>f__AnonymousType11`3' as Json.
+2026-12-24 15:05:00.243 [INF] 4d301a01a2cc596eda71e57f62392f40 Executed endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:05:00.243 [INF] 4d301a01a2cc596eda71e57f62392f40 HTTP POST /mock-erp/callback => 200 (0ms)
+2026-12-24 15:05:00.243 [INF] 4d301a01a2cc596eda71e57f62392f40 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 0.774ms
+2026-12-24 15:05:00.243 [INF]  Received HTTP response headers after 1.1963ms - 200
+2026-12-24 15:05:00.243 [INF]  End processing HTTP request after 1.3495ms - 200
+2026-12-24 15:05:00.243 [WRN]  凭证引用 ENV:U9_APP_SECRET 未在环境变量中配置，演示环境使用内置模拟密钥
+2026-12-24 15:05:00.245 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:05:00.245 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:05:00.245 [INF] c9ddec1326b4492b44b4ba44de202305 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+2026-12-24 15:05:00.246 [INF] c9ddec1326b4492b44b4ba44de202305 Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:05:00.246 [INF] c9ddec1326b4492b44b4ba44de202305 Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-24 15:05:00.246 [INF] c9ddec1326b4492b44b4ba44de202305 Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:05:00.246 [INF] c9ddec1326b4492b44b4ba44de202305 HTTP POST /mock-erp/u9/bill/query => 200 (0ms)
+2026-12-24 15:05:00.246 [INF] c9ddec1326b4492b44b4ba44de202305 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 0.5332ms
+2026-12-24 15:05:00.246 [INF]  Received HTTP response headers after 0.9243ms - 200
+2026-12-24 15:05:00.246 [INF]  End processing HTTP request after 1.2092ms - 200
+2026-12-24 15:05:00.270 [INF]  Sync batch completed B20261224004 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=30ms
+2026-12-24 15:05:00.273 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:05:00.273 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:05:00.273 [INF] 6afe147b3c56ab1f22332a653157a1ad Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+2026-12-24 15:05:00.273 [INF] 6afe147b3c56ab1f22332a653157a1ad Executing endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:05:00.274 [INF] 6afe147b3c56ab1f22332a653157a1ad Writing value of type '<>f__AnonymousType11`3' as Json.
+2026-12-24 15:05:00.274 [INF] 6afe147b3c56ab1f22332a653157a1ad Executed endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:05:00.274 [INF] 6afe147b3c56ab1f22332a653157a1ad HTTP POST /mock-erp/callback => 200 (0ms)
+2026-12-24 15:05:00.274 [INF] 6afe147b3c56ab1f22332a653157a1ad Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 0.3619ms
+2026-12-24 15:05:00.274 [INF]  Received HTTP response headers after 0.9147ms - 200
+2026-12-24 15:05:00.274 [INF]  End processing HTTP request after 1.2225ms - 200
+2026-12-24 15:10:00.019 [INF]  定时任务已触发 8 B20261224005
+2026-12-24 15:10:00.028 [WRN]  凭证引用 ENV:U9_APP_SECRET 未在环境变量中配置，演示环境使用内置模拟密钥
+2026-12-24 15:10:00.032 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:10:00.033 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:10:00.041 [INF] 6f7c2dad6ec5902450be54e61179df40 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+2026-12-24 15:10:00.042 [INF] 6f7c2dad6ec5902450be54e61179df40 Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:10:00.042 [INF] 6f7c2dad6ec5902450be54e61179df40 Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-24 15:10:00.043 [INF] 6f7c2dad6ec5902450be54e61179df40 Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:10:00.043 [INF] 6f7c2dad6ec5902450be54e61179df40 HTTP POST /mock-erp/u9/bill/query => 200 (1ms)
+2026-12-24 15:10:00.043 [INF]  Received HTTP response headers after 10.3088ms - 200
+2026-12-24 15:10:00.043 [INF] 6f7c2dad6ec5902450be54e61179df40 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 2.3462ms
+2026-12-24 15:10:00.043 [INF]  End processing HTTP request after 11.3467ms - 200
+2026-12-24 15:10:00.079 [INF]  Sync batch completed B20261224005 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=59ms
+2026-12-24 15:10:00.083 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:10:00.083 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:10:00.084 [INF] dc8f9a28d3dfa78e0dac27e7414e0e44 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+2026-12-24 15:10:00.084 [INF] dc8f9a28d3dfa78e0dac27e7414e0e44 Executing endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:10:00.084 [INF] dc8f9a28d3dfa78e0dac27e7414e0e44 Writing value of type '<>f__AnonymousType11`3' as Json.
+2026-12-24 15:10:00.084 [INF] dc8f9a28d3dfa78e0dac27e7414e0e44 Executed endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:10:00.085 [INF] dc8f9a28d3dfa78e0dac27e7414e0e44 HTTP POST /mock-erp/callback => 200 (0ms)
+2026-12-24 15:10:00.085 [INF] dc8f9a28d3dfa78e0dac27e7414e0e44 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 1.1671ms
+2026-12-24 15:10:00.085 [INF]  Received HTTP response headers after 1.6554ms - 200
+2026-12-24 15:10:00.085 [INF]  End processing HTTP request after 2.2843ms - 200
+2026-12-24 15:15:00.149 [INF]  定时任务已触发 8 B20261224006
+2026-12-24 15:15:00.153 [WRN]  凭证引用 ENV:U9_APP_SECRET 未在环境变量中配置，演示环境使用内置模拟密钥
+2026-12-24 15:15:00.157 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:15:00.157 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:15:00.163 [INF] c6e68875517e65fe13147ac014ff6049 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+2026-12-24 15:15:00.164 [INF] c6e68875517e65fe13147ac014ff6049 Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:15:00.164 [INF] c6e68875517e65fe13147ac014ff6049 Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-24 15:15:00.165 [INF] c6e68875517e65fe13147ac014ff6049 Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:15:00.165 [INF] c6e68875517e65fe13147ac014ff6049 HTTP POST /mock-erp/u9/bill/query => 200 (1ms)
+2026-12-24 15:15:00.165 [INF]  Received HTTP response headers after 8.0417ms - 200
+2026-12-24 15:15:00.165 [INF] c6e68875517e65fe13147ac014ff6049 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 2.0901ms
+2026-12-24 15:15:00.165 [INF]  End processing HTTP request after 8.5596ms - 200
+2026-12-24 15:15:00.196 [INF]  Sync batch completed B20261224006 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=47ms
+2026-12-24 15:15:00.200 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:15:00.201 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:15:00.201 [INF] 8b2bc8ef542be0a1f884dcc31ba8743d Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+2026-12-24 15:15:00.202 [INF] 8b2bc8ef542be0a1f884dcc31ba8743d Executing endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:15:00.202 [INF] 8b2bc8ef542be0a1f884dcc31ba8743d Writing value of type '<>f__AnonymousType11`3' as Json.
+2026-12-24 15:15:00.202 [INF] 8b2bc8ef542be0a1f884dcc31ba8743d Executed endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:15:00.202 [INF] 8b2bc8ef542be0a1f884dcc31ba8743d HTTP POST /mock-erp/callback => 200 (0ms)
+2026-12-24 15:15:00.202 [INF] 8b2bc8ef542be0a1f884dcc31ba8743d Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 1.0591ms
+2026-12-24 15:15:00.202 [INF]  Received HTTP response headers after 1.579ms - 200
+2026-12-24 15:15:00.203 [INF]  End processing HTTP request after 2.0576ms - 200
+2026-12-24 15:20:00.014 [INF]  定时任务已触发 8 B20261224007
+2026-12-24 15:20:00.020 [WRN]  凭证引用 ENV:U9_APP_SECRET 未在环境变量中配置，演示环境使用内置模拟密钥
+2026-12-24 15:20:00.022 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:20:00.022 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:20:00.027 [INF] 849d2555e8e49eb52e52b352b828e4fb Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+2026-12-24 15:20:00.027 [INF] 849d2555e8e49eb52e52b352b828e4fb Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:20:00.028 [INF] 849d2555e8e49eb52e52b352b828e4fb Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-24 15:20:00.028 [INF] 849d2555e8e49eb52e52b352b828e4fb Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:20:00.028 [INF] 849d2555e8e49eb52e52b352b828e4fb HTTP POST /mock-erp/u9/bill/query => 200 (0ms)
+2026-12-24 15:20:00.028 [INF] 849d2555e8e49eb52e52b352b828e4fb Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 0.9344ms
+2026-12-24 15:20:00.028 [INF]  Received HTTP response headers after 6.0798ms - 200
+2026-12-24 15:20:00.028 [INF]  End processing HTTP request after 6.3573ms - 200
+2026-12-24 15:20:00.053 [INF]  Sync batch completed B20261224007 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=38ms
+2026-12-24 15:20:00.056 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:20:00.056 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:20:00.057 [INF] 99a00f790e2ca16b76ec8af9ede805b8 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+2026-12-24 15:20:00.057 [INF] 99a00f790e2ca16b76ec8af9ede805b8 Executing endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:20:00.057 [INF] 99a00f790e2ca16b76ec8af9ede805b8 Writing value of type '<>f__AnonymousType11`3' as Json.
+2026-12-24 15:20:00.057 [INF] 99a00f790e2ca16b76ec8af9ede805b8 Executed endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:20:00.057 [INF] 99a00f790e2ca16b76ec8af9ede805b8 HTTP POST /mock-erp/callback => 200 (0ms)
+2026-12-24 15:20:00.058 [INF] 99a00f790e2ca16b76ec8af9ede805b8 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 0.9755ms
+2026-12-24 15:20:00.058 [INF]  Received HTTP response headers after 1.4525ms - 200
+2026-12-24 15:20:00.058 [INF]  End processing HTTP request after 1.9115ms - 200
+2026-12-24 15:25:00.114 [INF]  定时任务已触发 8 B20261224008
+2026-12-24 15:25:00.119 [WRN]  凭证引用 ENV:U9_APP_SECRET 未在环境变量中配置，演示环境使用内置模拟密钥
+2026-12-24 15:25:00.119 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/u9/oauth/login
+2026-12-24 15:25:00.120 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/u9/oauth/login
+2026-12-24 15:25:00.126 [INF] 95cfd80611409f15bb3506ec19577336 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/oauth/login - application/json; charset=utf-8 null
+2026-12-24 15:25:00.126 [INF] 95cfd80611409f15bb3506ec19577336 Executing endpoint 'HTTP: POST /mock-erp/u9/oauth/login'
+2026-12-24 15:25:00.127 [INF] 95cfd80611409f15bb3506ec19577336 Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-24 15:25:00.129 [INF] 95cfd80611409f15bb3506ec19577336 Executed endpoint 'HTTP: POST /mock-erp/u9/oauth/login'
+2026-12-24 15:25:00.129 [INF] 95cfd80611409f15bb3506ec19577336 HTTP POST /mock-erp/u9/oauth/login => 200 (2ms)
+2026-12-24 15:25:00.129 [INF] 95cfd80611409f15bb3506ec19577336 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/oauth/login - 200 null application/json; charset=utf-8 3.4564ms
+2026-12-24 15:25:00.129 [INF]  Received HTTP response headers after 9.4843ms - 200
+2026-12-24 15:25:00.130 [INF]  End processing HTTP request after 10.1097ms - 200
+2026-12-24 15:25:00.133 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:25:00.133 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:25:00.133 [INF] 3386ab34ee637f8fb28d8c686cb3b0dd Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+2026-12-24 15:25:00.133 [INF] 3386ab34ee637f8fb28d8c686cb3b0dd Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:25:00.134 [INF] 3386ab34ee637f8fb28d8c686cb3b0dd Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-24 15:25:00.134 [INF] 3386ab34ee637f8fb28d8c686cb3b0dd Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:25:00.134 [INF] 3386ab34ee637f8fb28d8c686cb3b0dd HTTP POST /mock-erp/u9/bill/query => 200 (0ms)
+2026-12-24 15:25:00.134 [INF] 3386ab34ee637f8fb28d8c686cb3b0dd Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 0.428ms
+2026-12-24 15:25:00.134 [INF]  Received HTTP response headers after 0.8323ms - 200
+2026-12-24 15:25:00.134 [INF]  End processing HTTP request after 0.9784ms - 200
+2026-12-24 15:25:00.153 [INF]  Sync batch completed B20261224008 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=38ms
+2026-12-24 15:25:00.157 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:25:00.157 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:25:00.158 [INF] 9a702a6284075d6e856997f3df0506f7 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+2026-12-24 15:25:00.158 [INF] 9a702a6284075d6e856997f3df0506f7 Executing endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:25:00.158 [INF] 9a702a6284075d6e856997f3df0506f7 Writing value of type '<>f__AnonymousType11`3' as Json.
+2026-12-24 15:25:00.158 [INF] 9a702a6284075d6e856997f3df0506f7 Executed endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:25:00.159 [INF] 9a702a6284075d6e856997f3df0506f7 HTTP POST /mock-erp/callback => 200 (0ms)
+2026-12-24 15:25:00.159 [INF] 9a702a6284075d6e856997f3df0506f7 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 0.875ms
+2026-12-24 15:25:00.159 [INF]  Received HTTP response headers after 1.4021ms - 200
+2026-12-24 15:25:00.159 [INF]  End processing HTTP request after 1.8136ms - 200
+2026-12-24 15:30:00.024 [INF]  定时任务已触发 8 B20261224009
+2026-12-24 15:30:00.030 [WRN]  凭证引用 ENV:U9_APP_SECRET 未在环境变量中配置，演示环境使用内置模拟密钥
+2026-12-24 15:30:00.033 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:30:00.033 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:30:00.046 [INF] b9d4d7b635a1559d7745a8b284ea6181 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+2026-12-24 15:30:00.046 [INF] b9d4d7b635a1559d7745a8b284ea6181 Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:30:00.048 [INF] b9d4d7b635a1559d7745a8b284ea6181 Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-24 15:30:00.049 [INF] b9d4d7b635a1559d7745a8b284ea6181 Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:30:00.049 [INF] b9d4d7b635a1559d7745a8b284ea6181 HTTP POST /mock-erp/u9/bill/query => 200 (2ms)
+2026-12-24 15:30:00.049 [INF] b9d4d7b635a1559d7745a8b284ea6181 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 3.5212ms
+2026-12-24 15:30:00.049 [INF]  Received HTTP response headers after 15.8004ms - 200
+2026-12-24 15:30:00.050 [INF]  End processing HTTP request after 16.3324ms - 200
+2026-12-24 15:30:00.080 [INF]  Sync batch completed B20261224009 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=56ms
+2026-12-24 15:30:00.083 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:30:00.083 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:30:00.084 [INF] 22c6afcb644b3a5dcf23500f000b04a7 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+2026-12-24 15:30:00.084 [INF] 22c6afcb644b3a5dcf23500f000b04a7 Executing endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:30:00.084 [INF] 22c6afcb644b3a5dcf23500f000b04a7 Writing value of type '<>f__AnonymousType11`3' as Json.
+2026-12-24 15:30:00.085 [INF] 22c6afcb644b3a5dcf23500f000b04a7 Executed endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:30:00.085 [INF] 22c6afcb644b3a5dcf23500f000b04a7 HTTP POST /mock-erp/callback => 200 (0ms)
+2026-12-24 15:30:00.085 [INF] 22c6afcb644b3a5dcf23500f000b04a7 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 1.2174ms
+2026-12-24 15:30:00.085 [INF]  Received HTTP response headers after 1.9885ms - 200
+2026-12-24 15:30:00.086 [INF]  End processing HTTP request after 2.2774ms - 200
+2026-12-24 15:35:00.159 [INF]  定时任务已触发 8 B20261224010
+2026-12-24 15:35:00.162 [WRN]  凭证引用 ENV:U9_APP_SECRET 未在环境变量中配置，演示环境使用内置模拟密钥
+2026-12-24 15:35:00.164 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:35:00.165 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:35:00.171 [INF] c97cf720683229149e68b4704b03b788 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+2026-12-24 15:35:00.171 [INF] c97cf720683229149e68b4704b03b788 Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:35:00.171 [INF] c97cf720683229149e68b4704b03b788 Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-24 15:35:00.171 [INF] c97cf720683229149e68b4704b03b788 Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:35:00.171 [INF] c97cf720683229149e68b4704b03b788 HTTP POST /mock-erp/u9/bill/query => 200 (0ms)
+2026-12-24 15:35:00.171 [INF] c97cf720683229149e68b4704b03b788 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 0.8046ms
+2026-12-24 15:35:00.172 [INF]  Received HTTP response headers after 7.064ms - 200
+2026-12-24 15:35:00.172 [INF]  End processing HTTP request after 7.3115ms - 200
+2026-12-24 15:35:00.198 [INF]  Sync batch completed B20261224010 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=41ms
+2026-12-24 15:35:00.202 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:35:00.202 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:35:00.203 [INF] 3ec6e51ecc4c68f75a04199f54d3ed71 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+2026-12-24 15:35:00.204 [INF] 3ec6e51ecc4c68f75a04199f54d3ed71 Executing endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:35:00.204 [INF] 3ec6e51ecc4c68f75a04199f54d3ed71 Writing value of type '<>f__AnonymousType11`3' as Json.
+2026-12-24 15:35:00.204 [INF] 3ec6e51ecc4c68f75a04199f54d3ed71 Executed endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:35:00.204 [INF] 3ec6e51ecc4c68f75a04199f54d3ed71 HTTP POST /mock-erp/callback => 200 (0ms)
+2026-12-24 15:35:00.204 [INF] 3ec6e51ecc4c68f75a04199f54d3ed71 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 1.122ms
+2026-12-24 15:35:00.204 [INF]  Received HTTP response headers after 1.7679ms - 200
+2026-12-24 15:35:00.205 [INF]  End processing HTTP request after 2.3509ms - 200
+2026-12-24 15:40:00.024 [INF]  定时任务已触发 8 B20261224011
+2026-12-24 15:40:00.034 [WRN]  凭证引用 ENV:U9_APP_SECRET 未在环境变量中配置，演示环境使用内置模拟密钥
+2026-12-24 15:40:00.037 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:40:00.037 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token
+2026-12-24 15:40:00.048 [INF] 5ca1f925265adcd4ac0f1229f637127b Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - application/json; charset=utf-8 null
+2026-12-24 15:40:00.048 [INF] 5ca1f925265adcd4ac0f1229f637127b Executing endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:40:00.049 [INF] 5ca1f925265adcd4ac0f1229f637127b Writing value of type '<>f__AnonymousType8`3' as Json.
+2026-12-24 15:40:00.049 [INF] 5ca1f925265adcd4ac0f1229f637127b Executed endpoint 'HTTP: POST /mock-erp/u9/bill/query'
+2026-12-24 15:40:00.049 [INF] 5ca1f925265adcd4ac0f1229f637127b HTTP POST /mock-erp/u9/bill/query => 200 (1ms)
+2026-12-24 15:40:00.050 [INF] 5ca1f925265adcd4ac0f1229f637127b Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/u9/bill/query?access_token=mock-u9-token - 200 null application/json; charset=utf-8 1.8216ms
+2026-12-24 15:40:00.050 [INF]  Received HTTP response headers after 12.4756ms - 200
+2026-12-24 15:40:00.050 [INF]  End processing HTTP request after 13.1064ms - 200
+2026-12-24 15:40:00.086 [INF]  Sync batch completed B20261224011 u9_sales_order_incr ok=1 fail=0 status=SUCCESS elapsed=61ms
+2026-12-24 15:40:00.090 [INF]  Start processing HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:40:00.090 [INF]  Sending HTTP request POST http://localhost:5080/mock-erp/callback
+2026-12-24 15:40:00.091 [INF] 95238c820728745c4b91013fe0622d82 Request starting HTTP/1.1 POST http://localhost:5080/mock-erp/callback - application/json; charset=utf-8 184
+2026-12-24 15:40:00.091 [INF] 95238c820728745c4b91013fe0622d82 Executing endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:40:00.092 [INF] 95238c820728745c4b91013fe0622d82 Writing value of type '<>f__AnonymousType11`3' as Json.
+2026-12-24 15:40:00.092 [INF] 95238c820728745c4b91013fe0622d82 Executed endpoint 'HTTP: POST /mock-erp/callback'
+2026-12-24 15:40:00.092 [INF] 95238c820728745c4b91013fe0622d82 HTTP POST /mock-erp/callback => 200 (0ms)
+2026-12-24 15:40:00.092 [INF] 95238c820728745c4b91013fe0622d82 Request finished HTTP/1.1 POST http://localhost:5080/mock-erp/callback - 200 null application/json; charset=utf-8 1.0448ms
+2026-12-24 15:40:00.092 [INF]  Received HTTP response headers after 1.8833ms - 200
+2026-12-24 15:40:00.092 [INF]  End processing HTTP request after 2.4299ms - 200

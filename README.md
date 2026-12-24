@@ -31,6 +31,17 @@ Get-ChildItem db\*.sql | Sort-Object Name | ForEach-Object {
 
 打开 http://localhost:5080，使用 `admin / Admin@12345` 登录。
 
+### 一键启动 / 停止（Windows 双击）
+
+根目录提供双击即用的入口，内部仍调用 `run.ps1`，启动方式与原有做法一致：
+
+| 文件 | 说明 |
+|---|---|
+| `start.cmd` | 双击一键启动：后台运行 `run.ps1`，服务就绪后自动打开浏览器 |
+| `stop.cmd` | 双击一键停止：结束服务进程树并释放 5080 端口 |
+
+运行日志写入 `logs\datahub-console.log`，进程号记录在 `logs\datahub.pid`；命令行也可直接执行 `.\start.ps1`、`.\stop.ps1`。
+
 ### Docker 部署
 
 **Linux 主机 / Windows + Docker Desktop（Linux 容器）**
