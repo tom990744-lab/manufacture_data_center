@@ -31,6 +31,8 @@ Get-ChildItem db\*.sql | Sort-Object Name | ForEach-Object {
 
 打开 http://localhost:5080，使用 `admin / Admin@12345` 登录。
 
+> 只想查看界面：无需安装 .NET / PostgreSQL，直接双击 `prototype/index.html` 浏览静态产品原型，详见下文“产品原型”。
+
 ### 一键启动 / 停止（Windows 双击）
 
 根目录提供双击即用的入口，内部仍调用 `run.ps1`，启动方式与原有做法一致：
@@ -40,7 +42,9 @@ Get-ChildItem db\*.sql | Sort-Object Name | ForEach-Object {
 | `start.cmd` | 双击一键启动：后台运行 `run.ps1`，服务就绪后自动打开浏览器 |
 | `stop.cmd` | 双击一键停止：结束服务进程树并释放 5080 端口 |
 
-运行日志写入 `logs\datahub-console.log`，进程号记录在 `logs\datahub.pid`；命令行也可直接执行 `.\start.ps1`、`.\stop.ps1`。
+`start.ps1` 会先检查 .NET SDK、PID 文件与 5080 端口占用，再后台启动，并在服务可访问后打开浏览器（最多等待 240 秒，首次启动含编译）；`stop.ps1` 优先按 `logs\datahub.pid` 结束进程树，PID 失效时回退清理 5080 端口监听进程，端口被其他程序占用时只提示、不误杀。
+
+运行日志写入 `logs\datahub-console.log`，进程号记录在 `logs\datahub.pid`；命令行也可直接执行 `.\start.ps1`、`.\stop.ps1`，需要启动时不打开浏览器可执行 `.\start.cmd -NoBrowser`（参数会透传给 `start.ps1`）。
 
 ### Docker 部署
 
@@ -49,9 +53,12 @@ Get-ChildItem db\*.sql | Sort-Object Name | ForEach-Object {
 ```bash
 cp .env.example .env      # 修改数据库密码与 JWT_SECRET
 docker compose up -d --build
+
+# 可选：启用 Redis（先在 .env 中设置 REDIS_ENABLED=true）
+docker compose --profile redis up -d --build
 ```
 
-内置 PostgreSQL 会在首次启动时自动执行 `db/01~07` 初始化脚本；访问 http://localhost:5080。
+内置 PostgreSQL 会在首次创建数据卷时自动执行 `db/01~07` 初始化脚本；访问 http://localhost:5080。
 
 **Windows Server 2022 / Windows 11（Windows 容器）**
 
@@ -92,11 +99,23 @@ docker compose -f docker-compose.windows.yml up -d --build
 | 系统管理 | 用户、角色（权限树 + 数据范围）、权限、组织、审计日志、系统设置 |
 | 数据接入 | 数据源管理（连通性测试）、字段映射（8 类规则 + 试算 + 版本管理） |
 | 主数据 | 编码映射（冲突检测/仲裁/导入导出）、主数据查询（物料/往来/人员） |
-| 调度中心 | 同步任务（Cron/手工执行/停止）、水位线、批次日志、异常重试 |
+| 调度中心 | 同步任务（Cron/手工执行/停止）、水位线、批次日志、同步异常（单条/按批次重试） |
 | 数据中心 | 标准单据（查询/明细/原文/导出）、业财对账（重算/差异导出） |
 | 数据服务 | 应用授权（AppKey）、订阅配置、推送日志 |
 
-界面支持侧栏折叠、面包屑 / Tab 页签两种导航模式（系统设置切换）、页签右键批量关闭、表格高度自适应、总条数与页码跳转。
+右上角用户菜单可进入个人中心，查看个人信息、角色与权限，并修改密码。界面支持侧栏折叠、面包屑 / Tab 页签两种导航模式（系统设置切换）、页签右键批量关闭、表格高度自适应、总条数与页码跳转。
+
+---
+
+## 产品原型（prototype）
+
+`prototype/` 是独立于 `src/DataHub.Api/wwwroot` 线上 SPA 的静态高保真原型，用于确认信息架构、页面规格与交互细节；纯 HTML/CSS/JS，不连接后端，也不读写数据库。
+
+- 入口：双击 `prototype/index.html` 打开总览页，或从 `prototype/pages/login.html` 开始逐页浏览。
+- 规模：6 个菜单组、18 个页面，覆盖 F01–F20 功能点。
+- 页面范围：登录、用户、角色、权限、组织、审计日志、系统设置、个人中心、数据源管理、字段映射、编码映射、主数据查询、同步任务、批次日志、同步异常、标准单据、业财对账、应用授权。
+- 各功能页右上角的“页面说明”给出对应路由、权限码、接口、交互反馈与状态规则；页面内数据为静态演示数据，仅用于界面评审，不代表真实业务数据。
+- 样式与外壳脚本集中在 `prototype/assets/proto.css`、`prototype/assets/proto.js`，可作为后续前端迁移的参照。
 
 ---
 
@@ -111,21 +130,31 @@ manufacture_data_center
 │  ├─ 03_功能操作文档.md
 │  ├─ 04_测试用例文档.md
 │  └─ 05_实施运维文档.md
+├─ logs/                    # start.ps1 输出：datahub-console.log / datahub.pid
+├─ prototype/               # 静态产品原型（18 个页面，不依赖后端）
+│  ├─ index.html            # 原型总览入口
+│  ├─ assets/               # proto.css / proto.js
+│  └─ pages/                # 登录、用户、单据、对账等页面
 ├─ src/DataHub.Api/
 │  ├─ Program.cs            # 启动、DI、认证、中间件、Quartz
+│  ├─ appsettings.json      # 连接串、JWT、Redis、验证码、Mock ERP 开关
 │  ├─ Auth/ Audit/ Common/  # 认证、审计、通用
 │  ├─ Domain/               # 27 张表实体
 │  ├─ DataSource/           # 连接器与映射引擎
 │  ├─ Sync/                 # 同步、对账、订阅、调度
 │  ├─ MockErp/              # 内置 Mock ERP
 │  ├─ Modules/              # 各业务 API
+│  ├─ logs/                 # Serilog 按天滚动日志
 │  └─ wwwroot/              # 前端 SPA 与 vendor
 ├─ Dockerfile               # Linux 镜像
 ├─ Dockerfile.windows       # Windows 容器镜像
 ├─ docker-compose.yml       # Linux 编排（API + PostgreSQL + 可选 Redis）
 ├─ docker-compose.windows.yml
 ├─ .env.example             # 容器环境变量示例
-├─ run.ps1                  # 本地启动脚本
+├─ .dockerignore            # 容器构建忽略规则
+├─ run.ps1                  # 本地启动脚本（监听 5080）
+├─ start.cmd / start.ps1    # 一键启动（后台运行 run.ps1，就绪后打开浏览器）
+├─ stop.cmd / stop.ps1      # 一键停止（结束进程树并释放 5080）
 └─ README.md
 ```
 
@@ -189,7 +218,7 @@ curl -H "X-App-Key: mes-app-key-0001" \
 ## 已验证状态
 
 - 12 个同步任务端到端执行成功，异常 0 条。
-- 标准单据 7 条（销售/采购/出库/应收 5 类），对账结果 1 条 MATCHED、2 条 MISSING_FIN。
+- 标准单据 7 条，覆盖销售订单、采购订单、销售出库、采购入库、应收单 5 类；对账结果 3 条，其中 MATCHED 1 条、MISSING_FIN 2 条。
 - 水位线与批次时间与 UTC 一致，无 ±8h 偏移。
 - AppKey 调用标准单据成功，错误密钥返回 401。
 - 前端登录、用户、角色、权限、数据源、字段映射、编码映射、任务、批次、单据、对账等页面渲染正常，无脚本异常。

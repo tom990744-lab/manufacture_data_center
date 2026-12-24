@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DataHub.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+eb738cd527658972e77fc7b1dc7c3e7e347157e1")]
 [assembly: System.Reflection.AssemblyProductAttribute("DataHub.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DataHub.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
